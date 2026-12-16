@@ -104,6 +104,11 @@ Examples:
 * Slovak
 * Swahili
 * Persian
+* Azerbaijani
+* Estonian
+* Croatian
+* Icelandic
+* Lithuanian
 
 ## Browser Support
 
