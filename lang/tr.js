@@ -28,6 +28,7 @@ window.VTF_LANGS.tr = {
   "results.empty": "Henüz kare çıkarılmadı.",
   "faq.title": "Sık sorulan sorular",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "Tarayıcı içi video kare ayıklayıcı",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Lütfen geçerli bir video dosyası seçin.",
   "alerts.fileTooLarge": "Dosya çok büyük. En fazla: 1 GB.",

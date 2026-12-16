@@ -29,6 +29,7 @@ window.VTF_LANGS.nl = {
   "results.empty": "Nog geen frames geëxtraheerd.",
   "faq.title": "FAQ",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "Video-frame-extractor in de browser",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Selecteer een geldig videobestand.",
   "alerts.fileTooLarge": "Bestand te groot. Maximum: 1 GB.",

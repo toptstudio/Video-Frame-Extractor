@@ -32,6 +32,7 @@ window.VTF_LANGS.sk = {
   "results.emptyHint": "Nahrajte video a extrahujte snímky. Zobrazia sa tu.",
   "faq.title": "Časté otázky",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "Nástroj na extrahovanie snímok v prehliadači",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Vyberte platný videosúbor.",
   "alerts.fileTooLarge": "Súbor je príliš veľký. Maximum: 1 GB.",

@@ -28,6 +28,7 @@ window.VTF_LANGS.pt = {
   "results.empty": "Ainda não há quadros extraídos.",
   "faq.title": "Perguntas frequentes",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "Extrator de quadros de vídeo no navegador",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Selecione um arquivo de vídeo válido.",
   "alerts.fileTooLarge": "O arquivo é muito grande. Máximo: 1 GB.",

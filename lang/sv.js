@@ -29,6 +29,7 @@ window.VTF_LANGS.sv = {
   "results.empty": "Inga bildrutor har extraherats än.",
   "faq.title": "FAQ",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "Video-bildruteextraktor i webbläsaren",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Välj en giltig videofil.",
   "alerts.fileTooLarge": "Filen är för stor. Max: 1 GB.",

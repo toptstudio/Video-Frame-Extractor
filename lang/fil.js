@@ -29,6 +29,7 @@ window.VTF_LANGS.fil = {
   "results.empty": "Wala pang na-extract na frame.",
   "faq.title": "FAQ",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "Video frame extractor sa browser",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Pumili ng wastong video file.",
   "alerts.fileTooLarge": "Masyadong malaki ang file. Maximum: 1GB.",

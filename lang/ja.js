@@ -28,6 +28,7 @@ window.VTF_LANGS.ja = {
   "results.empty": "まだフレームは抽出されていません。",
   "faq.title": "よくある質問",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "ブラウザベースの動画フレーム抽出ツール",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "有効な動画ファイルを選択してください。",
   "alerts.fileTooLarge": "ファイルが大きすぎます。最大 1GB です。",

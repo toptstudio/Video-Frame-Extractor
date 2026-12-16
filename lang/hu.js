@@ -32,6 +32,7 @@ window.VTF_LANGS.hu = {
   "results.emptyHint": "Tölts fel egy videót, és nyerj ki képkockákat. Itt jelennek majd meg.",
   "faq.title": "Gyakori kérdések",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "Videóképkocka-kinyerő a böngészőben",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Kérjük, válassz érvényes videófájlt.",
   "alerts.fileTooLarge": "A fájl túl nagy. Maximum: 1 GB.",

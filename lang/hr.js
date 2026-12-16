@@ -32,6 +32,7 @@ window.VTF_LANGS.hr = {
   "results.emptyHint": "Prenesite videozapis i izdvojite kadrove. Pojavit će se ovdje.",
   "faq.title": "Česta pitanja",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "Alat za izdvajanje kadrova u pregledniku",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Odaberite valjanu videodatoteku.",
   "alerts.fileTooLarge": "Datoteka je prevelika. Maksimum: 1 GB.",

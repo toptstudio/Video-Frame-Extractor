@@ -28,6 +28,7 @@ window.VTF_LANGS.mr = {
   "results.empty": "आत्तापर्यंत फ्रेम्स काढल्या नाहीत.",
   "faq.title": "नेहमी विचारले जाणारे प्रश्न",
   "footer.title": "व्हिडिओ ते फ्रेम्स",
+  "footer.subtitle": "जलद, खाजगी आणि ब्राउझर-आधारित फ्रेम एक्स्ट्रॅक्टर.",
   "footer.github": "GitHub वर प्रकल्प पहा",
   "alerts.invalidFileType": "कृपया योग्य व्हिडिओ फाइल निवडा.",
   "alerts.fileTooLarge": "फाइल खूप मोठी आहे. 1GB पेक्षा लहान फाइल वापरा.",

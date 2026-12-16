@@ -29,6 +29,7 @@ window.VTF_LANGS.ml = {
   "results.empty": "ഇതുവരെ ഫ്രെയിംകൾ എടുത്തിട്ടില്ല.",
   "faq.title": "പതിവ് ചോദ്യങ്ങൾ",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "വേഗതയേറിയ, സ്വകാര്യത-കേന്ദ്രിത, ബ്രൗസർ അടിസ്ഥാനത്തിലുള്ള ഫ്രെയിം എക്സ്ട്രാക്റ്റർ.",
   "footer.github": "GitHub-ൽ പ്രോജക്ട് കാണുക",
   "alerts.invalidFileType": "ദയവായി ശരിയായ വീഡിയോ ഫയൽ തിരഞ്ഞെടുക്കുക.",
   "alerts.fileTooLarge": "ഫയൽ വളരെ വലുതാണ്. 1GB-ൽ താഴെയുള്ള ഫയൽ ഉപയോഗിക്കുക.",

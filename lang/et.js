@@ -32,6 +32,7 @@ window.VTF_LANGS.et = {
   "results.emptyHint": "Laadi video üles ja eralda kaadrid. Need kuvatakse siin.",
   "faq.title": "Korduma kippuvad küsimused",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "Videokaadrite eraldaja brauseris",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Palun vali kehtiv videofail.",
   "alerts.fileTooLarge": "Fail on liiga suur. Maksimum: 1 GB.",

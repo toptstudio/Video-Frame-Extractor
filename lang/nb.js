@@ -32,6 +32,7 @@ window.VTF_LANGS.nb = {
   "results.emptyHint": "Last opp en video og hent ut bilder. De vises her.",
   "faq.title": "Vanlige spørsmål",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "Verktøy for videobilder i nettleseren",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Velg en gyldig videofil.",
   "alerts.fileTooLarge": "Filen er for stor. Maksimum: 1 GB.",

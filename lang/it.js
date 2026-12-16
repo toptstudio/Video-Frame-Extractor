@@ -28,6 +28,7 @@ window.VTF_LANGS.it = {
   "results.empty": "Nessun fotogramma estratto ancora.",
   "faq.title": "Domande frequenti",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "Estrattore di fotogrammi nel browser",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Seleziona un file video valido.",
   "alerts.fileTooLarge": "Il file è troppo grande. Massimo: 1 GB.",

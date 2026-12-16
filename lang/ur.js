@@ -28,6 +28,7 @@ window.VTF_LANGS.ur = {
   "results.empty": "ابھی تک کوئی فریم نہیں نکالا گیا۔",
   "faq.title": "اکثر پوچھے گئے سوالات",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "براؤزر میں ویڈیو فریم نکالنے والا",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "براہِ کرم درست ویڈیو فائل منتخب کریں۔",
   "alerts.fileTooLarge": "فائل بہت بڑی ہے۔ زیادہ سے زیادہ: 1 GB.",

@@ -29,6 +29,7 @@ window.VTF_LANGS.ro = {
   "results.empty": "Încă nu au fost extrase cadre.",
   "faq.title": "FAQ",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "Extractor de cadre video în browser",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Alegeți un fișier video valid.",
   "alerts.fileTooLarge": "Fișier prea mare. Maxim: 1 GB.",

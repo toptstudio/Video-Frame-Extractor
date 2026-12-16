@@ -29,6 +29,7 @@ window.VTF_LANGS.ms = {
   "results.empty": "Belum ada bingkai diekstrak.",
   "faq.title": "FAQ",
   "footer.title": "Video to Frames",
+  "footer.subtitle": "Pengekstrak bingkai video dalam pelayar",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Sila pilih fail video yang sah.",
   "alerts.fileTooLarge": "Fail terlalu besar. Maksimum: 1GB.",
