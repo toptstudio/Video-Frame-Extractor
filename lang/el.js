@@ -29,7 +29,6 @@ window.VTF_LANGS.el = {
   "results.empty": "Δεν έχουν εξαχθεί ακόμη καρέ.",
   "faq.title": "FAQ",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Εξαγωγέας καρέ βίντεο στον περιηγητή · Ιδιωτικό και ασφαλές",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Επιλέξτε έγκυρο αρχείο βίντεο.",
   "alerts.fileTooLarge": "Το αρχείο είναι πολύ μεγάλο. Μέγιστο: 1 GB.",

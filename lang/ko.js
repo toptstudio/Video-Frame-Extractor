@@ -28,7 +28,6 @@ window.VTF_LANGS.ko = {
   "results.empty": "아직 추출된 프레임이 없습니다.",
   "faq.title": "자주 묻는 질문",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "브라우저 기반 비디오 프레임 추출기 · 비공개 및 안전",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "유효한 비디오 파일을 선택하세요.",
   "alerts.fileTooLarge": "파일이 너무 큽니다. 최대: 1 GB.",

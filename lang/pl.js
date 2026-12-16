@@ -29,7 +29,6 @@ window.VTF_LANGS.pl = {
   "results.empty": "Nie wyodrębniono jeszcze żadnych klatek.",
   "faq.title": "FAQ",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Ekstraktor klatek wideo w przeglądarce · Prywatnie i bezpiecznie",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Wybierz prawidłowy plik wideo.",
   "alerts.fileTooLarge": "Plik jest zbyt duży. Maksymalnie: 1 GB.",

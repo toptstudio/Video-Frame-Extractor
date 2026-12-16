@@ -28,7 +28,6 @@ window.VTF_LANGS.hi = {
   "results.empty": "अभी तक कोई फ़्रेम नहीं निकाला गया है।",
   "faq.title": "सामान्य प्रश्न",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "ब्राउज़र-आधारित वीडियो फ़्रेम एक्सट्रैक्टर · निजी और सुरक्षित",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "कृपया एक मान्य वीडियो फ़ाइल चुनें।",
   "alerts.fileTooLarge": "फ़ाइल बहुत बड़ी है। अधिकतम: 1GB।",

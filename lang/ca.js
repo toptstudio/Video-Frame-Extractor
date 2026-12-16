@@ -32,7 +32,6 @@ window.VTF_LANGS.ca = {
   "results.emptyHint": "Puja un vídeo i extreu-ne fotogrames. Apareixeran aquí.",
   "faq.title": "Preguntes freqüents",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Eina per extreure fotogrames al navegador · Privat i segur",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Selecciona un fitxer de vídeo vàlid.",
   "alerts.fileTooLarge": "El fitxer és massa gran. Màxim: 1 GB.",

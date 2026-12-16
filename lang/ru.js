@@ -28,7 +28,6 @@ window.VTF_LANGS.ru = {
   "results.empty": "Кадры ещё не извлечены.",
   "faq.title": "Частые вопросы",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Браузерный экстрактор кадров из видео · приватно и безопасно",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Выберите допустимый видеофайл.",
   "alerts.fileTooLarge": "Файл слишком большой. Максимум: 1 ГБ.",

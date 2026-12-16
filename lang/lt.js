@@ -32,7 +32,6 @@ window.VTF_LANGS.lt = {
   "results.emptyHint": "Įkelkite vaizdo įrašą ir ištraukite kadrus. Jie bus rodomi čia.",
   "faq.title": "Dažniausiai užduodami klausimai",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Vaizdo įrašų kadrų ištraukimo įrankis naršyklėje · Privatu ir saugu",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Pasirinkite tinkamą vaizdo įrašo failą.",
   "alerts.fileTooLarge": "Failas per didelis. Didžiausias dydis: 1 GB.",

@@ -28,7 +28,6 @@ window.VTF_LANGS.ar = {
   "results.empty": "لم يتم استخراج أي إطار بعد.",
   "faq.title": "الأسئلة الشائعة",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "أداة استخراج إطارات الفيديو داخل المتصفح · خاصة وآمنة",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "يرجى اختيار ملف فيديو صالح.",
   "alerts.fileTooLarge": "الملف كبير جدًا. الحد الأقصى: 1 جيجابايت.",

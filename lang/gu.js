@@ -28,7 +28,6 @@ window.VTF_LANGS.gu = {
   "results.empty": "હજી સુધી કોઈ ફ્રેમ કાઢવામાં આવી નથી.",
   "faq.title": "વારંવાર પૂછાતા પ્રશ્નો",
   "footer.title": "વિડિયો થી ફ્રેમ્સ",
-  "footer.subtitle": "ઝડપી, ખાનગી અને બ્રાઉઝર આધારિત ફ્રેમ એક્સ્ટ્રેક્ટર.",
   "footer.github": "GitHub પર પ્રોજેક્ટ જુઓ",
   "alerts.invalidFileType": "કૃપા કરીને માન્ય વિડિયો ફાઇલ પસંદ કરો.",
   "alerts.fileTooLarge": "ફાઇલ ખૂબ મોટી છે. 1GB કરતાં નાની ફાઇલ ઉપયોગ કરો.",

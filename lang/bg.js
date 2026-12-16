@@ -32,7 +32,6 @@ window.VTF_LANGS.bg = {
   "results.emptyHint": "Качете видео и извлечете кадри. Те ще се появят тук.",
   "faq.title": "Често задавани въпроси",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Извличане на видео кадри в браузъра · Поверително и сигурно",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Моля, изберете валиден видео файл.",
   "alerts.fileTooLarge": "Файлът е твърде голям. Максимум: 1 GB.",

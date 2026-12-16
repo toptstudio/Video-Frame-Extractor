@@ -28,7 +28,6 @@ window.VTF_LANGS.zh = {
   "results.empty": "尚未提取任何帧。",
   "faq.title": "常见问题",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "在浏览器中提取视频帧 · 私密且安全",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "请选择有效的视频文件。",
   "alerts.fileTooLarge": "文件过大。最大：1GB。",

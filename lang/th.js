@@ -29,7 +29,6 @@ window.VTF_LANGS.th = {
   "results.empty": "ยังไม่มีการแยกเฟรม",
   "faq.title": "คำถามที่พบบ่อย",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "ตัวแยกเฟรมวิดีโอในเบราว์เซอร์ · ส่วนตัวและปลอดภัย",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "โปรดเลือกไฟล์วิดีโอที่ถูกต้อง",
   "alerts.fileTooLarge": "ไฟล์มีขนาดใหญ่เกินไป สูงสุด: 1GB",

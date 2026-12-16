@@ -29,7 +29,6 @@ window.VTF_LANGS.ne = {
   "results.empty": "अहिलेसम्म फ्रेमहरू निकालिएका छैनन्।",
   "faq.title": "बारम्बार सोधिने प्रश्नहरू",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "छिटो, निजी, ब्राउजर-आधारित फ्रेम एक्स्ट्र्याक्टर।",
   "footer.github": "GitHub मा प्रोजेक्ट हेर्नुहोस्",
   "alerts.invalidFileType": "कृपया मान्य भिडियो फाइल छान्नुहोस्।",
   "alerts.fileTooLarge": "फाइल धेरै ठूलो छ। 1GB भन्दा कम प्रयोग गर्नुहोस्।",

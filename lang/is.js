@@ -32,7 +32,6 @@ window.VTF_LANGS.is = {
   "results.emptyHint": "Hladdu upp myndskeiði og taktu út ramma. Þeir birtast hér.",
   "faq.title": "Algengar spurningar",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Tól til að taka ramma úr myndskeiðum í vafra · Einkamál og öruggt",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Veldu gilt myndskeið.",
   "alerts.fileTooLarge": "Skráin er of stór. Hámark: 1 GB.",

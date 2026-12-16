@@ -29,7 +29,6 @@ window.VTF_LANGS.uk = {
   "results.empty": "Кадри ще не витягнуто.",
   "faq.title": "FAQ",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Витяг кадрів із відео в браузері · Приватно та безпечно",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Оберіть дійсний відеофайл.",
   "alerts.fileTooLarge": "Файл завеликий. Максимум: 1 GB.",

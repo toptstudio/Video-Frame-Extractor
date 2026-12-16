@@ -32,7 +32,6 @@ window.VTF_LANGS.sr = {
   "results.emptyHint": "Отпремите видео и издвојите кадрове. Појавиће се овде.",
   "faq.title": "Честа питања",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Алат за издвајање кадрова у прегледачу · Приватно и безбедно",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Изаберите исправну видео датотеку.",
   "alerts.fileTooLarge": "Датотека је превелика. Максимум: 1 GB.",

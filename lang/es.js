@@ -28,7 +28,6 @@ window.VTF_LANGS.es = {
   "results.empty": "Todavía no se han extraído fotogramas.",
   "faq.title": "Preguntas frecuentes",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Extractor de fotogramas en el navegador · Privado y seguro",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Selecciona un archivo de video válido.",
   "alerts.fileTooLarge": "El archivo es demasiado grande. Máximo: 1 GB.",

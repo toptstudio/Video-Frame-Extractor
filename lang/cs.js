@@ -29,7 +29,6 @@ window.VTF_LANGS.cs = {
   "results.empty": "Zatím nebyly extrahovány žádné snímky.",
   "faq.title": "FAQ",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Extraktor snímků z videa v prohlížeči · Soukromý a zabezpečený",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Vyberte prosím platný video soubor.",
   "alerts.fileTooLarge": "Soubor je příliš velký. Maximum: 1 GB.",

@@ -29,7 +29,6 @@ window.VTF_LANGS.kn = {
   "results.empty": "ಇನ್ನೂ ಫ್ರೇಮ್‌ಗಳು ತೆಗೆದಿಲ್ಲ.",
   "faq.title": "ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "ತ್ವರಿತ, ಖಾಸಗಿ, ಬ್ರೌಸರ್ ಆಧಾರಿತ ಫ್ರೇಮ್ ಎಕ್ಸ್‌ಟ್ರಾಕ್ಟರ್.",
   "footer.github": "GitHub ನಲ್ಲಿ ಪ್ರಾಜೆಕ್ಟ್ ನೋಡಿ",
   "alerts.invalidFileType": "ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ವೀಡಿಯೋ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ.",
   "alerts.fileTooLarge": "ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದು. 1GB ಒಳಗಿನ ಫೈಲ್ ಬಳಸಿ.",

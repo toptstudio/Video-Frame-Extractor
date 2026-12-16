@@ -32,7 +32,6 @@ window.VTF_LANGS.fi = {
   "results.emptyHint": "Lataa video ja poimi ruutuja. Ne näkyvät täällä.",
   "faq.title": "Usein kysytyt kysymykset",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Videon ruutujen poiminta selaimessa · Yksityinen ja turvallinen",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Valitse kelvollinen videotiedosto.",
   "alerts.fileTooLarge": "Tiedosto on liian suuri. Enimmäiskoko: 1 Gt.",

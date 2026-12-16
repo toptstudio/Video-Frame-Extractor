@@ -29,7 +29,6 @@ window.VTF_LANGS.fa = {
   "results.empty": "هنوز فریمی استخراج نشده است.",
   "faq.title": "سوالات متداول",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "استخراج‌کننده فریم ویدیو در مرورگر · خصوصی و امن",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "لطفاً یک فایل ویدیویی معتبر انتخاب کنید.",
   "alerts.fileTooLarge": "فایل خیلی بزرگ است. حداکثر: ۱ گیگابایت.",

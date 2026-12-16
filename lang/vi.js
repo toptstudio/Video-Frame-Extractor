@@ -29,7 +29,6 @@ window.VTF_LANGS.vi = {
   "results.empty": "Chưa có khung hình nào được tách.",
   "faq.title": "Câu hỏi thường gặp",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Công cụ tách khung hình video trong trình duyệt · Riêng tư & an toàn",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Vui lòng chọn một tệp video hợp lệ.",
   "alerts.fileTooLarge": "Tệp quá lớn. Tối đa: 1GB.",

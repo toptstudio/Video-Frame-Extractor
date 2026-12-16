@@ -28,7 +28,6 @@ window.VTF_LANGS.pa = {
   "results.empty": "ਹਾਲੇ ਤੱਕ ਕੋਈ ਫ੍ਰੇਮ ਨਹੀਂ ਕੱਢਿਆ ਗਿਆ।",
   "faq.title": "ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ",
   "footer.title": "ਵੀਡੀਓ ਤੋਂ ਫ੍ਰੇਮ",
-  "footer.subtitle": "ਤੇਜ਼, ਨਿੱਜੀ ਅਤੇ ਬ੍ਰਾਊਜ਼ਰ-ਅਧਾਰਿਤ ਫ੍ਰੇਮ ਐਕਸਟ੍ਰੈਕਟਰ।",
   "footer.github": "GitHub ਤੇ ਪ੍ਰੋਜੈਕਟ ਵੇਖੋ",
   "alerts.invalidFileType": "ਕਿਰਪਾ ਕਰਕੇ ਠੀਕ ਵੀਡੀਓ ਫਾਈਲ ਚੁਣੋ।",
   "alerts.fileTooLarge": "ਫਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ। 1GB ਤੋਂ ਛੋਟੀ ਫਾਈਲ ਵਰਤੋ।",

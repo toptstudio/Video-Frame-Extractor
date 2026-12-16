@@ -32,7 +32,6 @@ window.VTF_LANGS.az = {
   "results.emptyHint": "Video yükləyin və kadrları çıxarın. Kadrlar burada görünəcək.",
   "faq.title": "Tez-tez verilən suallar",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Brauzerdə video kadrlarının çıxarılması · Məxfi və təhlükəsiz",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Düzgün video faylı seçin.",
   "alerts.fileTooLarge": "Fayl çox böyükdür. Maksimum: 1 GB.",

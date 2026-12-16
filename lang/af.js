@@ -32,7 +32,6 @@ window.VTF_LANGS.af = {
   "results.emptyHint": "Laai 'n video op en haal rame uit. Jou rame sal hier verskyn.",
   "faq.title": "Gereelde vrae",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Video-raamonttrekker in die blaaier · Privaat en veilig",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Kies asseblief 'n geldige videolêer.",
   "alerts.fileTooLarge": "Lêer te groot. Maksimum: 1 GB.",

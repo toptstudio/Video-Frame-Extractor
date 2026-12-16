@@ -28,7 +28,6 @@ window.VTF_LANGS.id = {
   "results.empty": "Belum ada frame yang diekstrak.",
   "faq.title": "Pertanyaan umum",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Ekstraktor frame video di browser · Pribadi & aman",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Pilih file video yang valid.",
   "alerts.fileTooLarge": "File terlalu besar. Maksimum: 1 GB.",

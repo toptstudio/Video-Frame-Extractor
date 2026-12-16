@@ -29,7 +29,6 @@ window.VTF_LANGS.si = {
   "results.empty": "තවම රාමු ලබාගෙන නැත.",
   "faq.title": "නිතර අසන ප්‍රශ්න",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "ඉක්මන්, රහස්‍ය, බ්‍රවුසර-මූලික රාමු ලබාගැනීමේ මෙවලම.",
   "footer.github": "GitHub හි ව්‍යාපෘතිය බලන්න",
   "alerts.invalidFileType": "කරුණාකර වලංගු වීඩියෝ ගොනුවක් තෝරන්න.",
   "alerts.fileTooLarge": "ගොනුව ඉතා විශාලයි. 1GB ට අඩු ගොනුවක් භාවිතා කරන්න.",

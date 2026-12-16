@@ -28,7 +28,6 @@ window.VTF_LANGS.bn = {
   "results.empty": "এখনও কোনো ফ্রেম বের করা হয়নি।",
   "faq.title": "সাধারণ প্রশ্ন",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "ব্রাউজার-ভিত্তিক ভিডিও ফ্রেম এক্সট্র্যাক্টর · ব্যক্তিগত ও সুরক্ষিত",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "অনুগ্রহ করে একটি বৈধ ভিডিও ফাইল নির্বাচন করুন।",
   "alerts.fileTooLarge": "ফাইল খুব বড়। সর্বোচ্চ: 1GB।",

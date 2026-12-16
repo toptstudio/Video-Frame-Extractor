@@ -29,7 +29,6 @@ window.VTF_LANGS.he = {
   "results.empty": "עדיין לא חולצו פריימים.",
   "faq.title": "FAQ",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "חולץ פריימים מהווידאו בדפדפן · פרטי ומאובטח",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "יש לבחור קובץ וידאו תקין.",
   "alerts.fileTooLarge": "הקובץ גדול מדי. המקסימום: 1GB.",

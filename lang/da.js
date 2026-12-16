@@ -32,7 +32,6 @@ window.VTF_LANGS.da = {
   "results.emptyHint": "Upload en video, og udtræk billeder. De vises her.",
   "faq.title": "Ofte stillede spørgsmål",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Video-frameværktøj i browseren · Privat og sikkert",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Vælg venligst en gyldig videofil.",
   "alerts.fileTooLarge": "Filen er for stor. Maksimum: 1 GB.",

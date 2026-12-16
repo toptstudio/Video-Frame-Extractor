@@ -28,7 +28,6 @@ window.VTF_LANGS.fr = {
   "results.empty": "Aucune image n’a encore été extraite.",
   "faq.title": "Questions fréquentes",
   "footer.title": "Video to Frames",
-  "footer.subtitle": "Extracteur d’images vidéo dans le navigateur · privé et sécurisé",
   "footer.github": "GitHub",
   "alerts.invalidFileType": "Veuillez choisir un fichier vidéo valide.",
   "alerts.fileTooLarge": "Le fichier est trop volumineux. Taille maximale : 1 Go.",
