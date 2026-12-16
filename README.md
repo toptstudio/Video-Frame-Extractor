@@ -201,3 +201,28 @@ Topt Studio
 GitHub: [Topt Studio](https://github.com/toptstudio)
 
 Repository: [Video Frame Extractor](https://github.com/toptstudio/Video-Frame-Extractor)
+
+
+## Offline Use
+
+The app's service worker caches the app shell and all 57 supported language files in the browser after the first successful online visit.
+
+1. Open the exact site address while connected to the internet.
+2. Keep the page open until it has fully loaded and service-worker installation has completed.
+3. Reload once while still online.
+4. Reopen that same address while offline to use the cached app.
+
+**Each host needs its own first online visit.** GitHub Pages and Cloudflare Workers have different origins, so the browser keeps separate offline caches for each address.
+
+## Deploy to Cloudflare Workers
+
+The `wrangler.jsonc` file configures this repository as a Cloudflare Workers static-assets site. It publishes `index.html`, `sw.js`, `manifest.json`, `icon.svg`, and the complete `lang/` folder under the same HTTPS origin.
+
+From the repository root, run:
+
+```bash
+npx wrangler@latest login
+npx wrangler@latest deploy
+```
+
+The configuration names the Worker `vf`, matching `https://vf.toptstudio.workers.dev/`. Sign in to the Cloudflare account that owns the `toptstudio.workers.dev` subdomain before deploying. Then open the Cloudflare URL online once and allow its service worker to install before testing offline.
