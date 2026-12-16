@@ -103,6 +103,7 @@ Examples:
 * Serbian
 * Slovak
 * Swahili
+* Persian
 
 ## Browser Support
 
