@@ -6,11 +6,11 @@ A free, browser-based tool for capturing, previewing, and downloading frames fro
 
 Open the deployed version here:
 
-**https://toptstudio.github.io/video-frame-extractor/**
+**[Open Video Frame Extractor](https://toptstudio.github.io/Video-Frame-Extractor/)**
 
 Repository:
 
-**https://github.com/toptstudio/video-frame-extractor**
+**[View the source repository on GitHub](https://github.com/toptstudio/Video-Frame-Extractor)**
 
 ## Features
 
@@ -93,6 +93,16 @@ Examples:
 * Malayalam
 * Nepali
 * Sinhala
+* Afrikaans
+* Bulgarian
+* Catalan
+* Danish
+* Finnish
+* Hungarian
+* Norwegian Bokmål
+* Serbian
+* Slovak
+* Swahili
 
 ## Browser Support
 
@@ -177,6 +187,6 @@ See the `LICENSE` file for details.
 
 Topt Studio
 
-GitHub: https://github.com/toptstudio
+GitHub: [Topt Studio](https://github.com/toptstudio)
 
-Repository: https://github.com/toptstudio/video-frame-extractor
+Repository: [Video Frame Extractor](https://github.com/toptstudio/Video-Frame-Extractor)
