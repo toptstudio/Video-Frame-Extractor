@@ -1,4 +1,5 @@
 const CACHE_NAME = 'vtf-v2';
+const NETWORK_TIMEOUT_MS = 500;
 const APP_ROOT = new URL('./', self.registration.scope);
 const appURL = (path) => new URL(path, APP_ROOT).href;
 
@@ -38,6 +39,16 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
+async function fetchWithTimeout(request, timeoutMs) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(request, { signal: controller.signal });
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -51,7 +62,7 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const response = await fetch(request);
+        const response = await fetchWithTimeout(request, NETWORK_TIMEOUT_MS);
         if (response && response.ok) {
           const cache = await caches.open(CACHE_NAME);
           await cache.put(request, response.clone());
@@ -74,7 +85,7 @@ self.addEventListener('fetch', (event) => {
   if (isLanguageFile) {
     event.respondWith((async () => {
       try {
-        const response = await fetch(request);
+        const response = await fetchWithTimeout(request, NETWORK_TIMEOUT_MS);
         if (response && response.ok) {
           const cache = await caches.open(CACHE_NAME);
           await cache.put(request, response.clone());
