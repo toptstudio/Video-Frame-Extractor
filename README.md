@@ -4,7 +4,7 @@ Extract frames from video files in your browser. Videos are processed locally an
 
 ## Live Demo
 
-[Open Video Frame Extractor](https://toptstudio.github.io/Video-Frame-Extractor/)
+[Open Video Frame Extractor](https://vf.toptstudio.workers.dev)
 
 [Source repository](https://github.com/toptstudio/Video-Frame-Extractor)
 
@@ -27,25 +27,15 @@ Extract frames from video files in your browser. Videos are processed locally an
 4. Preview the results.
 5. Download individual frames or the ZIP archive.
 
-## Run Locally
-
-From the project directory, start a local server:
-
-```bash
-python -m http.server 8000
-```
-
-Open [http://localhost:8000](http://localhost:8000).
-
 ## Project Files
 
-- `index.html` — application interface and logic
-- `lang/` — translation files
-- `sw.js` — offline support
-- `manifest.json` — web app settings
-- `icon.svg` — application icon
-- `robots.txt` and `sitemap.xml` — search engine files
-- `wrangler.jsonc` — Cloudflare Workers configuration
+- `index.html` application interface and logic
+- `lang/` translation files
+- `sw.js` offline support
+- `manifest.json` web app settings
+- `icon.svg` application icon
+- `robots.txt` and `sitemap.xml` search engine files
+- `wrangler.jsonc` Cloudflare Workers configuration
 
 ## Browser Requirements
 
@@ -53,7 +43,9 @@ A modern browser with HTML5 video, Canvas, and File API support.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT.
+
+See [LICENSE](LICENSE).
 
 ## Author
 
