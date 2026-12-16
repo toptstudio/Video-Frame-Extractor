@@ -109,6 +109,11 @@ Examples:
 * Croatian
 * Icelandic
 * Lithuanian
+* Amharic
+* Kazakh
+* Uzbek
+* Yoruba
+* Zulu
 
 ## Browser Support
 
@@ -180,7 +185,7 @@ Possible future improvements:
 * custom naming for output files
 * thumbnail generation improvements
 * better mobile interaction
-* PWA support
+* PWA install and offline improvements
 * more language packs
 
 ## License
