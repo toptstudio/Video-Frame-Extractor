@@ -1,0 +1,7 @@
+# Project and deployment metadata (not website assets)
+README.md
+LICENSE
+wrangler.jsonc
+wrangler.toml
+.assetsignore
+.nojekyll
