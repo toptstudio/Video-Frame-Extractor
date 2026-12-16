@@ -21,7 +21,6 @@ const APP_SHELL = [
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // Pre-cache the complete app, including every translation, for first-visit offline use.
     await cache.addAll(APP_SHELL);
     await self.skipWaiting();
   })());
@@ -73,7 +72,6 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (isLanguageFile) {
-    // Network-first keeps translations current online and uses the pre-cached copy offline.
     event.respondWith((async () => {
       try {
         const response = await fetch(request);
@@ -95,7 +93,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for the app's static files; fill the cache on first successful request.
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;

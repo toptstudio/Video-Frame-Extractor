@@ -1,4 +1,3 @@
-# Project, source-control, and deployment metadata (not website assets)
 README.md
 LICENSE
 wrangler.jsonc
@@ -7,7 +6,5 @@ wrangler.toml
 .gitignore
 .git/
 .nojekyll
-
-# Local tooling directories (not website assets)
 node_modules/
 .wrangler/

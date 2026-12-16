@@ -1,203 +1,60 @@
 # Video Frame Extractor
 
-A free, browser-based tool for capturing, previewing, and downloading frames from video files. Everything runs locally in the browser, so there are no uploads, no server processing, and no external dependencies required for the app itself.
+Extract frames from video files in your browser. Videos are processed locally and are not uploaded.
 
 ## Live Demo
 
-Open the deployed version here:
+[Open Video Frame Extractor](https://toptstudio.github.io/Video-Frame-Extractor/)
 
-**[Open Video Frame Extractor](https://toptstudio.github.io/Video-Frame-Extractor/)**
-
-Repository:
-
-**[View the source repository on GitHub](https://github.com/toptstudio/Video-Frame-Extractor)**
+[Source repository](https://github.com/toptstudio/Video-Frame-Extractor)
 
 ## Features
 
-* Fully client-side video frame extraction
-* Drag and drop video loading
-* Precise timestamp capture
-* Frame preview in a responsive grid
-* Download individual frames
-* Export multiple frames when available
-* Local-only processing for privacy
-* Responsive layout for desktop and mobile
-* Multi-language support
-* Offline-friendly usage after download
+- Set the start and end times.
+- Choose the extraction frame rate.
+- Export frames as JPG or PNG.
+- Preview frames before downloading.
+- Download individual frames or all frames as a ZIP.
+- Use the app on desktop or mobile.
+- Select from 57 interface languages.
+- Continue using the app offline after its first successful load.
 
-## How It Works
+## How to Use
 
-1. Open the app in your browser.
-2. Add a video file by dragging it into the page or selecting it manually.
-3. Scrub through the video or enter a precise time.
-4. Capture a frame at the current position.
-5. Preview the extracted frames.
-6. Download the frame you need.
+1. Open the app and add a video.
+2. Set the start time, end time, frame rate, and output format.
+3. Select **Extract Frames**.
+4. Preview the results.
+5. Download individual frames or the ZIP archive.
 
-## Quick Start
+## Run Locally
 
-### Open Locally
-
-You can use the app directly by opening `index.html` in a browser.
-
-### Run a Local Server
-
-If your browser blocks local file access, run a simple static server.
-
-Python:
+From the project directory, start a local server:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit:
+Open [http://localhost:8000](http://localhost:8000).
 
-```text
-http://localhost:8000
-```
+## Project Files
 
-Node.js:
+- `index.html` — application interface and logic
+- `lang/` — translation files
+- `sw.js` — offline support
+- `manifest.json` — web app settings
+- `icon.svg` — application icon
+- `robots.txt` and `sitemap.xml` — search engine files
+- `wrangler.jsonc` — Cloudflare Workers configuration
 
-```bash
-npm install -g serve
-serve .
-```
+## Browser Requirements
 
-Then open the local address shown in the terminal.
-
-## Project Structure
-
-```text
-video-frame-extractor/
-├── index.html
-├── lang/
-├── LICENSE
-└── README.md
-```
-
-## Supported Languages
-
-The project includes multiple language files and can be extended easily.
-
-Examples:
-
-* English
-* Bengali
-* Hindi
-* Tamil
-* Telugu
-* Gujarati
-* Marathi
-* Punjabi
-* Kannada
-* Malayalam
-* Nepali
-* Sinhala
-* Afrikaans
-* Bulgarian
-* Catalan
-* Danish
-* Finnish
-* Hungarian
-* Norwegian Bokmål
-* Serbian
-* Slovak
-* Swahili
-* Persian
-* Azerbaijani
-* Estonian
-* Croatian
-* Icelandic
-* Lithuanian
-* Amharic
-* Kazakh
-* Uzbek
-* Yoruba
-* Zulu
-
-## Browser Support
-
-This project is designed for modern browsers that support:
-
-* HTML5 video
-* Canvas
-* File APIs
-* Local JavaScript execution
-
-Recommended browsers:
-
-* Chrome
-* Edge
-* Firefox
-* Safari
-* Brave
-
-## Privacy
-
-All processing happens locally inside your browser.
-
-That means:
-
-* no uploads
-* no cloud processing
-* no analytics
-* no telemetry
-* no account required
-
-## Technologies Used
-
-* HTML5
-* CSS3
-* Vanilla JavaScript
-* HTML5 Video API
-* Canvas API
-
-No external framework is required for the core application.
-
-## Contributing
-
-Contributions are welcome.
-
-Useful contributions include:
-
-* bug fixes
-* interface improvements
-* accessibility enhancements
-* performance improvements
-* more language translations
-* documentation cleanup
-* export workflow improvements
-
-### Suggested Workflow
-
-1. Fork the repository.
-2. Create a branch for your change.
-3. Make the update.
-4. Test locally.
-5. Open a pull request with a clear summary.
-
-## Roadmap
-
-Possible future improvements:
-
-* batch export
-* keyboard shortcuts
-* custom naming for output files
-* thumbnail generation improvements
-* better mobile interaction
-* PWA support
-* more language packs
+A modern browser with HTML5 video, Canvas, and File API support.
 
 ## License
 
-This project is licensed under the MIT License.
-
-See the `LICENSE` file for details.
+MIT. See [LICENSE](LICENSE).
 
 ## Author
 
-Topt Studio
-
-GitHub: [Topt Studio](https://github.com/toptstudio)
-
-Repository: [Video Frame Extractor](https://github.com/toptstudio/Video-Frame-Extractor)
+[Topt Studio](https://github.com/toptstudio)
