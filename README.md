@@ -35,7 +35,6 @@ Extract frames from video files in your browser. Videos are processed locally an
 - `manifest.json` web app settings
 - `icon.svg` application icon
 - `robots.txt` and `sitemap.xml` search engine files
-- `wrangler.jsonc` Cloudflare Workers configuration
 
 ## Browser Requirements
 
