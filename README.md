@@ -4,7 +4,7 @@ Extract frames from video files in your browser. Videos are processed locally an
 
 ## Live Demo
 
-[Open Video Frame Extractor](https://vf.toptstudio.workers.dev)
+[Open Video Frame Extractor](https://vf.toptstudio.xyz)
 
 [Source repository](https://github.com/toptstudio/Video-Frame-Extractor)
 
