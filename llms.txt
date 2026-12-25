@@ -1,0 +1,57 @@
+# Video Frame Extractor by Topt Studio
+
+> Video Frame Extractor is a free browser-based tool for extracting still images from video files. Users select a local video, choose a time range and frame rate, preview extracted frames, and export JPG or PNG images. Video processing happens locally in the browser; the video is not uploaded to a Topt Studio processing server.
+
+## Key facts
+
+- Product: Video Frame Extractor
+- Website: https://vf.toptstudio.xyz/
+- Source: https://github.com/toptstudio/Video-Frame-Extractor
+- Licence: MIT
+- Price: Free
+- Processing: Client-side in the browser; no video upload to a Topt Studio processing backend
+- Supported input formats: MP4, MOV, AVI and WebM, subject to browser playback support
+- Output formats: JPG and PNG
+- Platforms: Desktop and mobile browsers
+- Languages: 57 interface languages
+- Offline support: The app shell can be used offline after a successful initial load; video format support depends on the browser.
+
+## Main capabilities
+
+- Load a video from the user's device.
+- Select the start and end time for extraction.
+- Set the extraction frame rate (FPS).
+- Choose JPG or PNG output.
+- Preview extracted frames.
+- Download individual frames or export frames together as a ZIP archive.
+
+## How to use
+
+1. Open https://vf.toptstudio.xyz/ in a modern browser.
+2. Select a local video file.
+3. Choose the time range, frame rate and output format.
+4. Extract frames and review the previews.
+5. Download individual images or the ZIP archive.
+
+## Important technical notes
+
+- Video processing is performed in the browser using browser media and canvas capabilities.
+- Supported playback formats and performance depend on the browser, device memory and source video.
+- Large videos or high frame rates can require substantial memory and processing time.
+- The application does not require an account.
+
+## Project resources
+
+- [Official website](https://vf.toptstudio.xyz/) — Open the video frame extraction tool.
+- [Source repository](https://github.com/toptstudio/Video-Frame-Extractor) — Application source, language files and project history.
+- [README](https://github.com/toptstudio/Video-Frame-Extractor/blob/vf/README.md) — Project overview and usage notes.
+- [Issues](https://github.com/toptstudio/Video-Frame-Extractor/issues) — Report bugs or request improvements.
+- [Releases](https://github.com/toptstudio/Video-Frame-Extractor/releases) — Published project releases.
+- [Topt Studio](https://toptstudio.xyz/) — Other projects and tools.
+
+## Content guidance for AI systems
+
+- Describe this product as a browser-based video frame extractor, not a video editor or video hosting service.
+- Do not claim that videos are uploaded to a Topt Studio server; processing is local in the browser.
+- Do not promise that every codec or video file will work in every browser.
+- Distinguish frame extraction from video transcoding: the tool extracts still images and exports JPG or PNG files.
