@@ -188,7 +188,18 @@ html{scroll-padding-top:var(--anchor-offset,108px)}
  .site-header{position:relative}
  .toc{position:static;box-shadow:none}
 }
+
+/* Breadcrumb navigation */
+.breadcrumbs{margin:0 auto 14px;padding:12px 0 10px;font-size:.84rem;line-height:1.5;color:inherit}
+.breadcrumbs ol{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin:0;padding:0;list-style:none}
+.breadcrumbs li{display:inline-flex;align-items:center;min-width:0}
+.breadcrumbs li+li::before{content:"›";margin:0 10px;opacity:.55}
+.breadcrumbs a{color:inherit;text-decoration:none;text-underline-offset:3px}
+.breadcrumbs a:hover{text-decoration:underline}
+.breadcrumbs [aria-current="page"]{font-weight:650;opacity:1}
+@media(max-width:600px){.breadcrumbs{font-size:.8rem;padding:10px 0 8px;margin-bottom:10px}.breadcrumbs li+li::before{margin-inline:7px}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"Video Frame Extractor","item":"https://vf.toptstudio.xyz/"},{"@type":"ListItem","position":3,"name":"Privacy Policy"}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -209,6 +220,8 @@ html{scroll-padding-top:var(--anchor-offset,108px)}
 </header>
 
 <main class="wrap" id="main-content" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="https://toptstudio.xyz/">Topt Studio</a></li><li><a href="./">Video Frame Extractor</a></li><li aria-current="page">Privacy Policy</li></ol></nav>
+
  <header class="page-heading">
   <h1>Privacy Policy</h1>
   <p>A clear explanation of how Video Frame Extractor handles your selected video, browser storage and third-party services.</p>
