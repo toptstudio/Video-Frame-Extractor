@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://vf.toptstudio.xyz/sitemap.xml
 Sitemap: https://vf.toptstudio.xyz/sitemap.txt
