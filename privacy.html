@@ -123,9 +123,75 @@ a:focus-visible{outline:3px solid #ba7a1b;outline-offset:4px;border-radius:5px}
  html{scroll-behavior:auto}
  *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+<style id="reading-skip-link">
+.skip-link{
+ position:absolute;top:8px;left:8px;z-index:100;transform:translateY(-160%);
+ padding:10px 14px;border:1px solid var(--navy);border-radius:9px;
+ background:var(--navy);color:#fff;font-size:.88rem;font-weight:750;
+ text-decoration:none;box-shadow:var(--shadow-soft);
+}
+.skip-link:focus{transform:translateY(0)}
+</style>
+</style>
+<style id="reading-ui-refinement">
+:root{--muted:#58666c}
+html{scroll-padding-top:var(--anchor-offset,108px)}
+.guide-section,.policy-section{scroll-margin-top:0!important}
+.toc{min-width:0}
+.toc-title{color:var(--muted);font-size:.68rem;letter-spacing:.11em}
+.toc-links{display:contents}
+.toc a{
+ display:flex;align-items:center;min-height:40px;margin:3px 0;padding:8px 10px;
+ border:1px solid transparent;border-radius:9px;background:transparent;
+ color:var(--body);font-size:.83rem;font-weight:630;line-height:1.4;
+ text-decoration:none;transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.toc a:hover:not([aria-current="location"]){border-color:var(--line);background:var(--surface-soft);color:var(--ink)}
+.toc a[aria-current="location"]{
+ border-color:#c98d39;background:#f6e6c5;color:#674000;font-weight:800;
+ box-shadow:inset 3px 0 0 #a86600;
+}
+.toc a:focus-visible{outline:3px solid #9b5c00;outline-offset:3px}
+@media(max-width:900px){
+ .content-layout,.policy-layout{display:block}
+ .toc{
+  position:sticky;top:calc(var(--site-header-height,76px) + 1px);z-index:25;
+  display:grid;grid-template-columns:1fr;gap:6px;min-width:0;
+  margin:0 0 14px;padding:10px 0 9px;border:0;border-bottom:1px solid var(--line);
+  background:rgba(245,244,239,.985);box-shadow:0 7px 16px rgba(27,39,43,.07);
+ }
+ .toc-title{margin:0;font-size:.64rem}
+ .toc-links{
+  display:flex;align-items:center;gap:6px;min-width:0;
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  scrollbar-color:var(--line-strong) transparent;padding:0 1px 4px;
+ }
+ .toc a{
+  flex:0 0 auto;min-height:44px;margin:0;padding:8px 12px;
+  border:1px solid var(--line);border-radius:999px;background:var(--surface);
+  font-size:.78rem;line-height:1.3;white-space:nowrap;
+ }
+ .toc a[aria-current="location"]{
+  border-color:#c98d39;background:#f6e6c5;color:#674000;
+  box-shadow:inset 0 -3px 0 #a86600;
+ }
+ .guide,.policy-content{max-width:none}
+}
+@media(max-width:620px){
+ .toc{gap:5px}
+ .toc-title{font-size:.61rem}
+ .toc-links{gap:5px}
+ .toc a{font-size:.75rem;padding:8px 11px}
+}
+@media(max-width:900px) and (max-height:520px){
+ .site-header{position:relative}
+ .toc{position:static;box-shadow:none}
+}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
  <div class="wrap header-inner">
   <a class="brand" href="https://toptstudio.xyz/" aria-label="Topt Studio home">
@@ -142,7 +208,7 @@ a:focus-visible{outline:3px solid #ba7a1b;outline-offset:4px;border-radius:5px}
  </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main-content" tabindex="-1">
  <header class="page-heading">
   <h1>Privacy Policy</h1>
   <p>A clear explanation of how Video Frame Extractor handles your selected video, browser storage and third-party services.</p>
@@ -226,111 +292,139 @@ a:focus-visible{outline:3px solid #ba7a1b;outline-offset:4px;border-radius:5px}
 
 <script>
 (() => {
- const toc = document.querySelector('.toc');
+ const root = document.documentElement;
  const header = document.querySelector('.site-header');
- if (!toc || !header) return;
+ const toc = document.querySelector('.toc');
+ if (!header || !toc) return;
 
- const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+ const links = Array.from(toc.querySelectorAll('.toc-links a[href^="#"]'));
  const sections = links
-  .map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+  .map(link => document.getElementById(link.getAttribute('href').slice(1)))
   .filter(Boolean);
  const track = toc.querySelector('.toc-links');
- const mobile = window.matchMedia('(max-width: 900px)');
+ const stickyMobile = window.matchMedia('(max-width: 900px) and (min-height: 521px)');
+ const shortViewport = window.matchMedia('(max-width: 900px) and (max-height: 520px)');
  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
- if (!links.length || !sections.length) return;
+ if (!links.length || links.length !== sections.length) return;
 
  let headerHeight = 76;
  let tocHeight = 0;
  let activeId = '';
  let frame = 0;
 
+ const getTopOffset = () => (shortViewport.matches ? 0 : headerHeight) + tocHeight + 16;
+
  const measure = () => {
   headerHeight = Math.ceil(header.getBoundingClientRect().height);
-  tocHeight = mobile.matches ? Math.ceil(toc.getBoundingClientRect().height) : 0;
-  document.documentElement.style.setProperty('--site-header-height', headerHeight + 'px');
-  document.documentElement.style.setProperty('--anchor-offset', (headerHeight + tocHeight + 18) + 'px');
+  tocHeight = stickyMobile.matches ? Math.ceil(toc.getBoundingClientRect().height) : 0;
+  root.style.setProperty('--site-header-height', (shortViewport.matches ? 0 : headerHeight) + 'px');
+  root.style.setProperty('--anchor-offset', getTopOffset() + 'px');
  };
 
- const bringLinkIntoView = (link, smooth) => {
-  if (!track || !mobile.matches) return;
-  const trackRect = track.getBoundingClientRect();
-  const linkRect = link.getBoundingClientRect();
-  const distance = linkRect.left + linkRect.width / 2 - (trackRect.left + trackRect.width / 2);
-  if (Math.abs(distance) > 1) {
-   track.scrollBy({
-    left: distance,
-    behavior: smooth && !reducedMotion.matches ? 'smooth' : 'auto'
-   });
+ const revealActiveLink = link => {
+  if (!stickyMobile.matches || !track || !link) return;
+  const trackBox = track.getBoundingClientRect();
+  const linkBox = link.getBoundingClientRect();
+  const inset = 7;
+  let delta = 0;
+  if (linkBox.left < trackBox.left + inset) {
+   delta = linkBox.left - trackBox.left - inset;
+  } else if (linkBox.right > trackBox.right - inset) {
+   delta = linkBox.right - trackBox.right + inset;
   }
+  if (delta) track.scrollBy({left: delta, behavior: reducedMotion.matches ? 'auto' : 'smooth'});
  };
 
- const setActive = (id, smooth = false) => {
-  if (id === activeId) return;
+ const setCurrent = (id, reveal = false) => {
+  const active = links.find(link => link.getAttribute('href').slice(1) === id);
+  if (!active) return;
+  const changed = id !== activeId;
   activeId = id;
-  let activeLink = null;
   links.forEach(link => {
-   const isActive = decodeURIComponent(link.hash.slice(1)) === id;
-   if (isActive) {
-    link.setAttribute('aria-current', 'location');
-    activeLink = link;
-   } else {
-    link.removeAttribute('aria-current');
-   }
+   if (link === active) link.setAttribute('aria-current', 'location');
+   else link.removeAttribute('aria-current');
   });
-  if (activeLink) bringLinkIntoView(activeLink, smooth);
+  if (changed || reveal) revealActiveLink(active);
  };
 
- const updateActiveFromScroll = () => {
+ const updateFromScroll = () => {
+  const marker = window.scrollY + getTopOffset() + 12;
   let current = sections[0];
-  const marker = headerHeight + tocHeight + 18;
   for (const section of sections) {
-   if (section.getBoundingClientRect().top <= marker) current = section;
+   const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+   if (sectionTop <= marker) current = section;
    else break;
   }
-  setActive(current.id);
+  const pageBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
+  if (pageBottom) current = sections[sections.length - 1];
+  setCurrent(current.id);
  };
 
  const scheduleUpdate = () => {
   if (frame) return;
   frame = window.requestAnimationFrame(() => {
    frame = 0;
-   updateActiveFromScroll();
+   updateFromScroll();
   });
  };
 
+ const jumpTo = (id, smooth = true, updateHistory = false) => {
+  const target = sections.find(section => section.id === id);
+  if (!target) return;
+  measure();
+  if (updateHistory) {
+   const nextUrl = new URL(window.location.href);
+   nextUrl.hash = id;
+   window.history.pushState({section: id}, '', nextUrl);
+  }
+  const top = target.getBoundingClientRect().top + window.scrollY - getTopOffset();
+  window.scrollTo({
+   top: Math.max(0, top),
+   behavior: smooth && !reducedMotion.matches ? 'smooth' : 'auto'
+  });
+  setCurrent(id, true);
+ };
+
  links.forEach(link => {
-  link.addEventListener('click', () => {
-   setActive(decodeURIComponent(link.hash.slice(1)), true);
+  link.addEventListener('click', event => {
+   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+   event.preventDefault();
+   jumpTo(link.getAttribute('href').slice(1), true, true);
   });
  });
 
- window.addEventListener('scroll', scheduleUpdate, {passive:true});
- window.addEventListener('hashchange', scheduleUpdate);
+ window.addEventListener('scroll', scheduleUpdate, {passive: true});
  window.addEventListener('resize', () => {
   measure();
   scheduleUpdate();
- }, {passive:true});
+ }, {passive: true});
+ window.addEventListener('popstate', () => {
+  const id = window.location.hash.slice(1);
+  if (sections.some(section => section.id === id)) jumpTo(id, false, false);
+  else scheduleUpdate();
+ });
+ window.addEventListener('hashchange', scheduleUpdate);
+ window.addEventListener('pageshow', () => {
+  measure();
+  scheduleUpdate();
+ });
 
  if ('ResizeObserver' in window) {
-  const resizeObserver = new ResizeObserver(() => {
+  const observer = new ResizeObserver(() => {
    measure();
    scheduleUpdate();
   });
-  resizeObserver.observe(header);
-  resizeObserver.observe(toc);
+  observer.observe(header);
+  observer.observe(toc);
  }
 
  measure();
  window.requestAnimationFrame(() => {
   measure();
-  const requested = decodeURIComponent(location.hash.slice(1));
-  if (sections.some(section => section.id === requested)) setActive(requested);
-  else updateActiveFromScroll();
+  const initialId = window.location.hash.slice(1);
+  if (sections.some(section => section.id === initialId)) jumpTo(initialId, false, false);
+  else updateFromScroll();
  });
- window.addEventListener('load', () => {
-  measure();
-  scheduleUpdate();
- }, {once:true});
 })();
 </script>
 </body>
