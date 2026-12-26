@@ -47,7 +47,7 @@
  --body-font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:108px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--anchor-offset,108px)}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.72 var(--body-font);letter-spacing:-.008em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:var(--accent-dark);text-underline-offset:4px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
@@ -103,14 +103,14 @@ button{font:inherit}
 .sequence-foot{padding-top:13px;color:#c1cbc5;font-size:.66rem}
 .sequence-foot strong{color:#f2c787;font-weight:750}
 .content-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(35px,5vw,74px);align-items:start;padding:0 0 74px}
-.toc{position:sticky;top:104px;padding:17px 0 12px 18px;border-left:1px solid var(--line-strong)}
+.toc{position:sticky;top:calc(var(--site-header-height,76px) + 28px);padding:17px 0 12px 18px;border-left:1px solid var(--line-strong)}
 .toc-title{margin:0 0 12px;color:var(--muted);font-size:.67rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
 .toc a{display:block;margin:2px 0;padding:7px 9px;border-radius:7px;color:var(--body);font-size:.82rem;font-weight:620;line-height:1.45;text-decoration:none;transition:background .15s ease,color .15s ease}
 .toc a:hover,.toc a[aria-current=location]{background:var(--accent-soft);color:var(--accent-dark)}
 .guide{min-width:0;max-width:790px}
 .guide{grid-column:2;grid-row:1}
 .toc{grid-column:1;grid-row:1}
-.guide-section{padding:30px 0 32px;border-top:1px solid var(--line);scroll-margin-top:105px}
+.guide-section{padding:30px 0 32px;border-top:1px solid var(--line);scroll-margin-top:var(--anchor-offset,108px)}
 .guide-section:first-child{padding-top:7px;border-top:0}
 .guide-section h2{margin:0 0 15px;color:var(--ink);font-family:var(--display);font-size:clamp(1.75rem,2.7vw,2.3rem);font-weight:500;line-height:1.12;letter-spacing:-.025em}
 .guide-section h3{margin:25px 0 9px;color:var(--ink);font-size:1.05rem;font-weight:780;line-height:1.35}
@@ -142,12 +142,11 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ba7a1b;outline-offset:4
  .hero{grid-template-columns:1fr;gap:30px;margin-top:25px}
  .hero-copy{max-width:760px}
  .sequence{max-width:580px}
- .content-layout{grid-template-columns:1fr;gap:14px}
-.guide{grid-column:1;grid-row:2}
- .toc{grid-column:1;grid-row:1}
- .toc{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;padding:12px 0;border:0;border-bottom:1px solid var(--line)}
- .toc-title{width:100%;margin:0 0 4px}
- .toc a{margin:0;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.78rem}
+ .content-layout{display:block}
+ .toc{position:sticky;top:calc(var(--site-header-height,76px) + 1px);z-index:25;display:grid;grid-template-columns:1fr;gap:5px;margin:0 0 14px;padding:10px 0 9px;border:0;border-bottom:1px solid var(--line);background:rgba(245,244,239,.97);box-shadow:0 8px 18px rgba(27,39,43,.045)}
+ .toc-title{width:auto;margin:0;font-size:.62rem;letter-spacing:.12em}
+ .toc-links{display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:0 0 4px}
+ .toc a{flex:0 0 auto;margin:0;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.78rem;line-height:1.35;white-space:nowrap;scroll-snap-align:center}
  .guide{max-width:none}
  .guide-section:first-child{padding-top:18px}
 }
@@ -171,8 +170,10 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ba7a1b;outline-offset:4
  .sequence-frames{gap:7px;padding:15px 0 12px}
  .frame-time{font-size:.59rem}
  .content-layout{padding-bottom:48px}
- .toc{gap:5px}
- .toc a{font-size:.73rem;padding:6px 9px}
+ .toc{top:calc(var(--site-header-height,76px) + 1px);gap:5px}
+ .toc-title{font-size:.6rem}
+ .toc-links{gap:5px}
+ .toc a{font-size:.73rem;padding:7px 10px}
  .guide-section{padding:25px 0 27px}
  .guide-section h2{font-size:1.8rem}
  .guide-section p,.steps li{font-size:.91rem}
@@ -230,6 +231,18 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ba7a1b;outline-offset:4
  </section>
 
  <div class="content-layout">
+  <nav class="toc" aria-label="On this page">
+   <p class="toc-title">On this page</p>
+   <div class="toc-links">
+    <a href="#what-it-does">What the tool does</a>
+    <a href="#how-to">How to extract frames</a>
+    <a href="#formats">Input and output formats</a>
+    <a href="#troubleshooting">Common problems</a>
+    <a href="#privacy">Privacy and file handling</a>
+    <a href="#faq">Frequently asked questions</a>
+    <a href="#about">About this project</a>
+   </div>
+  </nav>
   <article class="guide">
    <section class="guide-section" aria-labelledby="what-it-does">
     <h2 id="what-it-does">What the tool does</h2>
@@ -292,16 +305,6 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ba7a1b;outline-offset:4
    </section>
   </article>
 
-  <nav class="toc" aria-label="On this page">
-   <p class="toc-title">On this page</p>
-   <a href="#what-it-does">What the tool does</a>
-   <a href="#how-to">How to extract frames</a>
-   <a href="#formats">Input and output formats</a>
-   <a href="#troubleshooting">Common problems</a>
-   <a href="#privacy">Privacy and file handling</a>
-   <a href="#faq">Frequently asked questions</a>
-   <a href="#about">About this project</a>
-  </nav>
  </div>
 </main>
 
@@ -316,5 +319,114 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ba7a1b;outline-offset:4
   </nav>
  </div>
 </footer>
+<script>
+(() => {
+ const toc = document.querySelector('.toc');
+ const header = document.querySelector('.site-header');
+ if (!toc || !header) return;
+
+ const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+ const sections = links
+  .map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+  .filter(Boolean);
+ const track = toc.querySelector('.toc-links');
+ const mobile = window.matchMedia('(max-width: 900px)');
+ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+ if (!links.length || !sections.length) return;
+
+ let headerHeight = 76;
+ let tocHeight = 0;
+ let activeId = '';
+ let frame = 0;
+
+ const measure = () => {
+  headerHeight = Math.ceil(header.getBoundingClientRect().height);
+  tocHeight = mobile.matches ? Math.ceil(toc.getBoundingClientRect().height) : 0;
+  document.documentElement.style.setProperty('--site-header-height', headerHeight + 'px');
+  document.documentElement.style.setProperty('--anchor-offset', (headerHeight + tocHeight + 18) + 'px');
+ };
+
+ const bringLinkIntoView = (link, smooth) => {
+  if (!track || !mobile.matches) return;
+  const trackRect = track.getBoundingClientRect();
+  const linkRect = link.getBoundingClientRect();
+  const distance = linkRect.left + linkRect.width / 2 - (trackRect.left + trackRect.width / 2);
+  if (Math.abs(distance) > 1) {
+   track.scrollBy({
+    left: distance,
+    behavior: smooth && !reducedMotion.matches ? 'smooth' : 'auto'
+   });
+  }
+ };
+
+ const setActive = (id, smooth = false) => {
+  if (id === activeId) return;
+  activeId = id;
+  let activeLink = null;
+  links.forEach(link => {
+   const isActive = decodeURIComponent(link.hash.slice(1)) === id;
+   if (isActive) {
+    link.setAttribute('aria-current', 'location');
+    activeLink = link;
+   } else {
+    link.removeAttribute('aria-current');
+   }
+  });
+  if (activeLink) bringLinkIntoView(activeLink, smooth);
+ };
+
+ const updateActiveFromScroll = () => {
+  let current = sections[0];
+  const marker = headerHeight + tocHeight + 18;
+  for (const section of sections) {
+   if (section.getBoundingClientRect().top <= marker) current = section;
+   else break;
+  }
+  setActive(current.id);
+ };
+
+ const scheduleUpdate = () => {
+  if (frame) return;
+  frame = window.requestAnimationFrame(() => {
+   frame = 0;
+   updateActiveFromScroll();
+  });
+ };
+
+ links.forEach(link => {
+  link.addEventListener('click', () => {
+   setActive(decodeURIComponent(link.hash.slice(1)), true);
+  });
+ });
+
+ window.addEventListener('scroll', scheduleUpdate, {passive:true});
+ window.addEventListener('hashchange', scheduleUpdate);
+ window.addEventListener('resize', () => {
+  measure();
+  scheduleUpdate();
+ }, {passive:true});
+
+ if ('ResizeObserver' in window) {
+  const resizeObserver = new ResizeObserver(() => {
+   measure();
+   scheduleUpdate();
+  });
+  resizeObserver.observe(header);
+  resizeObserver.observe(toc);
+ }
+
+ measure();
+ window.requestAnimationFrame(() => {
+  measure();
+  const requested = decodeURIComponent(location.hash.slice(1));
+  if (sections.some(section => section.id === requested)) setActive(requested);
+  else updateActiveFromScroll();
+ });
+ window.addEventListener('load', () => {
+  measure();
+  scheduleUpdate();
+ }, {once:true});
+})();
+</script>
 </body>
 </html>
