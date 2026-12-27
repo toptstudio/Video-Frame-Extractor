@@ -58,6 +58,7 @@ jobs:
             --paths / /privacy.html /app.html \
             --widths 320 360 390 768 1024 1440 \
             --themes light dark \
+            --stage after \
             --output-dir artifacts/ui-audit
 
       - name: Upload screenshots and sanitized reports
