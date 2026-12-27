@@ -104,13 +104,13 @@ jobs:
           from playwright.sync_api import sync_playwright
 
           cases = (
-              ("/", 7, "what-it-does", "how-to", "faq", "faq-title"),
-              ("/privacy.html", 8, "information", "advertising", "contact", "contact-title"),
+              ("/", 7, "what-it-does", "how-to", "faq"),
+              ("/privacy.html", 8, "information", "advertising", "contact"),
           )
 
           with sync_playwright() as p:
               browser = p.chromium.launch(headless=True)
-              for route, expected_count, first_id, second_id, direct_id, direct_heading in cases:
+              for route, expected_count, first_id, second_id, direct_id in cases:
                   for width in (320, 390, 768, 1440):
                       context = browser.new_context(
                           viewport={"width": width, "height": 820},
@@ -121,8 +121,8 @@ jobs:
                           lambda request_route: request_route.abort()
                       )
                       page = context.new_page()
-                      errors = []
-                      page.on("pageerror", lambda error: errors.append(str(error)))
+                      page_errors = []
+                      page.on("pageerror", lambda error: page_errors.append(str(error)))
                       response = page.goto(
                           "http://127.0.0.1:8765" + route,
                           wait_until="domcontentloaded"
@@ -138,6 +138,7 @@ jobs:
                           const r = node.getBoundingClientRect();
                           return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};
                         };
+                        const listRect = rect(list);
                         return {
                           viewport: innerWidth,
                           pageWidth: document.documentElement.scrollWidth,
@@ -147,22 +148,22 @@ jobs:
                           count: links.length,
                           allLinksInside: links.every(link => {
                             const r=rect(link);
-                            return r.left >= rect(list).left-1 && r.right <= rect(list).right+1;
+                            return r.left >= listRect.left-1 && r.right <= listRect.right+1;
                           }),
                           minTargetHeight: Math.min(...links.map(link=>rect(link).height)),
                           anyCurrent: links.some(link=>link.hasAttribute('aria-current'))
                         };
                       }""")
                       assert layout["pageWidth"] <= width + 1, f"{route} {width}px: page overflows: {layout}"
-                      assert layout["count"] == expected_count, f"{route} {width}px: missing TOC links: {layout}"
-                      assert layout["listScrollWidth"] <= layout["listWidth"] + 1, f"{route} {width}px: TOC still needs horizontal scrolling: {layout}"
+                      assert layout["count"] == expected_count, f"{route} {width}px: incorrect TOC link count: {layout}"
+                      assert layout["listScrollWidth"] <= layout["listWidth"] + 1, f"{route} {width}px: TOC needs horizontal scrolling: {layout}"
                       assert layout["allLinksInside"], f"{route} {width}px: TOC link clipped: {layout}"
                       assert layout["minTargetHeight"] >= 44, f"{route} {width}px: TOC target below 44px: {layout}"
-                      assert not layout["anyCurrent"], f"{route} {width}px: first section marked active before it is reached"
+                      assert not layout["anyCurrent"], f"{route} {width}px: section active before it is reached"
                       if width <= 980:
-                          assert layout["tocPosition"] != "sticky", f"{route} {width}px: mobile TOC should not obscure reading content"
+                          assert layout["tocPosition"] != "sticky", f"{route} {width}px: mobile TOC should stay in document flow"
                       else:
-                          assert layout["tocPosition"] == "sticky", f"{route} {width}px: desktop TOC should remain available"
+                          assert layout["tocPosition"] == "sticky", f"{route} {width}px: desktop TOC should be sticky"
 
                       if width == 320:
                           toggle = page.locator("[data-nav-toggle]")
@@ -173,51 +174,59 @@ jobs:
                           assert toggle.get_attribute("aria-expanded") == "false", f"{route}: Escape did not close mobile menu"
                           assert page.evaluate("document.activeElement === document.querySelector('[data-nav-toggle]')"), f"{route}: menu focus was not restored"
 
-                          first = page.locator(f'.toc-links a[href="#{first_id}"]')
+                          first = page.locator('.toc-links a[href="#{}"]'.format(first_id))
                           first.focus()
                           first.press("Enter")
-                          page.wait_for_function("location.hash === '#' + arguments[0]", arg=first_id)
+                          page.wait_for_function("() => location.hash === '#{}'".format(first_id))
                           focus_ok = page.evaluate(
-                              "(id) => document.activeElement === document.querySelector('#' + id + ' h1, #' + id + ' h2, #' + id + ' h3')",
+                              "id => document.activeElement === document.querySelector('#' + id + ' h1, #' + id + ' h2, #' + id + ' h3')",
                               first_id
                           )
-                          assert focus_ok, f"{route}: keyboard section navigation did not focus the destination heading"
-                          assert page.locator(f'.toc-links a[href="#{first_id}"]').get_attribute("aria-current") == "location"
+                          assert focus_ok, f"{route}: keyboard navigation did not focus the destination heading"
+                          assert page.locator('.toc-links a[href="#{}"]'.format(first_id)).get_attribute("aria-current") == "location"
+                          section_box = page.locator("#" + first_id).bounding_box()
+                          header_box = page.locator(".site-header").bounding_box()
+                          assert section_box["y"] >= header_box["y"] + header_box["height"] + 4, f"{route}: target heading obscured by sticky header"
 
-                          second = page.locator(f'.toc-links a[href="#{second_id}"]')
+                          second = page.locator('.toc-links a[href="#{}"]'.format(second_id))
                           second.focus()
                           second.press("Enter")
-                          page.wait_for_function("location.hash === '#' + arguments[0]", arg=second_id)
+                          page.wait_for_function("() => location.hash === '#{}'".format(second_id))
                           page.go_back()
-                          page.wait_for_function("location.hash === '#' + arguments[0]", arg=first_id)
-                          assert page.locator(f'.toc-links a[href="#{first_id}"]').get_attribute("aria-current") == "location", f"{route}: back navigation did not restore active TOC item"
+                          page.wait_for_function("() => location.hash === '#{}'".format(first_id))
+                          assert page.locator('.toc-links a[href="#{}"]'.format(first_id)).get_attribute("aria-current") == "location", f"{route}: back navigation did not restore the active section"
 
+                      assert not page_errors, f"{route} at {width}px: browser errors: {page_errors}"
                       page.close()
                       context.close()
 
-                  direct = browser.new_page(
+                  direct_context = browser.new_context(
                       viewport={"width": 390, "height": 820},
-                      reduced_motion="reduce
-                  ")
-                  direct.route(
+                      reduced_motion="reduce"
+                  )
+                  direct_context.route(
                       "https://pagead2.googlesyndication.com/**",
                       lambda request_route: request_route.abort()
                   )
+                  direct = direct_context.new_page()
+                  direct_errors = []
+                  direct.on("pageerror", lambda error: direct_errors.append(str(error)))
                   direct.goto(
                       "http://127.0.0.1:8765" + route + "#" + direct_id,
                       wait_until="domcontentloaded"
                   )
                   direct.wait_for_function(
-                      "(id) => document.activeElement === document.querySelector('#' + id + ' h1, #' + id + ' h2, #' + id + ' h3')",
+                      "id => document.activeElement === document.querySelector('#' + id + ' h1, #' + id + ' h2, #' + id + ' h3')",
                       arg=direct_id,
                       timeout=5000
                   )
-                  assert direct.url.endswith("#" + direct_id), f"{route}: direct section link lost its hash"
-                  assert not errors, f"{route}: browser errors: {errors}"
+                  assert direct.url.endswith("#" + direct_id), f"{route}: direct section hash was lost"
+                  assert not direct_errors, f"{route}: direct-hash browser errors: {direct_errors}"
                   direct.close()
+                  direct_context.close()
 
               browser.close()
-          print("TOC layout, 44px targets, mobile menu, keyboard activation, focus, direct hashes, and browser history passed.")
+          print("Section links, mobile reflow, targets, pointer menu, keyboard activation, focus offsets, direct hashes and back navigation passed.")
           PY
 
       - name: Run real-browser responsive and theme audit
