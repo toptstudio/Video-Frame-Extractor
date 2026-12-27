@@ -25,14 +25,20 @@
 
   function getConfirmationMessage(destination, type) {
     if (type === "email") {
-      const recipient = decodeURIComponent(destination.pathname || "").trim();
+      let recipient = destination.pathname || "";
+      try {
+        recipient = decodeURIComponent(recipient);
+      } catch (_) {
+        // Keep the original recipient text if a URL contains malformed escapes.
+      }
+      recipient = recipient.trim();
+
       return recipient
         ? `Open your email app to contact ${recipient}?`
         : "Open your email app to continue?";
     }
 
-    const host = destination.hostname.replace(/^www\\./i, "");
-    return `You're leaving Video Frame Extractor to visit ${host}. Continue?`;
+    return `You're leaving Video Frame Extractor to visit ${destination.hostname}. Continue?`;
   }
 
   function handleLinkActivation(event) {
@@ -52,8 +58,9 @@
     const { destination, type } = match;
     if (!window.confirm(getConfirmationMessage(destination, type))) return;
 
+    const targetName = (anchor.target || "").toLowerCase();
     const opensNewContext =
-      anchor.target.toLowerCase() === "_blank" ||
+      targetName === "_blank" ||
       event.metaKey ||
       event.ctrlKey ||
       event.shiftKey ||
@@ -64,7 +71,7 @@
       return;
     }
 
-    if (anchor.target && anchor.target.toLowerCase() !== "_self") {
+    if (targetName && targetName !== "_self") {
       window.open(destination.href, anchor.target, "noopener,noreferrer");
       return;
     }
