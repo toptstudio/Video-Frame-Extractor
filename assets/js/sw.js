@@ -1,4 +1,4 @@
-const CACHE_NAME = "vtf-v4";
+const CACHE_NAME = "vtf-v5";
 const NETWORK_TIMEOUT_MS = 500;
 const APP_ROOT = new URL("./", self.registration.scope);
 const appURL = path => new URL(path, APP_ROOT).href;
@@ -12,14 +12,9 @@ const LANGUAGES = [
 ];
 
 const APP_SHELL = [
-  appURL("./"),
-  appURL("index.html"),
-  appURL("privacy.html"),
   appURL("app.html"),
   appURL("assets/manifest/manifest.json"),
   appURL("assets/icons/vf-icon.svg"),
-  appURL("assets/css/site.css"),
-  appURL("assets/js/site.js"),
   ...LANGUAGES.map(code => appURL(`lang/${code}.js`))
 ];
 
@@ -75,8 +70,8 @@ self.addEventListener("fetch", event => {
         return response;
       } catch {
         return await caches.match(request)
-          || await caches.match(appURL("index.html"))
-          || new Response("This page is not available offline yet.", {
+          || await caches.match(appURL("app.html"))
+          || new Response("The application is not available offline yet.", {
             status: 503,
             headers: { "Content-Type": "text/plain; charset=utf-8" }
           });
