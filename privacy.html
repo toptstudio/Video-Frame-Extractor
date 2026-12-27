@@ -117,14 +117,26 @@
     </section>
 
     <div class="policy-layout content-layout">
-      <nav class="toc" aria-labelledby="page-sections-title">
-        <div class="toc-header">
-          <div>
-            <p class="toc-title" id="page-sections-title">ON THIS PAGE</p>
-            <p class="toc-description">Jump directly to a section</p>
-          </div>
-        </div>
-        <ul class="toc-links">
+
+
+      <article class="policy-content">
+        <div class="section-menu" data-section-menu>
+          <button class="section-menu-toggle" type="button" data-section-menu-toggle
+            aria-controls="privacy-section-navigation" aria-expanded="false"
+            aria-label="Open section navigation" title="Open section navigation">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="5" r="1.8"></circle>
+              <circle cx="12" cy="12" r="1.8"></circle>
+              <circle cx="12" cy="19" r="1.8"></circle>
+            </svg>
+          </button>
+          <nav class="section-menu-panel" id="privacy-section-navigation" data-section-menu-panel
+            aria-label="Privacy policy section navigation" aria-labelledby="privacy-section-navigation-title" hidden>
+            <div class="section-menu-heading">
+              <p class="section-menu-title" id="privacy-section-navigation-title">IN THIS POLICY</p>
+              <p class="section-menu-description">Jump to a privacy topic</p>
+            </div>
+            <ul class="section-menu-links">
           <li><a href="#information">Video processing</a></li>
           <li><a href="#advertising">Advertising</a></li>
           <li><a href="#storage">Browser storage</a></li>
@@ -133,10 +145,10 @@
           <li><a href="#children">Children's privacy</a></li>
           <li><a href="#changes">Policy updates</a></li>
           <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+            </ul>
+          </nav>
+        </div>
 
-      <article class="policy-content">
         <p class="policy-intro">Video Frame Extractor is operated by Topt Studio. You do not need an account to use the core extraction tool. The details below distinguish local processing from the browser storage, website requests and third-party services that support the site.</p>
 
         <section class="policy-section" id="information" aria-labelledby="information-title">

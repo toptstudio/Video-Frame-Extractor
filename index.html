@@ -104,15 +104,17 @@
 
       <div class="hero-art" role="img" aria-label="Illustrative preview of a video being sampled into three still frames">
         <div class="art-topline">
-          <span class="art-product-mark">VF</span>
-          <span>FRAME WORKSPACE</span>
+          <div class="art-brand">
+            <span class="art-product-mark">VF</span>
+            <span class="art-workspace-label">FRAME WORKSPACE</span>
+          </div>
           <span class="art-preview-label">ILLUSTRATIVE PREVIEW</span>
         </div>
         <div class="art-window">
           <div class="art-window-head">
-            <span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>
-            <span>SELECTED MOMENTS</span>
-            <span>00:12 — 00:18</span>
+            <span class="art-window-dots"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>
+            <strong class="art-window-title">SELECTED MOMENTS</strong>
+            <span class="art-time-range">00:12 — 00:18</span>
           </div>
           <div class="art-frames">
             <figure class="art-frame art-frame-one"><span>FRAME 01</span></figure>
@@ -140,14 +142,26 @@
     </section>
 
     <div class="wrap content-layout">
-      <nav class="toc" aria-labelledby="page-sections-title">
-        <div class="toc-header">
-          <div>
-            <p class="toc-title" id="page-sections-title">ON THIS PAGE</p>
-            <p class="toc-description">Jump directly to a section</p>
-          </div>
-        </div>
-        <ul class="toc-links">
+
+
+      <article class="guide">
+        <div class="section-menu" data-section-menu>
+          <button class="section-menu-toggle" type="button" data-section-menu-toggle
+            aria-controls="home-section-navigation" aria-expanded="false"
+            aria-label="Open section navigation" title="Open section navigation">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="5" r="1.8"></circle>
+              <circle cx="12" cy="12" r="1.8"></circle>
+              <circle cx="12" cy="19" r="1.8"></circle>
+            </svg>
+          </button>
+          <nav class="section-menu-panel" id="home-section-navigation" data-section-menu-panel
+            aria-label="Page section navigation" aria-labelledby="home-section-navigation-title" hidden>
+            <div class="section-menu-heading">
+              <p class="section-menu-title" id="home-section-navigation-title">ON THIS PAGE</p>
+              <p class="section-menu-description">Jump directly to a section</p>
+            </div>
+            <ul class="section-menu-links">
           <li><a href="#what-it-does">What it does</a></li>
           <li><a href="#how-to">How it works</a></li>
           <li><a href="#formats">Formats and FPS</a></li>
@@ -155,10 +169,10 @@
           <li><a href="#privacy">Privacy and files</a></li>
           <li><a href="#faq">Common questions</a></li>
           <li><a href="#about">About</a></li>
-        </ul>
-      </nav>
+            </ul>
+          </nav>
+        </div>
 
-      <article class="guide">
         <section class="guide-section intro-section" id="what-it-does" aria-labelledby="what-title">
           <p class="section-kicker">OVERVIEW <span>01</span></p>
           <h2 id="what-title">A straightforward way to save a moment.</h2>

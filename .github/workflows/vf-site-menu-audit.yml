@@ -1,0 +1,282 @@
+name: Temporary VF Three Dot Menu and Hero Audit
+
+on:
+  push:
+    branches:
+      - vf
+    paths:
+      - ".github/workflows/vf-site-menu-audit.yml"
+      - "index.html"
+      - "privacy.html"
+      - "assets/css/site.css"
+      - "assets/js/site.js"
+
+permissions:
+  contents: read
+
+jobs:
+  browser-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out site source
+        uses: actions/checkout@v4
+
+      - name: Check out central audit tools
+        uses: actions/checkout@v4
+        with:
+          repository: toptstudio/ToptStudio-Agent-Playbook
+          ref: main
+          path: .toptstudio-agent-playbook
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install browser audit dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r .toptstudio-agent-playbook/tools/video-frame-extractor/requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Validate public-page source (app.html excluded)
+        run: |
+          set -euo pipefail
+          node --check assets/js/site.js
+          node --check sw.js
+          for file in lang/*.js; do node --check "$file"; done
+          python -m json.tool assets/manifest/manifest.json >/dev/null
+          python - <<'PY'
+          from pathlib import Path
+          import html.parser
+          import xml.etree.ElementTree as ET
+          ET.parse("sitemap.xml")
+          ET.parse("assets/icons/icon.svg")
+          class Validator(html.parser.HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids=[]
+                  self.refs=[]
+                  self.assets=[]
+              def handle_starttag(self, tag, attrs):
+                  attrs=dict(attrs)
+                  if "id" in attrs: self.ids.append(attrs["id"])
+                  if tag=="a" and attrs.get("href"): self.refs.append(attrs["href"])
+                  if tag in {"img","script","link"}:
+                      key="src" if tag in {"img","script"} else "href"
+                      if attrs.get(key): self.assets.append(attrs[key])
+          for name,menu_id,expected in (
+              ("index.html","home-section-navigation",7),
+              ("privacy.html","privacy-section-navigation",8)
+          ):
+              parser=Validator()
+              parser.feed(Path(name).read_text(encoding="utf-8"))
+              assert len(parser.ids)==len(set(parser.ids)), f"{name}: duplicate IDs"
+              assert sum(1 for x in parser.ids if x==menu_id)==1, f"{name}: unique page menu missing"
+              assert not any(x.startswith("#") and x[1:] not in parser.ids for x in parser.refs), f"{name}: broken page anchor"
+              html=Path(name).read_text(encoding="utf-8")
+              assert 'class="section-menu"' in html and 'data-section-menu-toggle' in html
+              assert len(parser.refs)>expected
+              assert 'class="toc"' not in html
+              for asset in parser.assets:
+                  if asset.startswith("./"):
+                      target=Path(asset[2:].split("#",1)[0].split("?",1)[0])
+                      assert target.exists(), f"{name}: missing local asset {asset}"
+          home=Path("index.html").read_text(encoding="utf-8")
+          privacy=Path("privacy.html").read_text(encoding="utf-8")
+          assert 'href="#what-it-does"' in home and 'href="#about"' in home
+          assert 'href="#what-it-does"' not in privacy
+          assert 'href="#information"' in privacy and 'href="#contact"' in privacy
+          assert 'href="#information"' not in home
+          print("Static HTML, section IDs, menu separation, local assets, SVG, sitemap, and manifest passed.")
+          PY
+
+      - name: Start local static site
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/vf-menu-site.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/vf-menu-site.log
+          exit 1
+
+      - name: Test page-local three-dot menu and hero layout
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+
+          pages = (
+              ("/", "home-section-navigation", [
+                  ("#what-it-does", "What it does"),
+                  ("#how-to", "How it works"),
+                  ("#formats", "Formats and FPS"),
+                  ("#troubleshooting", "Troubleshooting"),
+                  ("#privacy", "Privacy and files"),
+                  ("#faq", "Common questions"),
+                  ("#about", "About"),
+              ]),
+              ("/privacy.html", "privacy-section-navigation", [
+                  ("#information", "Video processing"),
+                  ("#advertising", "Advertising"),
+                  ("#storage", "Browser storage"),
+                  ("#contact-data", "Information you send"),
+                  ("#external-sites", "External websites"),
+                  ("#children", "Children's privacy"),
+                  ("#changes", "Policy updates"),
+                  ("#contact", "Contact"),
+              ]),
+          )
+
+          def contrast(fg, bg):
+              def rgb(value):
+                  values=[float(x) for x in value[value.find("(")+1:value.find(")")].split(",")[:3]]
+                  return [v/12.92 if v/255<=.04045 else ((v/255+.055)/1.055)**2.4 for v in values]
+              a,b=rgb(fg),rgb(bg)
+              la=.2126*a[0]+.7152*a[1]+.0722*a[2]
+              lb=.2126*b[0]+.7152*b[1]+.0722*b[2]
+              return (max(la,lb)+.05)/(min(la,lb)+.05)
+
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              for route, panel_id, expected in pages:
+                  for theme in ("light","dark"):
+                      for width in (320,360,390,768,1024,1440):
+                          context=browser.new_context(
+                              viewport={"width":width,"height":900},
+                              color_scheme=theme,
+                              reduced_motion="reduce"
+                          )
+                          context.add_init_script(
+                              "localStorage.setItem('vtf-theme', "+repr(theme)+")"
+                          )
+                          context.route(
+                              "https://pagead2.googlesyndication.com/**",
+                              lambda route: route.abort()
+                          )
+                          page=context.new_page()
+                          errors=[]
+                          page.on("pageerror",lambda error: errors.append(str(error)))
+                          response=page.goto(
+                              "http://127.0.0.1:8765"+route,
+                              wait_until="domcontentloaded"
+                          )
+                          assert response and response.status==200, f"{route} {theme} {width}: HTTP failure"
+                          page.wait_for_timeout(160)
+                          assert page.evaluate("document.documentElement.dataset.theme")==theme
+                          metrics=page.evaluate("""(panelId) => {
+                            const rect = el => {
+                              const r=el.getBoundingClientRect();
+                              return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height};
+                            };
+                            const button=document.querySelector('[data-section-menu-toggle]');
+                            const panel=document.getElementById(panelId);
+                            const links=[...panel.querySelectorAll('.section-menu-links a')];
+                            return {
+                              width:innerWidth,
+                              pageWidth:document.documentElement.scrollWidth,
+                              button:rect(button),
+                              panelHidden:panel.hidden,
+                              linkCount:links.length,
+                              menuHasCurrent:links.some(x=>x.getAttribute('aria-current')==='location')
+                            };
+                          }""",panel_id)
+                          assert metrics["pageWidth"]<=width+1, f"{route} {theme} {width}: horizontal overflow {metrics}"
+                          assert metrics["panelHidden"], f"{route} {theme} {width}: section panel should start closed"
+                          assert metrics["linkCount"]==len(expected), f"{route}: incorrect menu link count"
+
+                          menu_links=page.locator("#"+panel_id+" .section-menu-links a").evaluate_all(
+                              "els => els.map(a => [a.getAttribute('href'),a.textContent.trim()])"
+                          )
+                          assert menu_links==[list(x) for x in expected], f"{route}: wrong page-local links {menu_links}"
+                          assert metrics["button"]["width"]>=44 and metrics["button"]["height"]>=44
+
+                          toggle=page.locator("[data-section-menu-toggle]")
+                          toggle.click()
+                          assert toggle.get_attribute("aria-expanded")=="true", f"{route}: menu did not open with pointer"
+                          assert page.locator("#"+panel_id).is_visible(), f"{route}: panel still hidden"
+                          assert page.locator("#"+panel_id+" .section-menu-title").inner_text().strip()==(
+                              "IN THIS POLICY" if route.endswith("privacy.html") else "ON THIS PAGE"
+                          )
+                          page.keyboard.press("Escape")
+                          assert toggle.get_attribute("aria-expanded")=="false", f"{route}: Escape did not close menu"
+                          assert page.evaluate("document.activeElement===document.querySelector('[data-section-menu-toggle]')"), f"{route}: focus not restored on Escape"
+
+                          toggle.press("Enter")
+                          assert toggle.get_attribute("aria-expanded")=="true", f"{route}: Enter did not open menu"
+                          first_href=expected[0][0]
+                          page.locator("#"+panel_id+" a[href='"+first_href+"']").click()
+                          page.wait_for_function("hash => location.hash===hash",arg=first_href)
+                          assert toggle.get_attribute("aria-expanded")=="false", f"{route}: selecting a topic did not close menu"
+                          assert page.locator("#"+panel_id+" a[href='"+first_href+"']").get_attribute("aria-current")=="location"
+
+                          toggle.click()
+                          assert toggle.get_attribute("aria-expanded")=="true"
+                          page.locator("h1").first.click()
+                          assert toggle.get_attribute("aria-expanded")=="false", f"{route}: outside click did not close menu"
+
+                          if route=="/":
+                              art=page.locator(".hero-art")
+                              art_data=art.evaluate("""el => {
+                                const r=node=>{const x=node.getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height}};
+                                const style=node=>getComputedStyle(node);
+                                const card=style(el),windowStyle=style(el.querySelector('.art-window'));
+                                const title=el.querySelector('.art-caption strong'),caption=el.querySelector('.art-caption small');
+                                const titleStyle=style(title),captionStyle=style(caption);
+                                const top=r(el.querySelector('.art-topline'));
+                                const preview=r(el.querySelector('.art-preview-label'));
+                                const brand=r(el.querySelector('.art-brand'));
+                                const windowBox=r(el.querySelector('.art-window'));
+                                const head=r(el.querySelector('.art-window-head'));
+                                const frames=[...el.querySelectorAll('.art-frame')].map(r);
+                                const captionBox=r(el.querySelector('.art-caption'));
+                                return {
+                                  shell:card.backgroundColor,window:windowStyle.backgroundColor,
+                                  titleColor:titleStyle.color,captionColor:captionStyle.color,
+                                  top,preview,brand,windowBox,head,frames,caption:captionBox,
+                                  viewport:innerWidth,pageWidth:document.documentElement.scrollWidth,
+                                  labelGap:preview.left-(brand.right),
+                                  rowGap:windowBox.top-top.bottom,
+                                  captionGap:captionBox.top-windowBox.bottom,
+                                  frameWidths:frames.map(f=>f.width)
+                                };
+                              }""")
+                              assert art_data["pageWidth"]<=width+1, f"hero overflow: {art_data}"
+                              assert art_data["labelGap"]>=-1, f"preview badge collides with workspace label: {art_data}"
+                              assert art_data["rowGap"]>=10, f"workspace header lacks separation: {art_data}"
+                              assert art_data["captionGap"]>=12, f"caption collides with preview window: {art_data}"
+                              assert min(art_data["frameWidths"])>=55, f"frame previews too narrow: {art_data}"
+                              shell_rgb=[int(v) for v in art_data["shell"].replace("rgb(","").replace(")","").split(",")]
+                              if theme=="light":
+                                  assert sum(shell_rgb)>600, f"light preview shell is not light: {art_data}"
+                              else:
+                                  assert sum(shell_rgb)<180, f"dark preview shell is not dark: {art_data}"
+                              assert contrast(art_data["titleColor"],art_data["shell"])>=4.5, f"caption heading contrast too low: {art_data}"
+                              assert contrast(art_data["captionColor"],art_data["shell"])>=4.5, f"caption subtext contrast too low: {art_data}"
+                          assert not errors, f"{route} {theme} {width}: JavaScript errors {errors}"
+                          page.close()
+                          context.close()
+              browser.close()
+          print("Page-local three-dot menus, keyboard/mouse/outside interaction, page separation, hero theme contrast, spacing and six-width matrix passed.")
+          PY
+
+      - name: Run responsive light and dark page audit
+        run: |
+          python .toptstudio-agent-playbook/tools/video-frame-extractor/ui_audit.py \
+            --base-url http://127.0.0.1:8765 \
+            --paths / /privacy.html \
+            --widths 320 360 390 768 1024 1440 \
+            --themes light dark \
+            --stage after \
+            --output-dir artifacts/ui-audit
+
+      - name: Upload temporary browser screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vf-section-menu-hero-audit
+          path: artifacts/ui-audit/
+          if-no-files-found: warn
+          retention-days: 7
