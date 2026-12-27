@@ -176,7 +176,7 @@ def collect_runs(repo: str, token: str, branch: str, max_pages: int = 5) -> list
     return runs
 
 
-def collect_failure_summaries(repo: str, token: str, runs: list[dict[str, Any]], limit: int = 6) -> list[dict[str, Any]]:
+def collect_failure_summaries(repo: str, token: str, runs: list[dict[str, Any]], branch: str, limit: int = 6) -> list[dict[str, Any]]:
     failed = [r for r in runs if trusted_run(r, repo, branch) and r.get("name") in MONITORED_NAMES and r.get("status") == "completed" and r.get("conclusion") == "failure"]
     failed.sort(key=lambda item: item.get("created_at", ""), reverse=True)
     summaries = []
@@ -238,7 +238,7 @@ def run_monitor(repo: str, token: str, branch: str, apply: bool, max_delete: int
     if not head_sha:
         raise RuntimeError("Could not determine current branch HEAD; cleanup blocked.")
     runs = collect_runs(repo, token, branch)
-    failures = collect_failure_summaries(repo, token, runs)
+    failures = collect_failure_summaries(repo, token, runs, branch)
     ready, gate_message, audit_run, pages_run = current_release_gate(runs, branch, head_sha)
     candidates: list[dict[str, Any]] = []
     if ready and audit_run and pages_run:
@@ -290,7 +290,7 @@ def main() -> int:
     try:
         report = run_monitor(repo, token, args.branch, args.apply, args.max_delete)
     except Exception as exc:
-        print("WORKFLOW MONITOR FAILED: {}".format(type(exc).__name__), file=sys.stderr)
+        print("WORKFLOW MONITOR FAILED: {}: {}".format(type(exc).__name__, sanitize_log_line(str(exc))), file=sys.stderr)
         return 2
     return 0
 
