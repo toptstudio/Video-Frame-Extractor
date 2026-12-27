@@ -43,6 +43,16 @@ class UiAuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ui_audit.validate_signal_shape(dict(signal,playbook_fetched_back=False),"r1",2)
 
+    def test_both_theme_modes_are_required(self):
+        ui_audit.validate_required_themes(["light", "dark"])
+        ui_audit.validate_required_themes(["dark", "light", "dark"])
+        with self.assertRaises(ValueError):
+            ui_audit.validate_required_themes(["light"])
+        with self.assertRaises(ValueError):
+            ui_audit.validate_required_themes(["dark"])
+        with self.assertRaises(ValueError):
+            ui_audit.validate_required_themes([])
+
     def test_theme_contract_contains_required_tokens(self):
         self.assertIn("--page",ui_audit.GUIDE_TOKENS)
         self.assertIn("--bg",ui_audit.APP_TOKENS)
