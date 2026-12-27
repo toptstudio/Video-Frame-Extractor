@@ -95,7 +95,7 @@ LAYOUT_SCRIPT = r"""
         secondBox:box(maximumPair.b),intersection_ratio:Math.round(maximumRatio*100)/100});
     }
   }
-  const clipped=[];  const clipped=[];
+  const clipped=[];
   for (const b of boxes) {
     let scrollParent=b.node.parentElement, inScrollableRail=false;
     while(scrollParent&&scrollParent!==document.body&&scrollParent!==document.documentElement){
@@ -170,7 +170,7 @@ LAYOUT_SCRIPT = r"""
       foreground:fg,background:bg,backgroundOverlay:bgOverlay,font_size:style.fontSize,
       font_weight:style.fontWeight,backgroundIncludesGradient:gradient});}
   }
-  const layers=  const layers=[...document.querySelectorAll("body *")].filter(visible)
+  const layers=[...document.querySelectorAll("body *")].filter(visible)
     .map(node=>({node,style:getComputedStyle(node)}))
     .filter(x=>["fixed","sticky"].includes(x.style.position))
     .map(x=>({selector:selector(x.node),position:x.style.position,z_index:x.style.zIndex})).slice(0,30);
@@ -256,7 +256,7 @@ def contrast_ratio(foreground: str, background: str,
     return (max(first,second)+0.05)/(min(first,second)+0.05)
 
 
-def contrast_findings(def contrast_findings(samples: list[dict[str, Any]], route: str, width: int,
+def contrast_findings(samples: list[dict[str, Any]], route: str, width: int,
                       theme: str) -> list[dict[str, Any]]:
     findings=[]
     for sample in samples:
