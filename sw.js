@@ -14,7 +14,14 @@ const LANGUAGES = [
 const APP_SHELL = [
   appURL("app.html"),
   appURL("assets/manifest/manifest.json"),
-  appURL("assets/icons/vf-icon.svg"),
+  appURL("assets/icons/icon.svg"),
+  appURL("assets/icons/favicon.ico"),
+  appURL("assets/icons/favicon-16x16.png"),
+  appURL("assets/icons/favicon-32x32.png"),
+  appURL("assets/icons/apple-touch-icon.png"),
+  appURL("assets/icons/icon-192.png"),
+  appURL("assets/icons/icon-512.png"),
+  appURL("assets/icons/icon-maskable-512.png"),
   ...LANGUAGES.map(code => appURL(`lang/${code}.js`))
 ];
 

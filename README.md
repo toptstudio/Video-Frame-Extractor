@@ -31,7 +31,10 @@ Extract still frames from video files directly in your browser. Video processing
 - `app.html` — frame extraction application.
 - `privacy.html` — privacy and storage information.
 - `assets/css/site.css` and `assets/js/site.js` — homepage and privacy page presentation.
-- `assets/icons/vf-icon.svg` — canonical site and application icon.
+- `assets/icons/icon.svg` — canonical vector brand icon.
+- `assets/icons/favicon.ico`, `favicon-16x16.png` and `favicon-32x32.png` — browser favicons.
+- `assets/icons/apple-touch-icon.png` — 180×180 Apple touch icon.
+- `assets/icons/icon-192.png`, `icon-512.png` and `icon-maskable-512.png` — PWA installation icons.
 - `assets/manifest/manifest.json` — install manifest used by the homepage and privacy page.
 - `sw.js` — complete app-only offline service worker. `app.html` alone registers it with scope limited to `app.html`.
 - `lang/` — application translations.
