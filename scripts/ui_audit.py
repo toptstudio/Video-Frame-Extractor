@@ -82,8 +82,15 @@ LAYOUT_SCRIPT = r"""
   }
   const clipped=[];
   for (const b of boxes) {
+    let scrollParent=b.node.parentElement, inScrollableRail=false;
+    while(scrollParent&&scrollParent!==document.body&&scrollParent!==document.documentElement){
+      const scrollStyle=getComputedStyle(scrollParent);
+      if(["auto","scroll"].includes(scrollStyle.overflowX)&&
+          scrollParent.scrollWidth>scrollParent.clientWidth+2){inScrollableRail=true;break;}
+      scrollParent=scrollParent.parentElement;
+    }
     if (b.x < -2 || b.right > innerWidth+2) {
-      clipped.push({selector:b.sel,left:Math.round(b.x),right:Math.round(b.right),viewport:innerWidth});
+      if(!inScrollableRail)clipped.push({selector:b.sel,left:Math.round(b.x),right:Math.round(b.right),viewport:innerWidth});
       continue;
     }
     let p=b.node.parentElement;
@@ -312,20 +319,38 @@ def run_audit(base_url: str, paths: list[str], widths: list[int], themes: list[s
                         "try{localStorage.setItem('vtf-theme',"+json.dumps(theme)+")}catch(e){}"
                     )
                     page=context.new_page();page_errors=[]
-                    page.on("pageerror",lambda exc,r=route,w=width,t=theme:
-                        page_errors.append(finding("error","javascript_page_error",r,w,t,
+
+                    def on_page_error(exc: Exception) -> None:
+                        page_errors.append(finding("error","javascript_page_error",route,width,theme,
                             detail=safe_text(type(exc).__name__+": "+str(exc))))
-                    page.on("console",lambda msg,r=route,w=width,t=theme:
-                        page_errors.append(finding("error","console_error",r,w,t,detail=safe_text(msg.text)))
-                        if msg.type=="error" else None)
-                    page.on("requestfailed",lambda req,r=route,w=width,t=theme:
-                        page_errors.append(finding("warning" if urlsplit(req.url).netloc!=base_host else "error",
-                            "third_party_request_failed" if urlsplit(req.url).netloc!=base_host else "request_failed",
-                            r,w,t,url=safe_url(req.url),detail=safe_text(req.failure or "failed")))
-                    page.on("response",lambda res,r=route,w=width,t=theme:
-                        page_errors.append(finding("warning" if urlsplit(res.url).netloc!=base_host else "error",
-                            "third_party_http_error" if urlsplit(res.url).netloc!=base_host else "http_error_response",
-                            r,w,t,status=res.status,url=safe_url(res.url))) if res.status>=400 else None)
+
+                    def on_console_error(msg: Any) -> None:
+                        if msg.type != "error":
+                            return
+                        host = urlsplit((msg.location or {}).get("url", "")).netloc
+                        severity = "warning" if host and host != base_host else "error"
+                        page_errors.append(finding(severity,"console_error",route,width,theme,
+                            source_host=host or "unknown",detail=safe_text(msg.text)))
+
+                    def on_request_failed(req: Any) -> None:
+                        third_party = urlsplit(req.url).netloc != base_host
+                        page_errors.append(finding("warning" if third_party else "error",
+                            "third_party_request_failed" if third_party else "request_failed",
+                            route,width,theme,url=safe_url(req.url),
+                            detail=safe_text(req.failure or "failed")))
+
+                    def on_response_error(res: Any) -> None:
+                        if res.status < 400:
+                            return
+                        third_party = urlsplit(res.url).netloc != base_host
+                        page_errors.append(finding("warning" if third_party else "error",
+                            "third_party_http_error" if third_party else "http_error_response",
+                            route,width,theme,status=res.status,url=safe_url(res.url)))
+
+                    page.on("pageerror",on_page_error)
+                    page.on("console",on_console_error)
+                    page.on("requestfailed",on_request_failed)
+                    page.on("response",on_response_error)
                     try:
                         response=page.goto(urljoin(base_url.rstrip("/")+"/",route.lstrip("/")),
                                            wait_until="domcontentloaded",timeout=45000)
