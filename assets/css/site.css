@@ -883,6 +883,7 @@ img { display: block; max-width: 100%; }
 .footer-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
   min-height: 102px;
   align-items: start;
   column-gap: 24px;
@@ -893,23 +894,27 @@ img { display: block; max-width: 100%; }
 .footer-brand img { width: 30px; height: 30px; }
 .footer-brand strong { font-size: .82rem; letter-spacing: -.02em; }
 .footer-brand small { font-size: .68rem; }
-.footer-meta {
-  display: flex;
+.footer-copyright {
   grid-column: 2;
   grid-row: 1;
-  min-width: 0;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-  text-align: right;
-}
-.footer-meta > p {
+  justify-self: end;
   margin: 0;
   color: var(--muted);
   font-size: .73rem;
+  text-align: right;
   white-space: nowrap;
 }
-.footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 17px; }
+.footer-links {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-self: end;
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 17px;
+}
 .footer-links a {
   display: inline-flex;
   min-height: 36px;
@@ -1091,11 +1096,8 @@ img { display: block; max-width: 100%; }
   .policy-layout { padding-top: 30px; }
   .policy-intro { padding: 16px; font-size: .89rem; }
   .footer-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
     column-gap: 12px;
     row-gap: 11px;
-    padding-block: 20px;
   }
   .footer-brand {
     align-items: flex-start;
@@ -1115,24 +1117,10 @@ img { display: block; max-width: 100%; }
     font-size: .62rem;
     line-height: 1.4;
   }
-  .footer-meta {
-    display: contents;
-  }
-  .footer-meta > p {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: start;
-    justify-self: end;
+  .footer-copyright {
     font-size: .67rem;
-    text-align: right;
   }
   .footer-links {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: end;
-    width: max-content;
-    max-width: 100%;
-    justify-content: flex-end;
     gap: 8px 17px;
   }
 }
@@ -1144,7 +1132,7 @@ img { display: block; max-width: 100%; }
   .footer-brand img { width: 23px; height: 23px; flex-basis: 23px; }
   .footer-brand strong { font-size: .70rem; letter-spacing: -.03em; }
   .footer-brand small { font-size: .59rem; }
-  .footer-meta > p { font-size: .64rem; }
+  .footer-copyright { font-size: .64rem; }
   .footer-links { gap: 6px 13px; }
   .hero h1 { font-size: 2.62rem; }
   .hero-art { padding: 10px; }
