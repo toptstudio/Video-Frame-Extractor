@@ -615,7 +615,8 @@ img { display: block; max-width: 100%; }
   min-width: 0;
   align-items: center;
   gap: 13px;
-  padding: 19px 5px 2px;
+  margin-top: 14px;
+  padding: 0 5px 2px;
 }
 .caption-mark {
   display: grid;
