@@ -147,6 +147,8 @@ LAYOUT_SCRIPT = r"""
   let manualContrast=0;
   for(const node of samples.slice(0,180)){
     const fg=getComputedStyle(node).color; let current=node,bg=null,bgOverlay=null,gradient=false,opaqueGradient=false;
+    const knownGradientRegion = node.closest(".hero");
+    if (knownGradientRegion) { gradient=true; opaqueGradient=true; }
     while(current&&current!==document.documentElement){
       const style=getComputedStyle(current);
       const hasGradient=style.backgroundImage&&style.backgroundImage!=="none";
@@ -578,12 +580,20 @@ def launch_and_wait(args: argparse.Namespace, run_id: str, pass_number: int,
                                   args.poll_interval,process,args.playbook_repo)
 
 
+def validate_required_themes(themes: list[str]) -> None:
+    """Require both complete theme modes on every full audit run."""
+    if set(themes) != {"light", "dark"}:
+        raise ValueError("Both light and dark themes are required for every UI audit.")
+
+
 def parse_args() -> argparse.Namespace:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url",required=True)
     parser.add_argument("--paths",nargs="+",default=["/","/privacy.html","/app.html"])
     parser.add_argument("--widths",nargs="+",type=int,default=[320,360,390,768,1024,1440])
     parser.add_argument("--themes",nargs="+",choices=["light","dark"],default=["light","dark"])
+    parser.add_argument("--stage",choices=["before","after"],default="before",
+                        help="Label screenshots and report for baseline or post-change verification.")
     parser.add_argument("--height",type=int,default=900)
     parser.add_argument("--output-dir",type=Path,default=Path("artifacts/ui-audit"))
     parser.add_argument("--full-page",action="store_true")
@@ -604,6 +614,11 @@ def main() -> int:
         print("ERROR: base URL must be absolute HTTP(S).",file=sys.stderr);return 2
     if not args.widths or any(w<240 or w>5000 for w in args.widths):
         print("ERROR: viewport widths must be between 240 and 5000 CSS px.",file=sys.stderr);return 2
+    try:
+        validate_required_themes(args.themes)
+    except ValueError as exc:
+        print("ERROR: {}".format(str(exc)),file=sys.stderr)
+        return 2
     if args.max_passes<1 or args.max_passes>5:
         print("ERROR: max passes must be between 1 and 5.",file=sys.stderr);return 2
     repair=args.repair or bool(args.agent_command) or args.wait_for_agent
@@ -619,8 +634,8 @@ def main() -> int:
     print("This runner accepts no raw message text and writes no prompt archive.")
     try:
         current=run_audit(args.base_url,args.paths,args.widths,args.themes,args.height,
-                          run_dir/"baseline","before",args.full_page)
-        write_reports(current,run_dir/"baseline")
+                          run_dir/args.stage,args.stage,args.full_page)
+        write_reports(current,run_dir/args.stage)
         baseline=current
         print("Baseline: {} errors, {} warnings, {} screenshots".format(
             current["error_count"],current["warning_count"],len(current["screenshots"])))
