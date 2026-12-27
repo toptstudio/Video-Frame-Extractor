@@ -881,23 +881,26 @@ img { display: block; max-width: 100%; }
   background: var(--page-soft);
 }
 .footer-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   min-height: 102px;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
+  align-items: start;
+  column-gap: 24px;
+  row-gap: 12px;
   padding-block: 20px;
 }
+.footer-brand { grid-column: 1; grid-row: 1; min-width: 0; }
 .footer-brand img { width: 30px; height: 30px; }
 .footer-brand strong { font-size: .82rem; letter-spacing: -.02em; }
 .footer-brand small { font-size: .68rem; }
 .footer-meta {
   display: flex;
+  grid-column: 2;
+  grid-row: 1;
   min-width: 0;
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
-  margin-left: auto;
   text-align: right;
 }
 .footer-meta > p {
@@ -1088,24 +1091,61 @@ img { display: block; max-width: 100%; }
   .policy-layout { padding-top: 30px; }
   .policy-intro { padding: 16px; font-size: .89rem; }
   .footer-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 12px;
+    row-gap: 11px;
+    padding-block: 20px;
+  }
+  .footer-brand {
     align-items: flex-start;
-    flex-direction: column;
-    gap: 13px;
-    padding-block: 22px;
+    gap: 8px;
+  }
+  .footer-brand img {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+  }
+  .footer-brand strong {
+    font-size: .73rem;
+    letter-spacing: -.025em;
+    white-space: nowrap;
+  }
+  .footer-brand small {
+    font-size: .62rem;
+    line-height: 1.4;
   }
   .footer-meta {
-    align-items: flex-start;
-    margin-left: 0;
-    text-align: left;
+    display: contents;
+  }
+  .footer-meta > p {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+    font-size: .67rem;
+    text-align: right;
   }
   .footer-links {
-    justify-content: flex-start;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: end;
+    width: max-content;
+    max-width: 100%;
+    justify-content: flex-end;
     gap: 8px 17px;
   }
 }
 
 @media (max-width: 380px) {
   .wrap { width: calc(100% - 26px); }
+  .footer-inner { column-gap: 10px; row-gap: 9px; }
+  .footer-brand { gap: 7px; }
+  .footer-brand img { width: 23px; height: 23px; flex-basis: 23px; }
+  .footer-brand strong { font-size: .70rem; letter-spacing: -.03em; }
+  .footer-brand small { font-size: .59rem; }
+  .footer-meta > p { font-size: .64rem; }
+  .footer-links { gap: 6px 13px; }
   .hero h1 { font-size: 2.62rem; }
   .hero-art { padding: 10px; }
   .art-window { padding: 9px; }
