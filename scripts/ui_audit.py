@@ -67,27 +67,35 @@ LAYOUT_SCRIPT = r"""
   )].filter(visible);
   const boxes = controls.map(node => {
     const r = node.getBoundingClientRect();
+    const fragments=[...node.getClientRects()].filter(rect=>rect.width>0&&rect.height>0)
+      .map(rect=>({x:rect.left,y:rect.top,right:rect.right,bottom:rect.bottom,
+        width:rect.width,height:rect.height}));
     return {node, sel: selector(node), x:r.left, y:r.top, right:r.right,
-      bottom:r.bottom, width:r.width, height:r.height};
+      bottom:r.bottom, width:r.width, height:r.height, fragments};
   });
   const overlaps = [];
   for (let i=0; i<boxes.length; i++) for (let j=i+1; j<boxes.length; j++) {
     const a=boxes[i], b=boxes[j];
     if (a.node.contains(b.node) || b.node.contains(a.node)) continue;
-    const w=Math.max(0,Math.min(a.right,b.right)-Math.max(a.x,b.x));
-    const h=Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y));
-    const area=w*h, smaller=Math.min(a.width*a.height,b.width*b.height);
-    if (smaller>0 && area/smaller>0.12) {
-      const box = item => ({left:Math.round(item.x),top:Math.round(item.y),
+    let maximumRatio=0,maximumPair=null;
+    for(const ra of a.fragments)for(const rb of b.fragments){
+      const w=Math.max(0,Math.min(ra.right,rb.right)-Math.max(ra.x,rb.x));
+      const h=Math.max(0,Math.min(ra.bottom,rb.bottom)-Math.max(ra.y,rb.y));
+      const area=w*h,smaller=Math.min(ra.width*ra.height,rb.width*rb.height);
+      const ratio=smaller>0?area/smaller:0;
+      if(ratio>maximumRatio){maximumRatio=ratio;maximumPair={a:ra,b:rb};}
+    }
+    if(maximumRatio>0.12&&maximumPair){
+      const box=item=>({left:Math.round(item.x),top:Math.round(item.y),
         right:Math.round(item.right),bottom:Math.round(item.bottom)});
       overlaps.push({first:a.sel,firstParent:selector(a.node.parentElement),
         firstHref:a.node.tagName==="A"?(new URL(a.node.href)).pathname:null,
-        firstBox:box(a),second:b.sel,secondParent:selector(b.node.parentElement),
+        firstBox:box(maximumPair.a),second:b.sel,secondParent:selector(b.node.parentElement),
         secondHref:b.node.tagName==="A"?(new URL(b.node.href)).pathname:null,
-        secondBox:box(b),intersection_ratio:Math.round(area/smaller*100)/100});
+        secondBox:box(maximumPair.b),intersection_ratio:Math.round(maximumRatio*100)/100});
     }
   }
-  const clipped=[];
+  const clipped=[];  const clipped=[];
   for (const b of boxes) {
     let scrollParent=b.node.parentElement, inScrollableRail=false;
     while(scrollParent&&scrollParent!==document.body&&scrollParent!==document.documentElement){
@@ -138,24 +146,31 @@ LAYOUT_SCRIPT = r"""
   )].filter(n=>visible(n)&&((n.innerText||n.textContent||"").trim().length>0));
   let manualContrast=0;
   for(const node of samples.slice(0,180)){
-    const fg=getComputedStyle(node).color; let current=node,bg=null,gradient=false;
+    const fg=getComputedStyle(node).color; let current=node,bg=null,bgOverlay=null,gradient=false,opaqueGradient=false;
     while(current&&current!==document.documentElement){
       const style=getComputedStyle(current);
-      if(style.backgroundImage&&style.backgroundImage!=="none")gradient=true;
+      const hasGradient=style.backgroundImage&&style.backgroundImage!=="none";
+      if(hasGradient){
+        gradient=true;
+        if(current!==document.body){opaqueGradient=true;break;}
+      }
       const match=style.backgroundColor.match(/rgba?\(([^)]+)\)/);
       if(match){
         const parts=match[1].split(/[,/ ]+/).filter(Boolean);
         const alpha=parts.length>=4?Number(parts[3]):1;
-        if(alpha>0.98){bg=style.backgroundColor;break;}
+        if(alpha>0.01){
+          if(alpha>0.98){bg=style.backgroundColor;break;}
+          if(!bgOverlay)bgOverlay=style.backgroundColor;
+        }
       }
       current=current.parentElement;
     }
     if(gradient)manualContrast++;
-    if(bg){const style=getComputedStyle(node);contrast.push({selector:selector(node),
-      foreground:fg,background:bg,font_size:style.fontSize,font_weight:style.fontWeight,
-      backgroundIncludesGradient:gradient});}
+    if(bg&&!opaqueGradient){const style=getComputedStyle(node);contrast.push({selector:selector(node),
+      foreground:fg,background:bg,backgroundOverlay:bgOverlay,font_size:style.fontSize,
+      font_weight:style.fontWeight,backgroundIncludesGradient:gradient});}
   }
-  const layers=[...document.querySelectorAll("body *")].filter(visible)
+  const layers=  const layers=[...document.querySelectorAll("body *")].filter(visible)
     .map(node=>({node,style:getComputedStyle(node)}))
     .filter(x=>["fixed","sticky"].includes(x.style.position))
     .map(x=>({selector:selector(x.node),position:x.style.position,z_index:x.style.zIndex})).slice(0,30);
@@ -227,20 +242,25 @@ def relative_luminance(rgb: tuple[float, float, float]) -> float:
     return 0.2126*channels[0]+0.7152*channels[1]+0.0722*channels[2]
 
 
-def contrast_ratio(foreground: str, background: str) -> float | None:
+def contrast_ratio(foreground: str, background: str,
+                  background_overlay: str | None = None) -> float | None:
     fg,bg=parse_rgb(foreground),parse_rgb(background)
     if fg is None or bg is None:return None
-    fg_rgb=tuple(fg[i]*fg[3]+bg[i]*(1-fg[3]) for i in range(3)) if fg[3]<1 else fg[:3]
     bg_rgb=tuple(bg[i]*bg[3]+255*(1-bg[3]) for i in range(3)) if bg[3]<1 else bg[:3]
+    if background_overlay:
+        overlay=parse_rgb(background_overlay)
+        if overlay:
+            bg_rgb=tuple(overlay[i]*overlay[3]+bg_rgb[i]*(1-overlay[3]) for i in range(3))
+    fg_rgb=tuple(fg[i]*fg[3]+bg_rgb[i]*(1-fg[3]) for i in range(3)) if fg[3]<1 else fg[:3]
     first,second=relative_luminance(fg_rgb),relative_luminance(bg_rgb)
     return (max(first,second)+0.05)/(min(first,second)+0.05)
 
 
-def contrast_findings(samples: list[dict[str, Any]], route: str, width: int,
+def contrast_findings(def contrast_findings(samples: list[dict[str, Any]], route: str, width: int,
                       theme: str) -> list[dict[str, Any]]:
     findings=[]
     for sample in samples:
-        ratio=contrast_ratio(sample.get("foreground",""),sample.get("background",""))
+        ratio=contrast_ratio(sample.get("foreground",""),sample.get("background",""),sample.get("backgroundOverlay"))
         if ratio is None:continue
         try: size=float(str(sample.get("font_size","16px")).replace("px",""))
         except ValueError:size=16
