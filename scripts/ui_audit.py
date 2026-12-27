@@ -144,6 +144,16 @@ LAYOUT_SCRIPT = r"""
     .map(node=>({node,style:getComputedStyle(node)}))
     .filter(x=>["fixed","sticky"].includes(x.style.position))
     .map(x=>({selector:selector(x.node),position:x.style.position,z_index:x.style.zIndex})).slice(0,30);
+  const regions=[...document.querySelectorAll(
+    "header,.wrap,main,.hero,.hero-copy,.hero-preview,.content-layout,.policy-layout,.toc,.guide,.policy-content,.site-footer,.footer-inner,.nav"
+  )].filter(visible).map(node=>{
+    const r=node.getBoundingClientRect(),s=getComputedStyle(node);
+    return {selector:selector(node),x:Math.round(r.x),y:Math.round(r.y),
+      width:Math.round(r.width),height:Math.round(r.height),display:s.display,
+      gap:s.gap,gridColumns:s.gridTemplateColumns,alignItems:s.alignItems,
+      justifyContent:s.justifyContent,padding:s.padding,margin:s.margin,
+      position:s.position,zIndex:s.zIndex,overflowX:s.overflowX,overflowY:s.overflowY};
+  });
   const toggle=document.querySelector("[data-theme-toggle],#themeToggle");
   return {
     title:document.title,theme,colorScheme:rootStyle.colorScheme,isApp,tokenValues:tokens,missingTokens,
@@ -153,7 +163,7 @@ LAYOUT_SCRIPT = r"""
     missingAccessibleNames:missingNames.slice(0,40),duplicateIds:[...new Set(duplicateIds)],
     brokenAnchors:[...new Set(brokenAnchors)],mainCount:document.querySelectorAll("main").length,
     toggleFound:!!toggle,controlCount:controls.length,contrastSamples:contrast.slice(0,180),
-    manualContrastReviewCount:manualContrast,stickyLayers:layers,
+    manualContrastReviewCount:manualContrast,stickyLayers:layers,layoutRegions:regions,
     bodyTextLength:document.body.innerText.length,linkCount:document.querySelectorAll("a").length,
     inputCount:document.querySelectorAll("input,select,textarea").length
   };
