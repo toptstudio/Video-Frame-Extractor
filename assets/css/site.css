@@ -216,7 +216,9 @@ img { display: block; max-width: 100%; }
   position: absolute;
   z-index: 60;
   top: calc(100% + 1px);
+  left: 0;
   right: 0;
+  margin-inline: auto;
   display: none;
   width: min(390px, calc(100vw - 36px));
   max-height: min(76vh, 620px);
