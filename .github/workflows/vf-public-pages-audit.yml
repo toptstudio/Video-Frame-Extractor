@@ -98,62 +98,126 @@ jobs:
           cat /tmp/vf-pages-audit-server.log
           exit 1
 
-      - name: Diagnose mobile navigation hit target and event propagation
+      - name: Test section navigation and mobile menu interactions
         run: |
           python - <<'PY'
-          import json
           from playwright.sync_api import sync_playwright
+
+          cases = (
+              ("/", 7, "what-it-does", "how-to", "faq", "faq-title"),
+              ("/privacy.html", 8, "information", "advertising", "contact", "contact-title"),
+          )
+
           with sync_playwright() as p:
               browser = p.chromium.launch(headless=True)
-              for block_ads in (False, True):
-                  context = browser.new_context(viewport={"width": 320, "height": 800})
-                  if block_ads:
-                      context.route("https://pagead2.googlesyndication.com/**", lambda route: route.abort())
-                  for route in ("/", "/privacy.html"):
+              for route, expected_count, first_id, second_id, direct_id, direct_heading in cases:
+                  for width in (320, 390, 768, 1440):
+                      context = browser.new_context(
+                          viewport={"width": width, "height": 820},
+                          reduced_motion="reduce"
+                      )
+                      context.route(
+                          "https://pagead.googlesyndication.com/**",
+                          lambda request_route: request_route.abort()
+                      )
                       page = context.new_page()
-                      page.on("pageerror", lambda exc: print("PAGE ERROR:", str(exc)))
-                      page.on("console", lambda msg: print("CONSOLE:", msg.type, msg.text))
-                      page.goto("http://127.0.0.1:8765" + route, wait_until="networkidle", timeout=30000)
-                      info = page.evaluate("""() => {
-                        const b = document.querySelector('[data-nav-toggle]');
-                        const r = b.getBoundingClientRect();
-                        const x = r.left + r.width / 2, y = r.top + r.height / 2;
-                        const hit = document.elementFromPoint(x, y);
-                        const s = getComputedStyle(b);
+                      errors = []
+                      page.on("pageerror", lambda error: errors.append(str(error)))
+                      response = page.goto(
+                          "http://127.0.0.1:8765" + route,
+                          wait_until="domcontentloaded"
+                      )
+                      assert response and response.status == 200, f"{route} at {width}px did not load"
+                      page.wait_for_timeout(180)
+
+                      layout = page.evaluate("""() => {
+                        const toc = document.querySelector('.toc');
+                        const list = document.querySelector('.toc-links');
+                        const links = [...list.querySelectorAll('a')];
+                        const rect = node => {
+                          const r = node.getBoundingClientRect();
+                          return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};
+                        };
                         return {
-                          ready: document.readyState, button: b.outerHTML,
-                          rect: {x:r.x,y:r.y,width:r.width,height:r.height},
-                          center: {x,y}, hit: hit?.outerHTML?.slice(0,260),
-                          hitIsButtonOrChild: hit === b || b.contains(hit),
-                          pointerEvents: s.pointerEvents, zIndex:s.zIndex, position:s.position,
-                          display:s.display, visibility:s.visibility,
-                          siteScript: performance.getEntriesByType('resource').some(r=>r.name.includes('/assets/js/site.js')),
-                          navDisplay:getComputedStyle(document.querySelector('#site-navigation')).display,
-                          bodyTop:document.elementFromPoint(160, 15)?.tagName
+                          viewport: innerWidth,
+                          pageWidth: document.documentElement.scrollWidth,
+                          tocPosition: getComputedStyle(toc).position,
+                          listWidth: list.clientWidth,
+                          listScrollWidth: list.scrollWidth,
+                          count: links.length,
+                          allLinksInside: links.every(link => {
+                            const r=rect(link);
+                            return r.left >= rect(list).left-1 && r.right <= rect(list).right+1;
+                          }),
+                          minTargetHeight: Math.min(...links.map(link=>rect(link).height)),
+                          anyCurrent: links.some(link=>link.hasAttribute('aria-current'))
                         };
                       }""")
-                      print("DIAGNOSTIC:", json.dumps({"blocked_ads":block_ads,"route":route,**info}))
-                      page.evaluate("""() => {
-                        const b=document.querySelector('[data-nav-toggle]');
-                        for (const type of ['pointerdown','mousedown','pointerup','mouseup','click']) {
-                          window.addEventListener(type,e=>console.log('WINDOW CAPTURE',type,e.target.tagName,e.target.closest('[data-nav-toggle]')!==null),true);
-                          b.addEventListener(type,e=>console.log('BUTTON BUBBLE',type,e.target.tagName),false);
-                        }
-                      }""")
-                      box=page.locator("[data-nav-toggle]").bounding_box()
-                      page.mouse.click(box["x"]+box["width"]/2,box["y"]+box["height"]/2)
-                      print("MOUSE CLICK STATE:",json.dumps(page.evaluate("""() => ({
-                        expanded:document.querySelector('[data-nav-toggle]').getAttribute('aria-expanded'),
-                        navClass:document.querySelector('#site-navigation').className
-                      })""")))
-                      page.locator("[data-nav-toggle]").click(force=True)
-                      print("FORCED LOCATOR STATE:",json.dumps(page.evaluate("""() => ({
-                        expanded:document.querySelector('[data-nav-toggle]').getAttribute('aria-expanded'),
-                        navClass:document.querySelector('#site-navigation').className
-                      })""")))
+                      assert layout["pageWidth"] <= width + 1, f"{route} {width}px: page overflows: {layout}"
+                      assert layout["count"] == expected_count, f"{route} {width}px: missing TOC links: {layout}"
+                      assert layout["listScrollWidth"] <= layout["listWidth"] + 1, f"{route} {width}px: TOC still needs horizontal scrolling: {layout}"
+                      assert layout["allLinksInside"], f"{route} {width}px: TOC link clipped: {layout}"
+                      assert layout["minTargetHeight"] >= 44, f"{route} {width}px: TOC target below 44px: {layout}"
+                      assert not layout["anyCurrent"], f"{route} {width}px: first section marked active before it is reached"
+                      if width <= 980:
+                          assert layout["tocPosition"] != "sticky", f"{route} {width}px: mobile TOC should not obscure reading content"
+                      else:
+                          assert layout["tocPosition"] == "sticky", f"{route} {width}px: desktop TOC should remain available"
+
+                      if width == 320:
+                          toggle = page.locator("[data-nav-toggle]")
+                          toggle.click(timeout=3000)
+                          assert toggle.get_attribute("aria-expanded") == "true", f"{route}: mobile menu click closed immediately"
+                          assert page.locator("#site-navigation").is_visible(), f"{route}: mobile menu did not open"
+                          page.keyboard.press("Escape")
+                          assert toggle.get_attribute("aria-expanded") == "false", f"{route}: Escape did not close mobile menu"
+                          assert page.evaluate("document.activeElement === document.querySelector('[data-nav-toggle]')"), f"{route}: menu focus was not restored"
+
+                          first = page.locator(f'.toc-links a[href="#{first_id}"]')
+                          first.focus()
+                          first.press("Enter")
+                          page.wait_for_function("location.hash === '#' + arguments[0]", arg=first_id)
+                          focus_ok = page.evaluate(
+                              "(id) => document.activeElement === document.querySelector('#' + id + ' h1, #' + id + ' h2, #' + id + ' h3')",
+                              first_id
+                          )
+                          assert focus_ok, f"{route}: keyboard section navigation did not focus the destination heading"
+                          assert page.locator(f'.toc-links a[href="#{first_id}"]').get_attribute("aria-current") == "location"
+
+                          second = page.locator(f'.toc-links a[href="#{second_id}"]')
+                          second.focus()
+                          second.press("Enter")
+                          page.wait_for_function("location.hash === '#' + arguments[0]", arg=second_id)
+                          page.go_back()
+                          page.wait_for_function("location.hash === '#' + arguments[0]", arg=first_id)
+                          assert page.locator(f'.toc-links a[href="#{first_id}"]').get_attribute("aria-current") == "location", f"{route}: back navigation did not restore active TOC item"
+
                       page.close()
-                  context.close()
+                      context.close()
+
+                  direct = browser.new_page(
+                      viewport={"width": 390, "height": 820},
+                      reduced_motion="reduce
+                  ")
+                  direct.route(
+                      "https://pagead2.googlesyndication.com/**",
+                      lambda request_route: request_route.abort()
+                  )
+                  direct.goto(
+                      "http://127.0.0.1:8765" + route + "#" + direct_id,
+                      wait_until="domcontentloaded"
+                  )
+                  direct.wait_for_function(
+                      "(id) => document.activeElement === document.querySelector('#' + id + ' h1, #' + id + ' h2, #' + id + ' h3')",
+                      arg=direct_id,
+                      timeout=5000
+                  )
+                  assert direct.url.endswith("#" + direct_id), f"{route}: direct section link lost its hash"
+                  assert not errors, f"{route}: browser errors: {errors}"
+                  direct.close()
+
               browser.close()
+          print("TOC layout, 44px targets, mobile menu, keyboard activation, focus, direct hashes, and browser history passed.")
           PY
 
       - name: Run real-browser responsive and theme audit

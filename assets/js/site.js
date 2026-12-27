@@ -66,9 +66,13 @@
 
     document.addEventListener("click", event => {
       const isOpen = navToggle.getAttribute("aria-expanded") === "true";
-      if (isOpen && !primaryNav.contains(event.target) && !navToggle.contains(event.target)) {
-        setNavigationOpen(false);
-      }
+      if (!isOpen) return;
+
+      // Use the original event path because the button icon is replaced during its click.
+      const path = typeof event.composedPath === "function" ? event.composedPath() : [];
+      const insideNavigation = path.includes(primaryNav) || primaryNav.contains(event.target);
+      const insideToggle = path.includes(navToggle) || navToggle.contains(event.target);
+      if (!insideNavigation && !insideToggle) setNavigationOpen(false);
     });
 
     document.addEventListener("keydown", event => {
@@ -96,60 +100,46 @@
   const sections = links.map(link => document.getElementById(link.getAttribute("href").slice(1)));
   if (!links.length || sections.some(section => !section)) return;
 
-  const rail = toc.querySelector(".toc-links");
-  const mobile = window.matchMedia("(max-width: 980px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let headerHeight = 78;
-  let tocHeight = 0;
   let activeId = "";
   let frame = 0;
 
   function measure() {
     headerHeight = Math.ceil(header.getBoundingClientRect().height);
-    tocHeight = mobile.matches ? Math.ceil(toc.getBoundingClientRect().height) : 0;
-    root.style.setProperty("--anchor-offset", (headerHeight + tocHeight + 18) + "px");
+    root.style.setProperty("--anchor-offset", (headerHeight + 18) + "px");
   }
 
-  function setActive(id, reveal = false) {
-    const active = links.find(link => link.getAttribute("href").slice(1) === id);
-    if (!active) return;
+  function setActive(id) {
+    const active = links.find(link => link.getAttribute("href").slice(1) === id) || null;
+    activeId = active ? id : "";
 
-    const changed = activeId !== id;
-    activeId = id;
     links.forEach(link => {
       if (link === active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
-
-    if ((changed || reveal) && mobile.matches && rail) {
-      const railBounds = rail.getBoundingClientRect();
-      const linkBounds = active.getBoundingClientRect();
-
-      if (linkBounds.left < railBounds.left + 8) {
-        rail.scrollBy({ left: linkBounds.left - railBounds.left - 8, behavior: reducedMotion.matches ? "auto" : "smooth" });
-      } else if (linkBounds.right > railBounds.right - 8) {
-        rail.scrollBy({ left: linkBounds.right - railBounds.right + 8, behavior: reducedMotion.matches ? "auto" : "smooth" });
-      }
-    }
   }
 
   function updateActive() {
-    const marker = window.scrollY + headerHeight + tocHeight + 22;
-    let current = sections[0];
+    const marker = window.scrollY + headerHeight + 20;
+    let current = null;
 
     sections.forEach(section => {
-      if (section.getBoundingClientRect().top + window.scrollY <= marker) current = section;
+      if (section.getBoundingClientRect().top + window.scrollY <= marker) {
+        current = section;
+      }
     });
 
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
       current = sections[sections.length - 1];
     }
 
-    setActive(current.id);
+    setActive(current ? current.id : "");
   }
 
   function schedule() {
     if (frame) return;
+
     frame = window.requestAnimationFrame(() => {
       frame = 0;
       updateActive();
@@ -160,20 +150,21 @@
     const target = sections.find(section => section.id === id);
     if (!target) return;
 
-    measure();
-
     if (pushHistory) {
       const url = new URL(window.location.href);
-      url.hash = id;
-      window.history.pushState({ section: id }, "", url);
+      const nextHash = "#" + id;
+      if (url.hash !== nextHash) {
+        url.hash = id;
+        window.history.pushState({ section: id }, "", url);
+      }
     }
 
-    const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - tocHeight - 15;
-    window.scrollTo({
-      top: Math.max(0, top),
+    target.scrollIntoView({
+      block: "start",
+      inline: "nearest",
       behavior: smooth && !reducedMotion.matches ? "smooth" : "auto"
     });
-    setActive(id, true);
+    setActive(id);
 
     const heading = target.querySelector("h1, h2, h3") || target;
     const hadTabindex = heading.hasAttribute("tabindex");
@@ -182,6 +173,15 @@
 
     if (!hadTabindex) {
       heading.addEventListener("blur", () => heading.removeAttribute("tabindex"), { once: true });
+    }
+  }
+
+  function syncLocation() {
+    const id = window.location.hash.slice(1);
+    if (sections.some(section => section.id === id) && id !== activeId) {
+      navigateTo(id, false);
+    } else {
+      schedule();
     }
   }
 
@@ -198,14 +198,11 @@
     measure();
     schedule();
   }, { passive: true });
-  window.addEventListener("popstate", () => {
-    const id = window.location.hash.slice(1);
-    if (sections.some(section => section.id === id)) navigateTo(id, false);
-    else schedule();
-  });
+  window.addEventListener("popstate", syncLocation);
+  window.addEventListener("hashchange", syncLocation);
   window.addEventListener("pageshow", () => {
     measure();
-    schedule();
+    syncLocation();
   });
 
   if ("ResizeObserver" in window) {
@@ -214,7 +211,6 @@
       schedule();
     });
     observer.observe(header);
-    observer.observe(toc);
   }
 
   measure();
