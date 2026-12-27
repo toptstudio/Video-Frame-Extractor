@@ -1,0 +1,114 @@
+name: Temporary VF Public Pages Audit
+
+on:
+  push:
+    branches:
+      - vf
+    paths:
+      - ".github/workflows/vf-public-pages-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  public-pages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out VF source
+        uses: actions/checkout@v4
+
+      - name: Check out trusted audit tools
+        uses: actions/checkout@v4
+        with:
+          repository: toptstudio/ToptStudio-Agent-Playbook
+          ref: main
+          path: .toptstudio-agent-playbook
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .toptstudio-agent-playbook/tools/video-frame-extractor/requirements.txt
+
+      - name: Install Chromium audit dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r .toptstudio-agent-playbook/tools/video-frame-extractor/requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Validate project source (excluding app.html)
+        run: |
+          set -euo pipefail
+          node --check assets/js/site.js
+          node --check sw.js
+          for file in lang/*.js; do node --check "$file"; done
+          python -m json.tool assets/manifest/manifest.json >/dev/null
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          import html.parser
+          ET.parse("sitemap.xml")
+          ET.parse("assets/icons/icon.svg")
+          class Validator(html.parser.HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.ids = []
+                  self.refs = []
+                  self.assets = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if "id" in a: self.ids.append(a["id"])
+                  if tag == "a" and a.get("href"): self.refs.append(a["href"])
+                  if tag in {"img","script","link"}:
+                      key = "src" if tag in {"img","script"} else "href"
+                      if a.get(key): self.assets.append(a[key])
+          for name in ("index.html", "privacy.html"):
+              parser = Validator()
+              parser.feed(Path(name).read_text(encoding="utf-8"))
+              assert len(parser.ids) == len(set(parser.ids)), f"{name}: duplicate IDs"
+              ids = set(parser.ids)
+              for ref in parser.refs:
+                  if ref.startswith("#"):
+                      assert ref[1:] in ids, f"{name}: broken fragment {ref}"
+              for path in parser.assets:
+                  if path.startswith("./"):
+                      target = Path(path[2:].split("#",1)[0].split("?",1)[0])
+                      if target.as_posix() in {".", ""}: continue
+                      assert target.exists(), f"{name}: missing local asset {path}"
+          readme = Path("README.md").read_text(encoding="utf-8")
+          assert "[LICENSE](LICENSE)" in readme
+          assert Path("LICENSE").is_file()
+          print("Static project checks passed: two public pages, JS, manifest, XML, SVG and README.")
+          PY
+
+      - name: Start local static server
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/vf-pages-audit-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/vf-pages-audit-server.log
+          exit 1
+
+      - name: Run real-browser responsive and theme audit
+        run: |
+          python .toptstudio-agent-playbook/tools/video-frame-extractor/ui_audit.py \
+            --base-url http://127.0.0.1:8765 \
+            --paths / /privacy.html \
+            --widths 320 360 390 768 1024 1440 \
+            --themes light dark \
+            --stage after \
+            --output-dir artifacts/ui-audit
+
+      - name: Upload browser screenshots and sanitized reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vf-public-pages-audit-${{ github.run_id }}
+          path: artifacts/ui-audit/
+          if-no-files-found: warn
+          retention-days: 7
