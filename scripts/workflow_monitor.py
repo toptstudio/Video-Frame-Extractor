@@ -224,9 +224,9 @@ def append_step_summary(report: dict[str, Any]) -> None:
     if not report["failures"]:
         lines.append("No failed runs in the monitored workflow set.")
     for item in report["failures"]:
-        lines.append("- Run `{}` / `{}` / job `{}`: **{*}**".format(item.get("run_id"), item.get("workflow"), item.get("job"), item.get("category")))
+        lines.append("- Run `{}` / `{}` / job `{}`: **{}**".format(item.get("run_id"), item.get("workflow"), item.get("job"), item.get("category")))
         lines.extend("  - `{}`".format(x) for x in item.get("excerpt", []))
-        if item.get("url":
+        if item.get("url"):
             lines.append(" - " + item["url"])
     with open(path, "a", encoding="utf-8") as handle:
         handle.write("\n".join(lines) + "\n")
