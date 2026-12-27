@@ -4,520 +4,30 @@
 <meta name="google-adsense-account" content="ca-pub-3231916773251192">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f4ef">
+<meta name="theme-color" content="#f3f6f7">
 <meta name="author" content="Topt Studio">
 <meta name="google-site-verification" content="DAKblYBgeWmj0D9unR2H22ZQZI70NELu0wzF-6R3TJQ">
-<meta name="description" content="A practical guide to extracting still images from video in your browser. Set a time range and frame rate, preview results, and export PNG or JPG frames.">
+<meta name="description" content="Extract still images from a local video in your browser. Choose a time range and frame rate, preview results, and download PNG or JPG frames.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://vf.toptstudio.xyz/">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg">
-<title>Video Frame Extractor | Guide and How to Use</title>
+<link rel="stylesheet" href="./site.css">
+<title>Video Frame Extractor | How to Extract Frames from Video</title>
 <meta property="og:type" content="article">
-<meta property="og:title" content="Video Frame Extractor — Guide and How to Use">
+<meta property="og:title" content="Video Frame Extractor — Extract Still Frames in Your Browser">
 <meta property="og:description" content="A practical guide to extracting still images from video in your browser. Set a time range and frame rate, preview results, and export PNG or JPG frames.">
 <meta property="og:url" content="https://vf.toptstudio.xyz/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Video Frame Extractor — Guide and How to Use">
+<meta name="twitter:title" content="Video Frame Extractor — Extract Still Frames in Your Browser">
 <meta name="twitter:description" content="A practical guide to extracting still images from video in your browser. Set a time range and frame rate, preview results, and export PNG or JPG frames.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3231916773251192" crossorigin="anonymous"></script>
-<style>
-:root{
- color-scheme:light;
- --page:#f5f4ef;
- --surface:#fffefa;
- --surface-soft:#eeece4;
- --ink:#19232b;
- --body:#45525a;
- --muted:#68757a;
- --line:#dcded8;
- --line-strong:#c7ccc5;
- --accent:#a86600;
- --accent-dark:#814d00;
- --accent-soft:#f8ebd2;
- --accent-ink:#704500;
- --navy:#172733;
- --navy-soft:#223846;
- --white:#fff;
- --radius-sm:9px;
- --radius-md:15px;
- --radius-lg:25px;
- --shadow-soft:0 12px 32px rgba(27,39,43,.055);
- --shadow-lift:0 18px 42px rgba(27,39,43,.12);
- --display:Georgia,"Times New Roman",serif;
- --body-font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:var(--anchor-offset,108px)}
-body{margin:0;background:var(--page);color:var(--ink);font:16px/1.72 var(--body-font);letter-spacing:-.008em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-a{color:var(--accent-dark);text-underline-offset:4px;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-button{font:inherit}
-::selection{background:var(--accent-soft);color:var(--ink)}
-.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
-.site-header{position:sticky;top:0;z-index:30;background:rgba(255,254,250,.96);border-bottom:1px solid var(--line)}
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
-.brand{display:inline-flex;align-items:center;gap:11px;min-width:0;color:var(--ink);text-decoration:none}
-.brand img{display:block;width:38px;height:38px;flex:0 0 38px;border-radius:10px}
-.brand-copy{display:grid;gap:2px;line-height:1.1}
-.brand-copy strong{font-size:.84rem;font-weight:850;letter-spacing:.1em}
-.brand-copy small{color:var(--muted);font-size:.65rem;font-weight:650;letter-spacing:.09em;text-transform:uppercase}
-.nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,27px)}
-.nav a{color:var(--body);font-size:.86rem;font-weight:650;text-decoration:none;transition:color .16s ease}
-.nav a:hover,.nav a[aria-current=page]{color:var(--accent-dark)}
-.nav .button{color:var(--white)}
-.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:47px;padding:11px 18px;border:1px solid var(--accent);border-radius:11px;background:var(--accent);color:var(--white);font-size:.88rem;font-weight:760;text-decoration:none;box-shadow:0 5px 14px rgba(168,102,0,.15);transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease}
-.button:hover{transform:translateY(-2px);border-color:var(--accent-dark);background:var(--accent-dark);color:var(--white);box-shadow:0 9px 20px rgba(168,102,0,.2);text-decoration:none}
-.button:active{transform:translateY(0)}
-.button.secondary{border-color:var(--line-strong);background:var(--surface);color:var(--ink);box-shadow:none}
-.button.secondary:hover{border-color:var(--accent);background:#fffaf0;color:var(--accent-dark)}
-.button svg{width:17px;height:17px;flex:0 0 17px}
-.hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(350px,.98fr);gap:clamp(32px,6vw,78px);align-items:center;margin:38px auto 54px;padding:clamp(30px,5vw,62px);overflow:hidden;border:1px solid #d9d9d0;border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-soft)}
-.hero-copy{max-width:610px}
-.hero h1{max-width:12ch;margin:0;color:var(--ink);font-family:var(--display);font-size:clamp(2.75rem,5.7vw,4.8rem);font-weight:500;line-height:.99;letter-spacing:-.045em;text-wrap:balance}
-.lead{max-width:58ch;margin:21px 0 0;color:var(--body);font-size:clamp(1.02rem,1.4vw,1.16rem);line-height:1.8}
-.actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}
-.facts span{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:#fbfaf6;color:var(--muted);font-size:.76rem;font-weight:650}
-.facts span:before{width:6px;height:6px;border-radius:50%;background:#78917b;content:""}
-.sequence{min-width:0;padding:19px;border:1px solid #344b58;border-radius:18px;background:var(--navy);color:#f6f5ed;box-shadow:0 18px 34px rgba(23,39,51,.16)}
-.sequence-head,.sequence-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sequence-head{padding-bottom:14px;border-bottom:1px solid rgba(235,239,230,.15)}
-.sequence-label{display:flex;align-items:center;gap:8px;color:#e6e8e0;font-size:.67rem;font-weight:800;letter-spacing:.12em}
-.sequence-mark{display:grid;width:26px;height:26px;place-items:center;border:1px solid rgba(238,239,230,.22);border-radius:7px;color:#f1bd70;font-size:.8rem}
-.sequence-time{color:#c5d0ca;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.69rem;font-variant-numeric:tabular-nums}
-.sequence-frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:19px 0 15px}
-.frame{min-width:0}
-.frame-image{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(255,255,255,.2);border-radius:7px;background:#70828a}
-.frame-image:before{position:absolute;top:17%;right:16%;width:22%;aspect-ratio:1;border-radius:50%;background:#f0c58d;content:""}
-.frame-image:after{position:absolute;right:-12%;bottom:-2%;left:-12%;height:53%;border-radius:48% 52% 0 0;background:#334f49;content:"";transform:rotate(-8deg)}
-.frame:nth-child(2) .frame-image:after{height:43%;background:#496259;transform:rotate(7deg)}
-.frame:nth-child(3) .frame-image:after{height:59%;background:#293e3d;transform:rotate(-3deg)}
-.frame:nth-child(1) .frame-image{background:linear-gradient(180deg,#8fa8b0 0%,#c6c0a8 54%,#8b9a81 100%)}
-.frame:nth-child(2) .frame-image{background:linear-gradient(180deg,#a4b7b4 0%,#d1b995 52%,#718a7b 100%)}
-.frame:nth-child(3) .frame-image{background:linear-gradient(180deg,#829ba8 0%,#c7a982 48%,#60776e 100%)}
-.frame:nth-child(2) .frame-image:before{right:24%;top:21%;width:18%}
-.frame:nth-child(3) .frame-image:before{right:13%;top:13%;width:25%}
-.frame-time{display:block;margin-top:8px;color:#c7d0ca;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.64rem;text-align:center;font-variant-numeric:tabular-nums}
-.sequence-track{position:relative;height:5px;overflow:hidden;border-radius:99px;background:#3a505d}
-.sequence-track span{display:block;width:58%;height:100%;border-radius:inherit;background:#e4b36f}
-.sequence-foot{padding-top:13px;color:#c1cbc5;font-size:.66rem}
-.sequence-foot strong{color:#f2c787;font-weight:750}
-.content-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(35px,5vw,74px);align-items:start;padding:0 0 74px}
-.toc{position:sticky;top:calc(var(--site-header-height,76px) + 28px);padding:17px 0 12px 18px;border-left:1px solid var(--line-strong)}
-.toc-title{margin:0 0 12px;color:var(--muted);font-size:.67rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
-.toc a{display:block;margin:2px 0;padding:7px 9px;border-radius:7px;color:var(--body);font-size:.82rem;font-weight:620;line-height:1.45;text-decoration:none;transition:background .15s ease,color .15s ease}
-.toc a:hover,.toc a[aria-current=location]{background:var(--accent-soft);color:var(--accent-dark)}
-.guide{min-width:0;max-width:790px}
-.guide{grid-column:2;grid-row:1}
-.toc{grid-column:1;grid-row:1}
-.guide-section{padding:30px 0 32px;border-top:1px solid var(--line);scroll-margin-top:var(--anchor-offset,108px)}
-.guide-section:first-child{padding-top:7px;border-top:0}
-.guide-section h2{margin:0 0 15px;color:var(--ink);font-family:var(--display);font-size:clamp(1.75rem,2.7vw,2.3rem);font-weight:500;line-height:1.12;letter-spacing:-.025em}
-.guide-section h3{margin:25px 0 9px;color:var(--ink);font-size:1.05rem;font-weight:780;line-height:1.35}
-.guide-section p{max-width:72ch;margin:0 0 15px;color:var(--body);font-size:.95rem;line-height:1.83}
-.guide-section p:last-child{margin-bottom:0}
-.steps{display:grid;gap:0;margin:5px 0 21px;padding:0;list-style:none;counter-reset:guide-step}
-.steps li{position:relative;min-height:58px;padding:0 0 20px 48px;color:var(--body);font-size:.94rem;line-height:1.78;counter-increment:guide-step}
-.steps li:before{position:absolute;top:0;left:0;display:grid;width:31px;height:31px;place-items:center;border:1px solid #e4c99d;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);font-size:.76rem;font-weight:850;content:counter(guide-step)}
-.steps b{color:var(--ink);font-weight:780}
-.note{margin:19px 0 0;padding:16px 18px;border:1px solid #ead9b9;border-radius:12px;background:#fff8e9;color:#5e4a2b;font-size:.9rem;line-height:1.75}
-.note b{color:#503b1c}
-.faq-list{border-top:1px solid var(--line-strong)}
-.faq-list details{border-bottom:1px solid var(--line)}
-.faq-list summary{position:relative;padding:16px 34px 16px 0;color:var(--ink);font-size:.94rem;font-weight:740;line-height:1.5;cursor:pointer;list-style:none}
-.faq-list summary::-webkit-details-marker{display:none}
-.faq-list summary:after{position:absolute;top:50%;right:4px;color:var(--accent-dark);font-size:1.35rem;font-weight:400;content:"+";transform:translateY(-50%)}
-.faq-list details[open] summary:after{content:"−"}
-.faq-list details p{max-width:70ch;margin:0;padding:0 30px 17px 0;color:var(--body);font-size:.91rem;line-height:1.8}
-.inline-link{font-weight:700}
-.about-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:19px}
-.site-footer{border-top:1px solid var(--line);background:#efeee8}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 0 28px}
-.footer-copy{margin:0;color:var(--muted);font-size:.8rem}
-.footer-links{display:flex;flex-wrap:wrap;gap:8px 19px}
-.footer-links a{color:var(--body);font-size:.82rem;font-weight:650;text-decoration:none}
-.footer-links a:hover{color:var(--accent-dark);text-decoration:underline;text-underline-offset:4px}
-a:focus-visible,summary:focus-visible{outline:3px solid #ba7a1b;outline-offset:4px;border-radius:5px}
-@media(max-width:900px){
- .hero{grid-template-columns:1fr;gap:30px;margin-top:25px}
- .hero-copy{max-width:760px}
- .sequence{max-width:580px}
- .content-layout{display:block}
- .toc{position:sticky;top:calc(var(--site-header-height,76px) + 1px);z-index:25;display:grid;grid-template-columns:1fr;gap:5px;margin:0 0 14px;padding:10px 0 9px;border:0;border-bottom:1px solid var(--line);background:rgba(245,244,239,.97);box-shadow:0 8px 18px rgba(27,39,43,.045)}
- .toc-title{width:auto;margin:0;font-size:.62rem;letter-spacing:.12em}
- .toc-links{display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:0 0 4px}
- .toc a{flex:0 0 auto;margin:0;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.78rem;line-height:1.35;white-space:nowrap;scroll-snap-align:center}
- .guide{max-width:none}
- .guide-section:first-child{padding-top:18px}
-}
-@media(max-width:620px){
- .wrap{width:min(100% - 30px,1120px)}
- .header-inner{min-height:0;flex-wrap:wrap;gap:11px 16px;padding:12px 0}
- .brand img{width:34px;height:34px;flex-basis:34px}
- .brand-copy strong{font-size:.76rem}
- .brand-copy small{font-size:.6rem}
- .nav{width:100%;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
- .nav a{font-size:.78rem}
- .nav .button{min-height:37px;padding:7px 11px;font-size:.77rem}
- .hero{gap:25px;margin:17px auto 34px;padding:25px 21px;border-radius:19px}
- .hero h1{max-width:11ch;font-size:clamp(2.5rem,11vw,3.65rem)}
- .lead{margin-top:16px;font-size:1rem;line-height:1.75}
- .actions{margin-top:21px}
- .actions .button{flex:1 1 100%}
- .facts{margin-top:19px}
- .facts span{font-size:.72rem}
- .sequence{padding:14px;border-radius:14px}
- .sequence-frames{gap:7px;padding:15px 0 12px}
- .frame-time{font-size:.59rem}
- .content-layout{padding-bottom:48px}
- .toc{top:calc(var(--site-header-height,76px) + 1px);gap:5px}
- .toc-title{font-size:.6rem}
- .toc-links{gap:5px}
- .toc a{font-size:.73rem;padding:7px 10px}
- .guide-section{padding:25px 0 27px}
- .guide-section h2{font-size:1.8rem}
- .guide-section p,.steps li{font-size:.91rem}
- .footer-inner{align-items:flex-start;flex-direction:column;gap:13px}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
-</style>
-<style id="reading-skip-link">
-.skip-link{
- position:absolute;top:8px;left:8px;z-index:100;transform:translateY(-160%);
- padding:10px 14px;border:1px solid var(--navy);border-radius:9px;
- background:var(--navy);color:#fff;font-size:.88rem;font-weight:750;
- text-decoration:none;box-shadow:var(--shadow-soft);
-}
-.skip-link:focus{transform:translateY(0)}
-</style>
-<style id="reading-ui-refinement">
-:root{--muted:#58666c}
-html{scroll-padding-top:var(--anchor-offset,108px)}
-.guide-section,.policy-section{scroll-margin-top:0!important}
-.toc{min-width:0}
-.toc-title{color:var(--muted);font-size:.68rem;letter-spacing:.11em}
-.toc-links{display:contents}
-.toc a{
- display:flex;align-items:center;min-height:40px;margin:3px 0;padding:8px 10px;
- border:1px solid transparent;border-radius:9px;background:transparent;
- color:var(--body);font-size:.83rem;font-weight:630;line-height:1.4;
- text-decoration:none;transition:background .16s ease,border-color .16s ease,color .16s ease;
-}
-.toc a:hover:not([aria-current="location"]){border-color:var(--line);background:var(--surface-soft);color:var(--ink)}
-.toc a[aria-current="location"]{
- border-color:#c98d39;background:#f6e6c5;color:#674000;font-weight:800;
- box-shadow:inset 3px 0 0 #a86600;
-}
-.toc a:focus-visible{outline:3px solid #9b5c00;outline-offset:3px}
-@media(max-width:900px){
- .content-layout,.policy-layout{display:block}
- .toc{
-  position:sticky;top:calc(var(--site-header-height,76px) + 1px);z-index:25;
-  display:grid;grid-template-columns:1fr;gap:6px;min-width:0;
-  margin:0 0 14px;padding:10px 0 9px;border:0;border-bottom:1px solid var(--line);
-  background:rgba(245,244,239,.985);box-shadow:0 7px 16px rgba(27,39,43,.07);
- }
- .toc-title{margin:0;font-size:.64rem}
- .toc-links{
-  display:flex;align-items:center;gap:6px;min-width:0;
-  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
-  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
-  scrollbar-color:var(--line-strong) transparent;padding:0 1px 4px;
- }
- .toc a{
-  flex:0 0 auto;min-height:44px;margin:0;padding:8px 12px;
-  border:1px solid var(--line);border-radius:999px;background:var(--surface);
-  font-size:.78rem;line-height:1.3;white-space:nowrap;
- }
- .toc a[aria-current="location"]{
-  border-color:#c98d39;background:#f6e6c5;color:#674000;
-  box-shadow:inset 0 -3px 0 #a86600;
- }
- .guide,.policy-content{max-width:none}
-}
-@media(max-width:620px){
- .toc{gap:5px}
- .toc-title{font-size:.61rem}
- .toc-links{gap:5px}
- .toc a{font-size:.75rem;padding:8px 11px}
-}
-@media(max-width:900px) and (max-height:520px){
- .site-header{position:relative}
- .toc{position:static;box-shadow:none}
-}
 
-/* Breadcrumb navigation */
-.breadcrumbs{margin:0 auto 14px;padding:12px 0 10px;font-size:.84rem;line-height:1.5;color:inherit}
-.breadcrumbs ol{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin:0;padding:0;list-style:none}
-.breadcrumbs li{display:inline-flex;align-items:center;min-width:0}
-.breadcrumbs li+li::before{content:"›";margin:0 10px;opacity:.55}
-.breadcrumbs a{color:inherit;text-decoration:none;text-underline-offset:3px}
-.breadcrumbs a:hover{text-decoration:underline}
-.breadcrumbs [aria-current="page"]{font-weight:650;opacity:1}
-@media(max-width:600px){.breadcrumbs{font-size:.8rem;padding:10px 0 8px;margin-bottom:10px}.breadcrumbs li+li::before{margin-inline:7px}}
-</style>
+
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"Video Frame Extractor"}]}</script>
 
-<style id="vf-professional-refinement">
-:root{
- --page:#f3f4f1;
- --surface:#fffefa;
- --surface-soft:#f6f5ef;
- --ink:#15232c;
- --body:#47555c;
- --muted:#58666c;
- --line:#e1e4df;
- --line-strong:#c8cec8;
- --accent:#a86600;
- --accent-dark:#704500;
- --accent-soft:#f8ebd2;
- --navy:#142c3a;
- --navy-soft:#203c4b;
- --radius-md:16px;
- --radius-lg:29px;
- --shadow-soft:0 18px 46px rgba(21,35,44,.075);
- --shadow-lift:0 22px 52px rgba(21,35,44,.15);
- --display:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-html{scroll-padding-top:var(--anchor-offset,108px)}
-body{
- background:
-  radial-gradient(56rem 35rem at 94% -12%,rgba(201,151,75,.105),transparent 68%),
-  var(--page);
- color:var(--ink);
- line-height:1.7;
-}
-.wrap{width:min(1160px,calc(100% - 48px))}
-.site-header{
- background:rgba(255,254,250,.88);
- border-bottom-color:rgba(200,206,200,.8);
- -webkit-backdrop-filter:blur(18px) saturate(150%);
- backdrop-filter:blur(18px) saturate(150%);
-}
-.header-inner{min-height:78px;gap:28px}
-.brand{gap:12px}
-.brand img{
- width:40px;height:40px;flex-basis:40px;border-radius:12px;
- box-shadow:0 5px 14px rgba(20,44,58,.12);
-}
-.brand-copy strong{font-size:.82rem;letter-spacing:.115em}
-.brand-copy small{font-size:.64rem;letter-spacing:.105em}
-.nav{gap:clamp(13px,1.9vw,24px)}
-.nav a:not(.button){white-space:nowrap}
-.nav a:not(.button):hover,.nav a[aria-current=page]{color:var(--accent-dark)}
-.button{
- min-height:49px;padding:12px 19px;border-radius:13px;
- font-size:.88rem;font-weight:780;letter-spacing:-.01em;
- box-shadow:0 7px 17px rgba(168,102,0,.18);
-}
-.button:hover{box-shadow:0 10px 22px rgba(168,102,0,.23)}
-.button.secondary{border-color:#d7d9d2;background:rgba(255,255,255,.82)}
-.button.secondary:hover{background:#fff8e9}
-.hero{
- position:relative;isolation:isolate;
- grid-template-columns:minmax(0,1.04fr) minmax(320px,.96fr);
- gap:clamp(30px,5vw,68px);
- margin:clamp(25px,3.5vw,38px) auto 60px;
- padding:clamp(31px,5vw,66px);
- border:1px solid rgba(210,211,202,.9);
- border-radius:var(--radius-lg);
- background:linear-gradient(128deg,#fffefa 0%,#fffdf8 55%,#f6efe2 100%);
- box-shadow:var(--shadow-soft);
-}
-.hero:before{
- position:absolute;z-index:-1;top:-210px;right:25%;width:390px;height:390px;
- border-radius:50%;background:radial-gradient(circle,rgba(223,175,100,.17),transparent 70%);
- content:"";pointer-events:none;
-}
-.hero-copy{position:relative;z-index:1;max-width:630px}
-.hero-eyebrow,.page-eyebrow{
- display:inline-flex;align-items:center;gap:9px;margin:0 0 17px;
- color:var(--accent-dark);font-size:.69rem;font-weight:850;
- letter-spacing:.14em;line-height:1.3;text-transform:uppercase;
-}
-.hero-eyebrow:before,.page-eyebrow:before{
- width:8px;height:8px;border-radius:50%;background:#b87a20;
- box-shadow:0 0 0 4px rgba(184,122,32,.12);content:"";
-}
-.hero h1,.page-heading h1{
- max-width:13ch;margin:0;color:var(--ink);
- font-family:var(--display);font-size:clamp(2.7rem,5.35vw,4.55rem);
- font-weight:790;line-height:.99;letter-spacing:-.065em;text-wrap:balance;
-}
-.lead{
- max-width:57ch;margin:22px 0 0;color:var(--body);
- font-size:clamp(1rem,1.35vw,1.15rem);line-height:1.78;
-}
-.actions{gap:12px;margin-top:28px}
-.actions .button{min-height:51px}
-.facts{gap:9px;margin-top:27px}
-.facts span{
- min-height:34px;padding:7px 11px;border-color:#e4e1d7;
- background:rgba(255,255,255,.72);color:#58646a;font-size:.75rem;
-}
-.facts span:before{width:7px;height:7px;background:#65866b}
-.sequence{
- position:relative;overflow:hidden;padding:21px;
- border:1px solid rgba(120,149,159,.27);border-radius:21px;
- background:
-  radial-gradient(24rem 18rem at 100% 0%,rgba(90,128,145,.23),transparent 70%),
-  linear-gradient(145deg,#1b3949 0%,#142b39 58%,#102532 100%);
- box-shadow:0 22px 46px rgba(16,37,50,.2),inset 0 1px rgba(255,255,255,.08);
-}
-.sequence-head{padding-bottom:15px}
-.sequence-label{font-size:.68rem;letter-spacing:.13em}
-.sequence-mark{width:29px;height:29px;border-radius:9px;background:rgba(255,255,255,.055)}
-.sequence-time{font-size:.7rem}
-.sequence-frames{gap:10px;padding:20px 0 16px}
-.frame-image{
- border-color:rgba(255,255,255,.26);border-radius:10px;
- box-shadow:0 7px 18px rgba(0,0,0,.14);
-}
-.frame-image:after{filter:saturate(.9)}
-.frame-time{margin-top:9px;color:#d1dbd7;font-size:.67rem}
-.sequence-track{height:6px;background:#3d5866}
-.sequence-track span{background:linear-gradient(90deg,#d99a43,#f0c27d)}
-.sequence-foot{padding-top:14px;font-size:.68rem;letter-spacing:.035em}
-.content-layout,.policy-layout{
- grid-template-columns:minmax(190px,228px) minmax(0,1fr);
- gap:clamp(36px,5.2vw,70px);
-}
-.content-layout{padding-bottom:82px}
-.toc{
- padding:18px 0 14px 18px;
- border-left:1px solid var(--line-strong);
-}
-.toc-title{margin-bottom:13px;font-size:.66rem;letter-spacing:.145em}
-.toc a{
- min-height:42px;margin:3px 0;padding:9px 11px;
- border:1px solid transparent;border-radius:10px;
- font-size:.82rem;font-weight:650;line-height:1.35;
-}
-.toc a:hover:not([aria-current=location]){
- border-color:#e5e2d8;background:rgba(255,255,255,.72);color:var(--ink);
-}
-.toc a[aria-current=location]{
- border-color:#e6c995;background:#fff2d9;color:#694300;
- box-shadow:inset 3px 0 0 var(--accent);
-}
-.guide,.policy-content{max-width:800px}
-.guide-section{padding:34px 0 37px}
-.guide-section h2,.policy-section h2{
- font-family:var(--display);font-weight:760;letter-spacing:-.045em;
-}
-.guide-section h2{margin-bottom:17px;font-size:clamp(1.65rem,2.5vw,2.15rem);line-height:1.12}
-.guide-section h3{margin:27px 0 10px;font-size:1.03rem;font-weight:780;letter-spacing:-.02em}
-.guide-section p,.policy-section p{color:#46545b;line-height:1.82}
-.steps{gap:2px;margin:8px 0 23px}
-.steps li{
- min-height:65px;padding:2px 0 21px 52px;
- font-size:.94rem;line-height:1.76;
-}
-.steps li:before{
- top:1px;width:34px;height:34px;
- border-color:#e2c58f;background:linear-gradient(145deg,#fff5e3,#f4dfb8);
- color:#704500;font-size:.78rem;
-}
-.steps b{font-weight:790}
-.note{
- margin-top:22px;padding:18px 20px;
- border:1px solid #ead9b8;border-left:4px solid #b47a23;
- border-radius:14px;background:linear-gradient(110deg,#fff8ea,#fffdf7);
- color:#5d4a2d;box-shadow:0 8px 22px rgba(96,69,28,.045);
-}
-.faq-list{border-top-color:#d8ddd7}
-.faq-list details{border-bottom-color:#e2e5df}
-.faq-list summary{
- min-height:54px;padding:16px 40px 16px 0;
- font-size:.95rem;font-weight:760;
-}
-.faq-list summary:after{right:8px;font-size:1.4rem}
-.faq-list details[open] summary{color:var(--accent-dark)}
-.faq-list details p{padding-bottom:19px}
-.site-footer{
- border-top:1px solid #294353;
- background:linear-gradient(115deg,#142c3a,#193646);
-}
-.footer-inner{gap:24px;padding:27px 0 30px}
-.footer-copy{color:#d0d9d9;font-size:.82rem}
-.footer-links{gap:9px 22px}
-.footer-links a{color:#e5ece9;font-size:.82rem;font-weight:680}
-.footer-links a:hover{color:#f4c987}
-a:focus-visible,button:focus-visible,summary:focus-visible{
- outline:3px solid #b8791b;outline-offset:4px;border-radius:6px;
-}
-@media(max-width:900px){
- .hero{grid-template-columns:1fr;gap:30px;margin-bottom:46px}
- .hero-copy{max-width:760px}
- .sequence{width:100%;max-width:630px}
- .content-layout,.policy-layout{display:block}
- .guide,.policy-content{max-width:none}
- .toc{padding:12px 0 10px}
-}
-@media(max-width:620px){
- .wrap{width:min(100% - 30px,1160px)}
- .header-inner{gap:10px 15px;padding:12px 0}
- .brand img{width:36px;height:36px;flex-basis:36px}
- .brand-copy strong{font-size:.75rem}
- .brand-copy small{font-size:.59rem}
- .nav{
-  width:100%;justify-content:flex-start;gap:15px;
-  padding:10px 0 4px;border-top:1px solid var(--line);
-  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
-  scrollbar-width:none;-webkit-overflow-scrolling:touch;
- }
- .nav::-webkit-scrollbar{display:none}
- .nav a{flex:0 0 auto;white-space:nowrap;font-size:.76rem}
- .nav .button{min-height:42px;padding:8px 13px;font-size:.76rem}
- .hero{
-  gap:24px;margin:17px auto 36px;padding:25px 21px;
-  border-radius:21px;
- }
- .hero-eyebrow,.page-eyebrow{margin-bottom:14px;font-size:.63rem}
- .hero h1,.page-heading h1{
-  max-width:12ch;font-size:clamp(2.45rem,10.8vw,3.55rem);
-  letter-spacing:-.06em;
- }
- .lead{margin-top:16px;font-size:.98rem;line-height:1.73}
- .actions{gap:9px;margin-top:22px}
- .actions .button{min-height:48px;flex:1 1 100%}
- .facts{gap:7px;margin-top:19px}
- .facts span{min-height:32px;padding:6px 9px;font-size:.7rem}
- .sequence{padding:15px;border-radius:16px}
- .sequence-frames{gap:7px;padding:15px 0 13px}
- .frame-time{font-size:.59rem}
- .content-layout{padding-bottom:54px}
- .toc{padding:10px 0 9px}
- .toc-title{font-size:.6rem}
- .toc a{min-height:42px;padding:8px 11px;font-size:.73rem}
- .guide-section{padding:27px 0 29px}
- .guide-section h2{font-size:1.75rem}
- .guide-section h3{margin-top:23px}
- .guide-section p,.steps li,.faq-list details p{font-size:.91rem}
- .steps li{padding-left:47px}
- .steps li:before{width:32px;height:32px}
- .note{padding:15px 16px}
- .footer-inner{align-items:flex-start;flex-direction:column;gap:14px;padding:23px 0 25px}
- .footer-links{gap:10px 17px}
-}
-@media(max-width:900px) and (max-height:520px){
- .site-header{position:relative}
- .toc{position:static;box-shadow:none}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
-@media print{
- .site-header,.toc,.actions,.site-footer{display:none!important}
- .hero,.page-heading{box-shadow:none;border:0;padding:0}
- body{background:#fff;color:#000}
-}
-</style>
+
 
 </head>
 <body>
@@ -543,29 +53,28 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 
  <section class="hero" aria-labelledby="page-title">
   <div class="hero-copy">
-   <p class="hero-eyebrow">VIDEO TO IMAGE SEQUENCE</p>
-   <h1 id="page-title">Extract still frames from a video.</h1>
-   <p class="lead">Turn selected moments from a video into individual image files. Choose the part of the clip you need, control how frequently frames are captured, review the results, then save PNG or JPG images.</p>
+   <p class="hero-eyebrow">LOCAL VIDEO · INDIVIDUAL FRAMES</p>
+   <h1 id="page-title">Turn video moments into ready-to-save images.</h1>
+   <p class="lead">Choose a video from your device, set the part you want, and decide how often to capture a frame. Preview the results, then download PNG or JPG images — directly in your browser.</p>
    <div class="actions">
     <a class="button" href="app.html">Open Video Frame Extractor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a class="button secondary" href="#how-to">Read the guide</a>
+    <a class="button secondary" href="#how-to">See how it works</a>
    </div>
    <div class="facts" aria-label="Tool details">
-    <span>Runs in your browser</span><span>PNG and JPG export</span><span>Start and end controls</span><span>No account required</span>
+    <span>Video stays on your device</span><span>PNG and JPG</span><span>Choose a time range</span><span>No account needed</span>
    </div>
   </div>
-  <div class="sequence" aria-hidden="true">
-   <div class="sequence-head">
-    <span class="sequence-label"><span class="sequence-mark">VF</span> FRAME SEQUENCE</span>
-    <span class="sequence-time">00:12:40 — 00:12:46</span>
+  <div class="hero-preview" aria-hidden="true">
+   <div class="preview-top">
+    <span class="preview-label"><span class="preview-symbol">VF</span> FRAME SEQUENCE</span>
+    <span class="preview-format">MP4 · MOV · WEBM</span>
    </div>
-   <div class="sequence-frames">
-    <div class="frame"><div class="frame-image"></div><span class="frame-time">00:12:40</span></div>
-    <div class="frame"><div class="frame-image"></div><span class="frame-time">00:12:43</span></div>
-    <div class="frame"><div class="frame-image"></div><span class="frame-time">00:12:46</span></div>
+   <div class="preview-strip">
+    <div class="preview-frame"></div><div class="preview-frame"></div><div class="preview-frame"></div>
    </div>
-   <div class="sequence-track"><span></span></div>
-   <div class="sequence-foot"><span>SELECTED INTERVAL</span><strong>3 FRAME PREVIEWS</strong></div>
+   <div class="preview-times"><span>00:12:40</span><span>00:12:43</span><span>00:12:46</span></div>
+   <div class="preview-track"><span></span></div>
+   <div class="preview-bottom"><span>SELECTED INTERVAL</span><strong>3 FRAME PREVIEWS</strong></div>
   </div>
  </section>
 
@@ -624,8 +133,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 
    <section class="guide-section" id="privacy" aria-labelledby="privacy-title">
     <h2 id="privacy-title">Privacy and file handling</h2>
-    <p>The extractor reads the video selected in your browser and uses browser media and canvas features to create image output. The selected video is not sent to a Topt Studio upload endpoint by this tool. Downloaded frames are saved through your browser.</p>
-    <p>This guide page may load third-party resources such as Google advertising code. Those services operate under their own privacy terms. Read the <a class="inline-link" href="privacy.html">privacy notice</a> for details.</p>
+    <p>The extractor reads the video you select in your browser and uses browser media and canvas features to create image output. The selected video and generated frames are not sent to a Topt Studio processing endpoint. The app also stores your theme and language preferences in your browser and uses a service worker for offline caching. See the privacy notice for details.</p>
+    <p>The guide page loads Google AdSense advertising code. Google may use advertising cookies or similar technologies when its services are requested. Read the <a class="inline-link" href="privacy.html">privacy notice</a> for details.</p>
    </section>
 
    <section class="guide-section faq-list" id="faq" aria-labelledby="faq-title">
@@ -658,142 +167,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   </nav>
  </div>
 </footer>
-<script>
-(() => {
- const root = document.documentElement;
- const header = document.querySelector('.site-header');
- const toc = document.querySelector('.toc');
- if (!header || !toc) return;
-
- const links = Array.from(toc.querySelectorAll('.toc-links a[href^="#"]'));
- const sections = links
-  .map(link => document.getElementById(link.getAttribute('href').slice(1)))
-  .filter(Boolean);
- const track = toc.querySelector('.toc-links');
- const stickyMobile = window.matchMedia('(max-width: 900px) and (min-height: 521px)');
- const shortViewport = window.matchMedia('(max-width: 900px) and (max-height: 520px)');
- const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
- if (!links.length || links.length !== sections.length) return;
-
- let headerHeight = 76;
- let tocHeight = 0;
- let activeId = '';
- let frame = 0;
-
- const getTopOffset = () => (shortViewport.matches ? 0 : headerHeight) + tocHeight + 16;
-
- const measure = () => {
-  headerHeight = Math.ceil(header.getBoundingClientRect().height);
-  tocHeight = stickyMobile.matches ? Math.ceil(toc.getBoundingClientRect().height) : 0;
-  root.style.setProperty('--site-header-height', (shortViewport.matches ? 0 : headerHeight) + 'px');
-  root.style.setProperty('--anchor-offset', getTopOffset() + 'px');
- };
-
- const revealActiveLink = link => {
-  if (!stickyMobile.matches || !track || !link) return;
-  const trackBox = track.getBoundingClientRect();
-  const linkBox = link.getBoundingClientRect();
-  const inset = 7;
-  let delta = 0;
-  if (linkBox.left < trackBox.left + inset) {
-   delta = linkBox.left - trackBox.left - inset;
-  } else if (linkBox.right > trackBox.right - inset) {
-   delta = linkBox.right - trackBox.right + inset;
-  }
-  if (delta) track.scrollBy({left: delta, behavior: reducedMotion.matches ? 'auto' : 'smooth'});
- };
-
- const setCurrent = (id, reveal = false) => {
-  const active = links.find(link => link.getAttribute('href').slice(1) === id);
-  if (!active) return;
-  const changed = id !== activeId;
-  activeId = id;
-  links.forEach(link => {
-   if (link === active) link.setAttribute('aria-current', 'location');
-   else link.removeAttribute('aria-current');
-  });
-  if (changed || reveal) revealActiveLink(active);
- };
-
- const updateFromScroll = () => {
-  const marker = window.scrollY + getTopOffset() + 12;
-  let current = sections[0];
-  for (const section of sections) {
-   const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-   if (sectionTop <= marker) current = section;
-   else break;
-  }
-  const pageBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
-  if (pageBottom) current = sections[sections.length - 1];
-  setCurrent(current.id);
- };
-
- const scheduleUpdate = () => {
-  if (frame) return;
-  frame = window.requestAnimationFrame(() => {
-   frame = 0;
-   updateFromScroll();
-  });
- };
-
- const jumpTo = (id, smooth = true, updateHistory = false) => {
-  const target = sections.find(section => section.id === id);
-  if (!target) return;
-  measure();
-  if (updateHistory) {
-   const nextUrl = new URL(window.location.href);
-   nextUrl.hash = id;
-   window.history.pushState({section: id}, '', nextUrl);
-  }
-  const top = target.getBoundingClientRect().top + window.scrollY - getTopOffset();
-  window.scrollTo({
-   top: Math.max(0, top),
-   behavior: smooth && !reducedMotion.matches ? 'smooth' : 'auto'
-  });
-  setCurrent(id, true);
- };
-
- links.forEach(link => {
-  link.addEventListener('click', event => {
-   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-   event.preventDefault();
-   jumpTo(link.getAttribute('href').slice(1), true, true);
-  });
- });
-
- window.addEventListener('scroll', scheduleUpdate, {passive: true});
- window.addEventListener('resize', () => {
-  measure();
-  scheduleUpdate();
- }, {passive: true});
- window.addEventListener('popstate', () => {
-  const id = window.location.hash.slice(1);
-  if (sections.some(section => section.id === id)) jumpTo(id, false, false);
-  else scheduleUpdate();
- });
- window.addEventListener('hashchange', scheduleUpdate);
- window.addEventListener('pageshow', () => {
-  measure();
-  scheduleUpdate();
- });
-
- if ('ResizeObserver' in window) {
-  const observer = new ResizeObserver(() => {
-   measure();
-   scheduleUpdate();
-  });
-  observer.observe(header);
-  observer.observe(toc);
- }
-
- measure();
- window.requestAnimationFrame(() => {
-  measure();
-  const initialId = window.location.hash.slice(1);
-  if (sections.some(section => section.id === initialId)) jumpTo(initialId, false, false);
-  else updateFromScroll();
- });
-})();
-</script>
+<script src="./site.js" defer></script>
 </body>
 </html>
