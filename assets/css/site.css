@@ -406,23 +406,6 @@ img { display: block; max-width: 100%; }
 }
 
 .hero-art {
-  padding: 18px;
-  border: 1px solid #34365f;
-  border-radius: 24px;
-  background: linear-gradient(145deg, #1c2041, #11162c 72%);
-  color: #f4f5ff;
-  box-shadow: 0 32px 82px rgba(31, 33, 88, .20);
-}
-.hero-art::after {
-  position: absolute;
-  z-index: -1;
-  inset: 16px -13px -14px 16px;
-  border: 1px solid rgba(151, 147, 255, .32);
-  border-radius: 24px;
-  content: "";
-  pointer-events: none;
-}
-.hero-art {
   position: relative;
   z-index: 1;
   min-width: 0;
