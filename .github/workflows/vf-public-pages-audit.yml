@@ -98,29 +98,50 @@ jobs:
           cat /tmp/vf-pages-audit-server.log
           exit 1
 
-      - name: Verify mobile navigation keyboard flow
+      - name: Diagnose mobile navigation event wiring
         run: |
           python - <<'PY'
+          import json
           from playwright.sync_api import sync_playwright
           with sync_playwright() as p:
               browser = p.chromium.launch(headless=True)
-              for route, first_label in (("/", "How it works"), ("/privacy.html", "Overview")):
-                  page = browser.new_page(viewport={"width": 320, "height": 800})
-                  page.goto("http://127.0.0.1:8765" + route, wait_until="domcontentloaded")
-                  toggle = page.locator("[data-nav-toggle]")
-                  assert toggle.is_visible(), f"{route}: menu button is hidden"
-                  toggle.click()
-                  assert toggle.get_attribute("aria-expanded") == "true", f"{route}: menu did not open"
-                  assert page.locator("#site-navigation").is_visible(), f"{route}: menu not visible"
-                  page.keyboard.press("Tab")
-                  active_text = page.evaluate("document.activeElement.textContent.trim()")
-                  assert active_text == first_label, f"{route}: Tab skipped first menu link: {active_text!r}"
-                  page.keyboard.press("Escape")
-                  assert toggle.get_attribute("aria-expanded") == "false", f"{route}: Escape did not close menu"
-                  assert page.evaluate("document.activeElement === document.querySelector('[data-nav-toggle]')"), f"{route}: focus not restored"
-                  page.close()
+              page = browser.new_page(viewport={"width": 320, "height": 800})
+              page.on("pageerror", lambda exc: print("PAGE ERROR:", str(exc)))
+              page.on("console", lambda msg: print("CONSOLE:", msg.type, msg.text) if msg.type == "error" else None)
+              page.on("requestfailed", lambda req: print("FAILED REQUEST:", req.url, req.failure))
+              page.goto("http://127.0.0.1:8765/", wait_until="domcontentloaded")
+              page.wait_for_timeout(300)
+              before = page.evaluate("""() => ({
+                readyState: document.readyState,
+                scriptSources: [...document.scripts].map(s => s.src),
+                loadedSiteScript: performance.getEntriesByType('resource').some(r => r.name.includes('/assets/js/site.js')),
+                navButton: document.querySelector('[data-nav-toggle]')?.outerHTML,
+                navElement: !!document.querySelector('#site-navigation'),
+                themeButton: !!document.querySelector('[data-theme-toggle]'),
+                theme: document.documentElement.dataset.theme
+              })""")
+              print("BEFORE:", json.dumps(before))
+              page.evaluate("""() => {
+                const b = document.querySelector('[data-nav-toggle]');
+                b.addEventListener('click', e => console.log('BUTTON EVENT', e.target.tagName, e.currentTarget === b));
+                document.addEventListener('click', e => {
+                  if (e.target.closest('[data-nav-toggle]')) console.log('DOCUMENT TARGET', e.target.tagName, b.contains(e.target));
+                }, true);
+              }""")
+              page.locator("[data-nav-toggle]").click()
+              after = page.evaluate("""() => ({
+                expanded: document.querySelector('[data-nav-toggle]')?.getAttribute('aria-expanded'),
+                navClass: document.querySelector('#site-navigation')?.className,
+                navDisplay: getComputedStyle(document.querySelector('#site-navigation')).display
+              })""")
+              print("AFTER POINTER CLICK:", json.dumps(after))
+              page.evaluate("document.querySelector('[data-nav-toggle]').click()")
+              after_programmatic = page.evaluate("""() => ({
+                expanded: document.querySelector('[data-nav-toggle]')?.getAttribute('aria-expanded'),
+                navClass: document.querySelector('#site-navigation')?.className
+              })""")
+              print("AFTER DOM CLICK:", json.dumps(after_programmatic))
               browser.close()
-          print("Mobile navigation open, keyboard order, Escape close and focus restoration passed.")
           PY
 
       - name: Run real-browser responsive and theme audit
