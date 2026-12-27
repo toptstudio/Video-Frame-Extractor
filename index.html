@@ -1,174 +1,188 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="google-adsense-account" content="ca-pub-3231916773251192">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f3f6f7">
+<meta name="theme-color" content="#f3f5ed">
 <script>(()=>{let t=null;try{t=localStorage.getItem("vtf-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;})();</script>
+<meta name="google-adsense-account" content="ca-pub-3231916773251192">
 <meta name="author" content="Topt Studio">
 <meta name="google-site-verification" content="DAKblYBgeWmj0D9unR2H22ZQZI70NELu0wzF-6R3TJQ">
-<meta name="description" content="Extract still images from a local video in your browser. Choose a time range and frame rate, preview results, and download PNG or JPG frames.">
+<meta name="description" content="Extract still images from a local video in your browser. Choose a time range and frame rate, preview your frames, and download PNG or JPG images.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://vf.toptstudio.xyz/">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icon.svg">
-<link rel="stylesheet" href="./site.css">
-<title>Video Frame Extractor | How to Extract Frames from Video</title>
-<meta property="og:type" content="article">
-<meta property="og:title" content="Video Frame Extractor — Extract Still Frames in Your Browser">
-<meta property="og:description" content="Extract still images from a local video in your browser. Choose a time range and frame rate, preview results, and download PNG or JPG frames.">
+<link rel="icon" href="./assets/icons/vf-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/css/site.css">
+<title>Video Frame Extractor — Save the moments that matter</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Video Frame Extractor — Save the moments that matter">
+<meta property="og:description" content="Extract still images from a local video in your browser.">
 <meta property="og:url" content="https://vf.toptstudio.xyz/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Video Frame Extractor — Extract Still Frames in Your Browser">
-<meta name="twitter:description" content="Extract still images from a local video in your browser. Choose a time range and frame rate, preview results, and download PNG or JPG frames.">
+<meta name="twitter:title" content="Video Frame Extractor">
+<meta name="twitter:description" content="Capture the exact frames you need, right in your browser.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3231916773251192" crossorigin="anonymous"></script>
-
-
-
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"Video Frame Extractor"}]}</script>
-
-
-
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
- <div class="wrap header-inner">
-  <a class="brand" href="https://toptstudio.xyz/" aria-label="Topt Studio home">
-   <img src="./icon.svg" alt="" width="38" height="38">
-   <span class="brand-copy"><strong>TOPT STUDIO</strong><small>Video Frame Extractor</small></span>
-  </a>
-  <nav class="nav" aria-label="Main navigation">
-   <a href="#how-to">How to use</a>
-   <a href="#formats">Formats</a>
-   <a href="#about">About</a>
-   <a href="privacy.html">Privacy</a>
-   <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.7 8.7 0 1 0 20.2 15.4Z"/></svg></button>
-   <a class="button" href="app.html">Open the tool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  </nav>
- </div>
+  <div class="wrap header-inner">
+    <a class="brand" href="https://toptstudio.xyz/" aria-label="Topt Studio home">
+      <img src="./assets/icons/vf-icon.svg" alt="" width="40" height="40">
+      <span class="brand-copy"><strong>TOPT STUDIO</strong><small>Video Frame Extractor</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#how-to">How it works</a>
+      <a href="#formats">Formats</a>
+      <a href="#about">About</a>
+      <a href="privacy.html">Privacy</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.7 8.7 0 1 0 20.2 15.4Z"/></svg>
+      </button>
+      <a class="button button-dark" href="app.html">Open the extractor <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
 </header>
 
-<main class="wrap" id="main-content" tabindex="-1">
-<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="https://toptstudio.xyz/">Topt Studio</a></li><li aria-current="page">Video Frame Extractor</li></ol></nav>
+<main id="main-content" tabindex="-1">
+  <section class="hero wrap" aria-labelledby="page-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> A FOCUSED TOOL FOR STILL FRAMES</p>
+      <h1 id="page-title">Keep the moments.<br><em>Skip the timeline.</em></h1>
+      <p class="lead">Turn a video into a set of clean, ready-to-use images. Choose the moment, set your frame rate, and export exactly what you need — without uploading your video.</p>
+      <div class="hero-actions">
+        <a class="button button-accent" href="app.html">Start extracting <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#how-to">See how it works <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-proof" aria-label="Key features">
+        <span><i aria-hidden="true">✓</i> Runs in your browser</span>
+        <span><i aria-hidden="true">✓</i> PNG and JPG export</span>
+        <span><i aria-hidden="true">✓</i> No sign-up</span>
+      </div>
+    </div>
 
- <section class="hero" aria-labelledby="page-title">
-  <div class="hero-copy">
-   <p class="hero-eyebrow">LOCAL VIDEO · INDIVIDUAL FRAMES</p>
-   <h1 id="page-title">Turn video moments into ready-to-save images.</h1>
-   <p class="lead">Choose a video from your device, set the part you want, and decide how often to capture a frame. Preview the results, then download PNG or JPG images — directly in your browser.</p>
-   <div class="actions">
-    <a class="button" href="app.html">Open Video Frame Extractor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a class="button secondary" href="#how-to">See how it works</a>
-   </div>
-   <div class="facts" aria-label="Tool details">
-    <span>Video stays on your device</span><span>PNG and JPG</span><span>Choose a time range</span><span>No account needed</span>
-   </div>
+    <div class="hero-art" role="img" aria-label="Illustration of video moments separated into a sequence of still frames">
+      <div class="art-topline"><span><b class="live-dot"></b> FRAME SEQUENCE</span><span>LOCAL WORKSPACE · 01</span></div>
+      <div class="art-screen">
+        <div class="art-screen-head"><span>SELECTED MOMENTS</span><span>00:12 — 00:18</span></div>
+        <div class="art-frames">
+          <div class="art-frame art-frame-one"><span>01</span></div>
+          <div class="art-frame art-frame-two"><span>02</span></div>
+          <div class="art-frame art-frame-three"><span>03</span></div>
+        </div>
+        <div class="art-timestamps"><span>00:12.0</span><span>00:15.0</span><span>00:18.0</span></div>
+        <div class="art-timeline"><span></span><i></i><i></i><i></i></div>
+      </div>
+      <div class="art-caption"><span class="caption-mark">VF</span><span><strong>One clip. Every detail.</strong><small>Choose a range. Capture at your pace.</small></span><span class="caption-arrow" aria-hidden="true">↗</span></div>
+    </div>
+    <div class="hero-index" aria-hidden="true"><span>01</span><span>—</span><span>FRAME BY FRAME</span></div>
+  </section>
+
+  <section class="value-strip" aria-label="Product highlights">
+    <div class="wrap value-inner">
+      <div><span class="value-number">01</span><strong>Private by design</strong><small>Your video stays on your device.</small></div>
+      <div><span class="value-number">02</span><strong>Precise control</strong><small>Choose the exact time window.</small></div>
+      <div><span class="value-number">03</span><strong>Ready to save</strong><small>Review frames before exporting.</small></div>
+    </div>
+  </section>
+
+  <div class="wrap content-layout">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">EXPLORE</p>
+      <div class="toc-links">
+        <a href="#what-it-does">What it does</a>
+        <a href="#how-to">How it works</a>
+        <a href="#formats">Formats and FPS</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#privacy">Privacy and files</a>
+        <a href="#faq">Questions</a>
+        <a href="#about">About the project</a>
+      </div>
+      <a class="toc-cta" href="app.html">Open the tool <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <article class="guide">
+      <section class="guide-section intro-section" id="what-it-does" aria-labelledby="what-title">
+        <p class="section-kicker">THE IDEA / 01</p>
+        <h2 id="what-title">A simpler way to capture a moment.</h2>
+        <p class="section-lead">Video Frame Extractor samples still images from a video file. Instead of taking screenshots while a clip plays, choose a start point, an end point, and how often a frame should be captured. Then review the results before saving.</p>
+        <p>Use it to create storyboard references, collect visual notes, prepare thumbnails, compare moments in a clip, or save frames for a presentation. It extracts images; it does not edit the video track or create a new video.</p>
+        <p>The work happens locally in your browser using video and canvas features. Your selected video is not uploaded to a Topt Studio processing server.</p>
+      </section>
+
+      <section class="guide-section" id="how-to" aria-labelledby="how-title">
+        <p class="section-kicker">A QUICK WORKFLOW / 02</p>
+        <h2 id="how-title">From video to stills in three steps.</h2>
+        <div class="steps">
+          <div class="step-row"><span class="step-number">01</span><div><h3>Choose your video</h3><p>Select a file from your device or drag it into the upload area. Your browser needs to support the video's container and codec.</p></div></div>
+          <div class="step-row"><span class="step-number">02</span><div><h3>Set the capture range</h3><p>Choose a start time, end time, and frame rate. A lower FPS creates fewer images; a higher FPS gives you denser coverage of a short scene.</p></div></div>
+          <div class="step-row"><span class="step-number">03</span><div><h3>Review and export</h3><p>Extract the frames, inspect the previews, then save individual images or download the full set as a ZIP archive.</p></div></div>
+        </div>
+        <aside class="note"><strong>A useful starting point</strong><p>For a long or high-resolution video, test a short interval at a low frame rate first. Increase the range or FPS after confirming your device can process the clip comfortably.</p></aside>
+        <a class="inline-cta" href="app.html">Try the frame extractor <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="guide-section" id="formats" aria-labelledby="formats-title">
+        <p class="section-kicker">FILE SUPPORT / 03</p>
+        <h2 id="formats-title">Work with the formats you already have.</h2>
+        <div class="format-grid">
+          <div class="format-block"><span class="format-label">INPUT VIDEO</span><strong>MP4 · MOV · AVI · WEBM</strong><p>The app accepts video files. Actual playback depends on the codecs supported by your browser and device, not only the file extension.</p></div>
+          <div class="format-block"><span class="format-label">EXPORTED IMAGES</span><strong>PNG · JPG</strong><p>Choose PNG for lossless output or JPG for smaller files. The JPG quality control lets you balance file size and image detail.</p></div>
+        </div>
+        <h3>How should you choose FPS?</h3>
+        <p>Use a lower FPS for representative frames from a long clip. Choose a higher FPS for closer coverage of a short movement. The best setting depends on clip length, resolution, device memory, and how many images you need.</p>
+      </section>
+
+      <section class="guide-section" id="troubleshooting" aria-labelledby="troubleshooting-title">
+        <p class="section-kicker">QUICK FIXES / 04</p>
+        <h2 id="troubleshooting-title">When something does not work.</h2>
+        <div class="troubleshooting-list">
+          <details><summary>The video does not load</summary><p>Try a browser-compatible encoding such as a common MP4 file using H.264 video, and update your browser. Some files use codecs that the browser cannot decode even when the extension is accepted.</p></details>
+          <details><summary>Extraction is slow</summary><p>Reduce the selected time range and lower the FPS. High-resolution videos and dense frame sampling use more memory and processing time. Close other heavy tabs before trying again.</p></details>
+          <details><summary>No frames appear</summary><p>Check that the end time is after the start time and both points fall within the video's duration. Try a short section near the middle of the clip.</p></details>
+          <details><summary>JPG images look soft</summary><p>Choose PNG for lossless output or increase JPG quality. JPG is a lossy format, so some detail is traded for smaller files.</p></details>
+        </div>
+      </section>
+
+      <section class="guide-section privacy-callout" id="privacy" aria-labelledby="privacy-title">
+        <p class="section-kicker">YOUR FILES / 05</p>
+        <h2 id="privacy-title">Your video stays yours.</h2>
+        <p>The extractor opens your selected video in the browser and uses local media and canvas features to create image output. Your video and extracted frames are not sent to a Topt Studio processing endpoint. Theme and language choices are stored in your browser, and a service worker supports offline use.</p>
+        <a class="inline-cta" href="privacy.html">Read the privacy policy <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="guide-section faq-list" id="faq" aria-labelledby="faq-title">
+        <p class="section-kicker">GOOD TO KNOW / 06</p>
+        <h2 id="faq-title">A few common questions.</h2>
+        <details><summary>Is it free?</summary><p>Yes. The browser tool can be used without an account or subscription.</p></details>
+        <details><summary>Does it upload my video?</summary><p>The extractor processes the selected video in your browser and does not upload it to a Topt Studio processing server.</p></details>
+        <details><summary>Why are some video files unsupported?</summary><p>Browser support depends on the codec inside the file, not only its extension. Try a common browser-compatible encoding if decoding fails.</p></details>
+        <details><summary>Can I download every frame?</summary><p>You can download individual results or use the download-all action to save the batch as a ZIP file.</p></details>
+      </section>
+
+      <section class="guide-section about-section" id="about" aria-labelledby="about-title">
+        <p class="section-kicker">MADE BY TOPT STUDIO / 07</p>
+        <h2 id="about-title">A small tool for focused work.</h2>
+        <p>Video Frame Extractor is a Topt Studio browser utility for selecting still frames from a local video file without requiring a video-editing application.</p>
+        <div class="about-actions">
+          <a class="button button-accent" href="app.html">Open the extractor <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/toptstudio/Video-Frame-Extractor">View source code <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="contact-line">Questions? <a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>.</p>
+      </section>
+    </article>
   </div>
-  <div class="hero-preview" aria-hidden="true">
-   <div class="preview-top">
-    <span class="preview-label"><span class="preview-symbol">VF</span> FRAME SEQUENCE</span>
-    <span class="preview-format">MP4 · MOV · WEBM</span>
-   </div>
-   <div class="preview-strip">
-    <div class="preview-frame"></div><div class="preview-frame"></div><div class="preview-frame"></div>
-   </div>
-   <div class="preview-times"><span>00:12:40</span><span>00:12:43</span><span>00:12:46</span></div>
-   <div class="preview-track"><span></span></div>
-   <div class="preview-bottom"><span>SELECTED INTERVAL</span><strong>3 FRAME PREVIEWS</strong></div>
-  </div>
- </section>
-
- <div class="content-layout">
-  <nav class="toc" aria-label="On this page">
-   <p class="toc-title">On this page</p>
-   <div class="toc-links">
-    <a href="#what-it-does">What the tool does</a>
-    <a href="#how-to">How to extract frames</a>
-    <a href="#formats">Input and output formats</a>
-    <a href="#troubleshooting">Common problems</a>
-    <a href="#privacy">Privacy and file handling</a>
-    <a href="#faq">Frequently asked questions</a>
-    <a href="#about">About this project</a>
-   </div>
-  </nav>
-  <article class="guide">
-   <section class="guide-section" aria-labelledby="what-it-does">
-    <h2 id="what-it-does">What the tool does</h2>
-    <p>Video Frame Extractor samples still images from a video file. Instead of taking screenshots while a clip plays, specify a start point, an end point and a frame rate. The tool processes that interval and displays the extracted frames so you can review them before saving.</p>
-    <p>This is useful for creating storyboard references, collecting visual notes, preparing thumbnails, comparing moments in a clip or saving frames for a presentation. It extracts still images; it does not edit the video track or export a new video.</p>
-    <p>The work happens in the browser using browser video and canvas capabilities. Your selected video is opened locally; the extractor does not upload it to a Topt Studio processing server.</p>
-   </section>
-
-   <section class="guide-section" id="how-to" aria-labelledby="how-to-title">
-    <h2 id="how-to-title">How to extract frames</h2>
-    <ol class="steps">
-     <li><b>Choose a video.</b><br>Select a file from your device or drag it into the upload area. Your browser must be able to decode its container and codec.</li>
-     <li><b>Set the section.</b><br>Choose a start time and end time. Use a shorter interval when you need only one scene or when the source video is long.</li>
-     <li><b>Choose the frame rate.</b><br>FPS controls how often an image is captured. A low value creates fewer images and is a good first test. A higher value creates more frames and uses more memory and processing time.</li>
-     <li><b>Choose the image format.</b><br>Select PNG for lossless output or JPG for smaller files. When using JPG, adjust its quality setting to balance file size and image detail.</li>
-     <li><b>Extract and review.</b><br>Select Extract Frames, wait for processing, then inspect the results. Save an individual frame or use the download-all option for the batch.</li>
-    </ol>
-    <div class="note"><b>Practical tip:</b> For a long or high-resolution video, test a short interval at a low frame rate first. Increase the range or FPS only after confirming that your browser can process the clip comfortably.</div>
-   </section>
-
-   <section class="guide-section" id="formats" aria-labelledby="formats-title">
-    <h2 id="formats-title">Input and output formats</h2>
-    <p>The upload interface lists MP4, MOV, AVI and WebM as common video file types. A file extension alone does not guarantee that a browser can play a file: codec support varies by browser, operating system and device. The browser must decode the video before frames can be captured.</p>
-    <p>Images can be exported as PNG or JPG. PNG preserves image data without lossy compression. JPG is generally smaller and includes a quality control for adjusting compression.</p>
-    <h3>Choosing an FPS value</h3>
-    <p>Use a lower FPS when you need representative frames from a long clip. Use a higher FPS when you need denser coverage of a short movement. The best setting depends on clip length, resolution, device memory and how many frames you intend to keep.</p>
-   </section>
-
-   <section class="guide-section" id="troubleshooting" aria-labelledby="troubleshooting-title">
-    <h2 id="troubleshooting-title">Common problems and fixes</h2>
-    <h3>The video does not load</h3>
-    <p>Try a browser-supported encoding, such as a common MP4 file using H.264 video, and update your browser. Some files use codecs the browser cannot decode even when the extension appears in the upload list.</p>
-    <h3>Extraction is slow</h3>
-    <p>Reduce the selected time range and lower the FPS. High-resolution videos and dense frame sampling create many large images and put pressure on device memory. Close other heavy tabs before trying again.</p>
-    <h3>No frames appear</h3>
-    <p>Check that the end time is after the start time and both points fall within the video's duration. Try a short section near the middle of the clip.</p>
-    <h3>JPG images look soft</h3>
-    <p>Choose PNG when you need lossless output, or increase JPG quality. JPG is a lossy format, so some detail is traded for smaller files.</p>
-   </section>
-
-   <section class="guide-section" id="privacy" aria-labelledby="privacy-title">
-    <h2 id="privacy-title">Privacy and file handling</h2>
-    <p>The extractor reads the video you select in your browser and uses browser media and canvas features to create image output. The selected video and generated frames are not sent to a Topt Studio processing endpoint. The app also stores your theme and language preferences in your browser and uses a service worker for offline caching. See the privacy notice for details.</p>
-    <p>The guide page loads Google AdSense advertising code. Google may use advertising cookies or similar technologies when its services are requested. Read the <a class="inline-link" href="privacy.html">privacy notice</a> for details.</p>
-   </section>
-
-   <section class="guide-section faq-list" id="faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">Frequently asked questions</h2>
-    <details><summary>Is it free?</summary><p>Yes. The browser tool can be used without an account or subscription.</p></details>
-    <details><summary>Does it upload my video?</summary><p>The extractor processes the selected video in the browser and does not upload it to a Topt Studio processing server.</p></details>
-    <details><summary>Why are some video files unsupported?</summary><p>Browser support depends on the codec inside the file, not only its extension. Try a common browser-compatible encoding if decoding fails.</p></details>
-    <details><summary>Can I download every frame?</summary><p>You can download individual results or use the download-all action to save the batch.</p></details>
-   </section>
-
-   <section class="guide-section" id="about" aria-labelledby="about-title">
-    <h2 id="about-title">About this project</h2>
-    <p>Video Frame Extractor is a Topt Studio browser utility for selecting still frames from a local video file without requiring a video-editing application.</p>
-    <p>Questions: <a class="inline-link" href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>.</p>
-    <div class="about-actions"><a class="button" href="app.html">Open the extractor</a><a class="button secondary" href="https://github.com/toptstudio/Video-Frame-Extractor">View source code</a></div>
-   </section>
-  </article>
-
- </div>
 </main>
 
 <footer class="site-footer">
- <div class="wrap footer-inner">
-  <p class="footer-copy">© 2026 Topt Studio · Video Frame Extractor</p>
-  <nav class="footer-links" aria-label="Footer navigation">
-   <a href="https://toptstudio.xyz/">Topt Studio</a>
-   <a href="privacy.html">Privacy</a>
-   <a href="#about">About</a>
-   <a href="mailto:toptstudio@gmail.com">Contact</a>
-  </nav>
- </div>
+  <div class="wrap footer-inner">
+    <a class="footer-brand" href="https://toptstudio.xyz/"><img src="./assets/icons/vf-icon.svg" alt="" width="30" height="30"><span><strong>TOPT STUDIO</strong><small>Video Frame Extractor</small></span></a>
+    <p>© 2026 Topt Studio. Made for the moments worth keeping.</p>
+    <nav class="footer-links" aria-label="Footer navigation"><a href="app.html">Open tool</a><a href="privacy.html">Privacy</a><a href="mailto:toptstudio@gmail.com">Contact</a></nav>
+  </div>
 </footer>
-<script src="./site.js" defer></script>
+<script src="./assets/js/site.js" defer></script>
 </body>
 </html>
