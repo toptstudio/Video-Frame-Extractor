@@ -424,8 +424,28 @@ img { display: block; max-width: 100%; }
   font-weight: 780;
   text-decoration: none;
 }
-.text-link span, .inline-cta span { color: var(--accent); }
+.icon-arrow {
+  display: block;
+  width: 1.05em;
+  height: 1.05em;
+  flex: 0 0 auto;
+}
 .text-link:hover, .inline-cta:hover { color: var(--accent); }
+.source-link {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent) !important;
+  transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+.source-link:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink) !important;
+}
+.source-link .icon-arrow { color: currentColor; }
 .hero-proof {
   display: flex;
   align-items: center;
@@ -657,10 +677,9 @@ img { display: block; max-width: 100%; }
   border-radius: 12px;
   background: linear-gradient(135deg, #8178f7, #18aeba);
   color: #fff;
-  font-size: .95rem;
-  font-weight: 900;
   box-shadow: 0 5px 14px rgba(74, 79, 184, .18);
 }
+.caption-mark .icon-arrow { width: 20px; height: 20px; }
 .art-caption > span:nth-child(2) { display: grid; min-width: 0; gap: 3px; }
 .art-caption strong { color: var(--preview-caption); font-size: .9rem; line-height: 1.35; }
 .art-caption small { color: var(--preview-caption-muted); font-size: .75rem; line-height: 1.45; }
@@ -753,16 +772,19 @@ img { display: block; max-width: 100%; }
 .step-row {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
+  align-items: start;
   gap: 17px;
   padding: 21px 0;
   border-top: 1px solid var(--line);
 }
 .step-row:last-child { border-bottom: 1px solid var(--line); }
 .step-number {
+  display: block;
+  padding-top: 3px;
   color: var(--accent);
-  font: 780 .76rem ui-monospace, SFMono-Regular, Consolas, monospace;
+  font: 780 .76rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
 }
-.step-row h3 { margin: -4px 0 6px; font-size: 1.03rem; }
+.step-row h3 { margin: 0 0 7px; font-size: 1.03rem; line-height: 1.4; }
 .step-row p { margin: 0; font-size: .9rem; }
 .note {
   display: grid;
