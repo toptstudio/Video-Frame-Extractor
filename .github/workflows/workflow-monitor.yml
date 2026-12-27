@@ -8,47 +8,13 @@ on:
     types: [completed]
     branches: [vf]
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
-permissions: {}
-
-concurrency:
-  group: workflow-monitor-vf
-  cancel-in-progress: false
+permissions:
+  actions: write
+  contents: read
 
 jobs:
   monitor:
-    if: >-
-      ${{ github.event_name != 'workflow_run' ||
-          (github.event.workflow_run.head_branch == 'vf' &&
-           github.event.workflow_run.head_repository.full_name == github.repository &&
-           github.event.workflow_run.repository.full_name == github.repository) }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      actions: write
-      contents: read
-    steps:
-      - name: Check out the trusted default branch
-        uses: actions/checkout@v4
-        with:
-          ref: vf
-          persist-credentials: false
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Test workflow monitor
-        working-directory: scripts
-        run: |
-          python -m py_compile workflow_monitor.py test_workflow_monitor.py
-          python -m unittest -v test_workflow_monitor.py
-
-      - name: Review failures and remove only safe superseded cancellations
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python scripts/workflow_monitor.py --branch vf --max-delete 3 --apply
+    uses: toptstudio/ToptStudio-Agent-Playbook/.github/workflows/reusable-vf-workflow-monitor.yml@main

@@ -12,60 +12,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: responsive-ui-audit-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   audit:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements-ui-audit.txt
-
-      - name: Install browser dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements-ui-audit.txt
-          python -m playwright install --with-deps chromium
-
-      - name: Test audit helpers
-        working-directory: scripts
-        run: python -m unittest -v test_ui_audit.py
-
-      - name: Start the static site
-        run: |
-          python -m http.server 8765 --bind 127.0.0.1 >/tmp/vf-ui-audit-server.log 2>&1 &
-          for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:8765/ >/dev/null; then exit 0; fi
-            sleep 1
-          done
-          cat /tmp/vf-ui-audit-server.log
-          exit 1
-
-      - name: Run dual-theme responsive audit
-        run: |
-          python scripts/ui_audit.py \
-            --base-url http://127.0.0.1:8765 \
-            --paths / /privacy.html /app.html \
-            --widths 320 360 390 768 1024 1440 \
-            --themes light dark \
-            --stage after \
-            --output-dir artifacts/ui-audit
-
-      - name: Upload screenshots and sanitized reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: vf-ui-audit-${{ github.run_id }}
-          path: artifacts/ui-audit/
-          if-no-files-found: warn
-          retention-days: 14
+    uses: toptstudio/ToptStudio-Agent-Playbook/.github/workflows/reusable-vf-ui-audit.yml@main
