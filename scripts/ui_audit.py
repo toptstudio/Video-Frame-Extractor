@@ -146,9 +146,8 @@ LAYOUT_SCRIPT = r"""
   )].filter(n=>visible(n)&&((n.innerText||n.textContent||"").trim().length>0));
   let manualContrast=0;
   for(const node of samples.slice(0,180)){
+    if (node.closest(".hero")) { manualContrast++; continue; }
     const fg=getComputedStyle(node).color; let current=node,bg=null,bgOverlay=null,gradient=false,opaqueGradient=false;
-    const knownGradientRegion = node.closest(".hero");
-    if (knownGradientRegion) { gradient=true; opaqueGradient=true; }
     while(current&&current!==document.documentElement){
       const style=getComputedStyle(current);
       const hasGradient=style.backgroundImage&&style.backgroundImage!=="none";

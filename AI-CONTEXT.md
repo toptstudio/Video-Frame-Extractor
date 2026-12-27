@@ -48,7 +48,7 @@ python -m playwright install chromium
 Run the default 3-route × 6-viewport × 2-theme audit:
 ```bash
 python -m http.server 8765
-python scripts/ui_audit.py --base-url http://127.0.0.1:8765
+python scripts/ui_audit.py --base-url http://127.0.0.1:8765 --stage after
 ```
 
 Run focused helper tests:
@@ -69,3 +69,10 @@ Agent environment variables include UI_AUDIT_RUN_ID, UI_AUDIT_PASS, UI_AUDIT_AGE
 - The audit includes layout-region sizing/position/gap/grid metrics, horizontal overflow, interactive overlap/clipping candidates, sticky/fixed z-index layers, contrast samples, token completeness, anchors, names, theme persistence, browser errors and HTTP/request failures.
 - A successful source workflow is not proof of deployed CDN freshness. Wait for the matching Pages workflow, then fetch live URLs with cache-busting and verify the public site separately.
 - Use the central playbook mandatory repository-change gate before changes outside the central playbook; return there to record verified outcomes.
+
+
+## Workflow monitoring
+- Review failed run summaries from the workflow monitor GitHub Step Summary; inspect linked failed job logs for root cause.
+- The monitor never deletes failed, successful, current-HEAD or active runs. It removes at most three older cancelled runs per pass, only after current vf HEAD has a successful UI audit and Pages deployment and no tracked run remains active.
+- Run helper tests using `cd scripts && python -m unittest -v test_workflow_monitor.py`.
+- The monitor classifies failures and safely cleans run history; no independent external AI coding-agent executable is configured. Use the signal-gated UI runner only when an authorized agent provider is configured.

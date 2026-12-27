@@ -30,3 +30,10 @@ Before each task, read this file, AI-CONTEXT.md, relevant source and the central
 
 ## Commands
 See docs/UI-AUDIT.md. Generated audit artifacts belong under artifacts/ui-audit/ and must not be committed.
+
+
+## Workflow run monitoring
+- Review `.github/workflows/workflow-monitor.yml` and `scripts/workflow_monitor.py` before changing monitor behavior.
+- Never delete failed, successful, queued, pending, in-progress or current-HEAD runs. Only superseded cancelled runs are eligible after both current-HEAD UI audit and Pages deployment pass.
+- Keep cleanup capped at three per pass and preserve failed logs for diagnosis.
+- Do not claim an autonomous model repair ran unless an external coding-agent runner and matching success signal actually ran.
