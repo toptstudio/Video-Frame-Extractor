@@ -19,3 +19,6 @@ pnpm-debug.log*
 coverage/
 dist/
 build/
+
+# Generated responsive UI audit screenshots and reports
+artifacts/ui-audit/
