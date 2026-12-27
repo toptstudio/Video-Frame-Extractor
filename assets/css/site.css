@@ -1015,3 +1015,11 @@ img { display: block; max-width: 100%; }
   .content-layout { display: block; }
   .guide, .policy-content { max-width: none; }
 }
+
+
+:root[data-theme="dark"] .button-accent,
+:root[data-theme="dark"] .button-accent:hover,
+:root[data-theme="dark"] .skip-link,
+:root[data-theme="dark"] ::selection {
+  color: #101329;
+}

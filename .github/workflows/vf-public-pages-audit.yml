@@ -6,6 +6,10 @@ on:
       - vf
     paths:
       - ".github/workflows/vf-public-pages-audit.yml"
+      - "index.html"
+      - "privacy.html"
+      - "assets/css/site.css"
+      - "assets/js/site.js"
 
 permissions:
   contents: read
