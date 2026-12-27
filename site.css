@@ -746,18 +746,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .nav {
     width: 100%;
     justify-content: flex-start;
-    gap: 15px;
+    flex-wrap: wrap;
+    gap: 8px 9px;
     padding: 9px 0 11px;
     border-top: 1px solid var(--line);
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+    overflow: visible;
   }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav a:not(.button) { flex: 0 0 auto; font-size: .77rem; }
-  .nav .button { flex: 0 0 auto; min-height: 40px; padding: 8px 13px; font-size: .76rem; }
+  .nav a:not(.button) { flex: 0 0 auto; font-size: .73rem; }
+  .nav .button { flex: 0 0 auto; margin-left: auto; min-height: 40px; padding: 8px 13px; font-size: .76rem; }
   .nav .theme-toggle { flex: 0 0 40px; width: 40px; min-width: 40px; min-height: 40px; }
   .breadcrumbs { padding-top: 10px; font-size: .77rem; }
   .breadcrumbs li + li::before { margin-inline: 7px; }
