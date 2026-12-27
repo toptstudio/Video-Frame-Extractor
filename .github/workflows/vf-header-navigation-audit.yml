@@ -155,7 +155,7 @@ jobs:
                           assert toggle.get_attribute("aria-expanded")=="false"
                           assert nav.locator("a[href='"+first+"']").get_attribute("aria-current")=="location"
                           toggle.click(); assert toggle.get_attribute("aria-expanded")=="true"
-                          page.locator(".brand").click()
+                          page.locator("[data-theme-toggle]").click()
                           assert toggle.get_attribute("aria-expanded")=="false"
                           second=expected[1][0]
                           toggle.click(); nav.locator("a[href='"+second+"']").click()
