@@ -33,8 +33,7 @@ Extract still frames from video files directly in your browser. Video processing
 - `assets/css/site.css` and `assets/js/site.js` — homepage and privacy page presentation.
 - `assets/icons/vf-icon.svg` — canonical site and application icon.
 - `assets/manifest/manifest.json` — install manifest used by the homepage and privacy page.
-- `assets/js/sw.js` — complete offline service-worker implementation.
-- `sw.js` — minimal root-level loader required by browser service-worker path restrictions; `app.html` alone registers it, with scope limited to `app.html`. The implementation and app-only cache are in `assets/js/sw.js`.
+- `sw.js` — complete app-only offline service worker. `app.html` alone registers it with scope limited to `app.html`.
 - `lang/` — application translations.
 - `robots.txt`, `sitemap.txt`, `sitemap.xml` — search discovery files.
 
