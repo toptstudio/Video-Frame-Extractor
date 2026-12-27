@@ -45,8 +45,7 @@ jobs:
               "apple-touch-icon.png": 180,
               "icon-192.png": 192,
               "icon-512.png": 512,
-              "icon-maskable-512.png": 512,
-          }
+            }
 
           for name, size in png_sizes.items():
               destination = output / name
@@ -59,6 +58,17 @@ jobs:
               with Image.open(destination) as image:
                   if image.format != "PNG" or image.size != (size, size):
                       raise SystemExit(f"Invalid PNG output: {destination}")
+
+          cairosvg.svg2png(
+              url=str(source),
+              write_to=str(output / "icon-maskable-512.png"),
+              output_width=512,
+              output_height=512,
+              background_color="#4f46e5",
+          )
+          with Image.open(output / "icon-maskable-512.png") as image:
+              if image.format != "PNG" or image.size != (512, 512) or image.mode != "RGB":
+                  raise SystemExit("Invalid maskable PNG output.")
 
           favicon_source = output / "icon-512.png"
           with Image.open(favicon_source) as image:
