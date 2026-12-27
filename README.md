@@ -15,7 +15,7 @@ Extract still frames from video files directly in your browser. Video processing
 - Download individual frames or all frames as a ZIP.
 - Use the app on desktop or mobile.
 - Choose from 57 interface languages.
-- Continue using the app offline after its first successful load.
+- Reopen the cached app page after a successful service-worker install; complete offline operation is not guaranteed because supporting resources are outside the worker's app-only scope.
 
 ## How to use
 

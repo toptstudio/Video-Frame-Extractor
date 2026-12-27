@@ -14,7 +14,7 @@
 - Output formats: JPG and PNG
 - Platforms: Desktop and mobile browsers
 - Languages: 57 interface languages
-- Offline support: The app shell can be used offline after a successful initial load; video format support depends on the browser.
+- Offline support: The app page is cached for reopening after service-worker installation. Supporting files outside the worker's app-only scope may still require network access, so full offline operation is not guaranteed; video format support depends on the browser.
 
 ## Main capabilities
 
