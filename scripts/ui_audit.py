@@ -77,8 +77,15 @@ LAYOUT_SCRIPT = r"""
     const w=Math.max(0,Math.min(a.right,b.right)-Math.max(a.x,b.x));
     const h=Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y));
     const area=w*h, smaller=Math.min(a.width*a.height,b.width*b.height);
-    if (smaller>0 && area/smaller>0.12)
-      overlaps.push({first:a.sel,second:b.sel,intersection_ratio:Math.round(area/smaller*100)/100});
+    if (smaller>0 && area/smaller>0.12) {
+      const box = item => ({left:Math.round(item.x),top:Math.round(item.y),
+        right:Math.round(item.right),bottom:Math.round(item.bottom)});
+      overlaps.push({first:a.sel,firstParent:selector(a.node.parentElement),
+        firstHref:a.node.tagName==="A"?(new URL(a.node.href)).pathname:null,
+        firstBox:box(a),second:b.sel,secondParent:selector(b.node.parentElement),
+        secondHref:b.node.tagName==="A"?(new URL(b.node.href)).pathname:null,
+        secondBox:box(b),intersection_ratio:Math.round(area/smaller*100)/100});
+    }
   }
   const clipped=[];
   for (const b of boxes) {
@@ -143,9 +150,10 @@ LAYOUT_SCRIPT = r"""
       }
       current=current.parentElement;
     }
-    if(gradient){manualContrast++;continue;}
+    if(gradient)manualContrast++;
     if(bg){const style=getComputedStyle(node);contrast.push({selector:selector(node),
-      foreground:fg,background:bg,font_size:style.fontSize,font_weight:style.fontWeight});}
+      foreground:fg,background:bg,font_size:style.fontSize,font_weight:style.fontWeight,
+      backgroundIncludesGradient:gradient});}
   }
   const layers=[...document.querySelectorAll("body *")].filter(visible)
     .map(node=>({node,style:getComputedStyle(node)}))
