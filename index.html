@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f6f7">
+<script>(()=>{let t=null;try{t=localStorage.getItem("vtf-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;})();</script>
 <meta name="author" content="Topt Studio">
 <meta name="google-site-verification" content="DAKblYBgeWmj0D9unR2H22ZQZI70NELu0wzF-6R3TJQ">
 <meta name="description" content="Extract still images from a local video in your browser. Choose a time range and frame rate, preview results, and download PNG or JPG frames.">
@@ -43,6 +44,7 @@
    <a href="#formats">Formats</a>
    <a href="#about">About</a>
    <a href="privacy.html">Privacy</a>
+   <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.7 8.7 0 1 0 20.2 15.4Z"/></svg></button>
    <a class="button" href="app.html">Open the tool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </nav>
  </div>
