@@ -1,4 +1,4 @@
-const CACHE_NAME = "vtf-v3";
+const CACHE_NAME = "vtf-v4";
 const NETWORK_TIMEOUT_MS = 500;
 const APP_ROOT = new URL("./", self.registration.scope);
 const appURL = path => new URL(path, APP_ROOT).href;
@@ -16,13 +16,11 @@ const APP_SHELL = [
   appURL("index.html"),
   appURL("privacy.html"),
   appURL("app.html"),
-  appURL("manifest.json"),
-  appURL("icon.svg"),
   appURL("assets/manifest/manifest.json"),
   appURL("assets/icons/vf-icon.svg"),
   appURL("assets/css/site.css"),
   appURL("assets/js/site.js"),
-  ...LANGUAGES.map(code => appURL(`lang/${code}.js"))
+  ...LANGUAGES.map(code => appURL(`lang/${code}.js`))
 ];
 
 self.addEventListener("install", event => {
