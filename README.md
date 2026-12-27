@@ -31,10 +31,11 @@ Extract still frames from video files directly in your browser. Video processing
 - `app.html` — frame extraction application.
 - `privacy.html` — privacy and storage information.
 - `assets/css/site.css` and `assets/js/site.js` — homepage and privacy page presentation.
-- `assets/icons/vf-icon.svg` — homepage and privacy page icon.
+- `assets/icons/vf-icon.svg` — canonical site and application icon.
+- `assets/manifest/manifest.json` — install manifest used by the homepage and privacy page.
+- `assets/js/sw.js` — complete offline service-worker implementation.
 - `lang/` — application translations.
-- `sw.js` — offline support.
-- `manifest.json` and `icon.svg` — application install metadata and app icon.
+- `sw.js`, `manifest.json` and `icon.svg` remain small root compatibility files for the unchanged `app.html`, which still requests those exact URLs.
 - `robots.txt`, `sitemap.txt`, `sitemap.xml` — search discovery files.
 
 ## Browser requirements
