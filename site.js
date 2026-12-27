@@ -114,6 +114,14 @@
     });
 
     setCurrentSection(id, true);
+
+    const heading = target.querySelector("h1, h2, h3") || target;
+    const alreadyFocusable = heading.hasAttribute("tabindex");
+    if (!alreadyFocusable) heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+    if (!alreadyFocusable) {
+      heading.addEventListener("blur", () => heading.removeAttribute("tabindex"), { once: true });
+    }
   }
 
   links.forEach(link => {
