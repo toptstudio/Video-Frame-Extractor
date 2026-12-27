@@ -1,0 +1,93 @@
+name: Generate VF icon assets
+
+on:
+  push:
+    branches:
+      - vf
+    paths:
+      - .github/workflows/generate-vf-icons.yml
+
+permissions:
+  contents: write
+
+jobs:
+  generate-icons:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out VF
+        uses: actions/checkout@v4
+        with:
+          ref: vf
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install image tools
+        run: python -m pip install --disable-pip-version-check cairosvg pillow
+
+      - name: Render standard icon files from the existing SVG
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import cairosvg
+          from PIL import Image
+
+          source = Path("assets/icons/vf-icon.svg")
+          output = source.parent
+          if not source.is_file():
+              raise SystemExit("Existing source SVG was not found.")
+
+          png_sizes = {
+              "favicon-16x16.png": 16,
+              "favicon-32x32.png": 32,
+              "apple-touch-icon.png": 180,
+              "icon-192.png": 192,
+              "icon-512.png": 512,
+              "icon-maskable-512.png": 512,
+          }
+
+          for name, size in png_sizes.items():
+              destination = output / name
+              cairosvg.svg2png(
+                  url=str(source),
+                  write_to=str(destination),
+                  output_width=size,
+                  output_height=size,
+              )
+              with Image.open(destination) as image:
+                  if image.format != "PNG" or image.size != (size, size):
+                      raise SystemExit(f"Invalid PNG output: {destination}")
+
+          favicon_source = output / "icon-512.png"
+          with Image.open(favicon_source) as image:
+              image.save(
+                  output / "favicon.ico",
+                  format="ICO",
+                  sizes=[(16, 16), (32, 32), (48, 48)],
+              )
+
+          with Image.open(output / "favicon.ico") as image:
+              if image.format != "ICO":
+                  raise SystemExit("ICO output could not be verified.")
+
+          print("Generated and verified:")
+          for name in [*png_sizes, "favicon.ico"]:
+              print(f"- {output / name}")
+
+          with Image.open(output / "favicon.ico") as image:
+              print("ICO embedded sizes:", image.info.get("sizes", "validated by Pillow"))
+          PY
+
+      - name: Commit generated binary assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/icons/favicon.ico assets/icons/favicon-16x16.png assets/icons/favicon-32x32.png assets/icons/apple-touch-icon.png assets/icons/icon-192.png assets/icons/icon-512.png assets/icons/icon-maskable-512.png
+          if git diff --cached --quiet; then
+            echo "No generated icon changes."
+          else
+            git commit -m "Generate standard VF icon assets"
+            git push origin HEAD:vf
+          fi
