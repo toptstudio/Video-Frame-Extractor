@@ -16,7 +16,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="./assets/icons/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=20261227-footer-v3">
+  <link rel="stylesheet" href="./assets/css/site.css?v=20261227-content-footer-v4">
+<script src="./assets/js/external-link-confirm.js" defer></script>
   <title>Video Frame Extractor — Find the frame, keep the moment</title>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Video Frame Extractor — Find the frame, keep the moment">
@@ -222,12 +223,44 @@
         </section>
 
         <section class="guide-section faq-list" id="faq" aria-labelledby="faq-title">
-          <p class="section-kicker">GOOD TO KNOW <span>06</span></p>
-          <h2 id="faq-title">Common questions.</h2>
-          <details><summary>Is it free?</summary><p>Yes. The browser tool can be used without an account or subscription.</p></details>
-          <details><summary>Does it upload my video?</summary><p>The extractor processes the selected video in your browser and does not upload it to a Topt Studio processing server.</p></details>
-          <details><summary>Why are some video files unsupported?</summary><p>Browser support depends on the codec inside the file, not only its extension. Try a common browser-compatible encoding if decoding fails.</p></details>
-          <details><summary>Can I download every frame?</summary><p>You can download individual results or use the download-all action to save the batch as a ZIP file.</p></details>
+          <div class="faq-heading">
+            <p class="section-kicker">GOOD TO KNOW <span>06</span></p>
+            <h2 id="faq-title">Common questions.</h2>
+          </div>
+          <div class="faq-items">
+            <details>
+              <summary>Is it free?</summary>
+              <p>Yes. You can use Video Frame Extractor without an account or subscription.</p>
+            </details>
+            <details>
+              <summary>Do I need to sign in?</summary>
+              <p>No. The core extraction tool does not require registration or a sign-in.</p>
+            </details>
+            <details>
+              <summary>Does it upload my video?</summary>
+              <p>No. Your selected video and generated frames are processed locally in your browser, not uploaded to a Topt Studio processing server.</p>
+            </details>
+            <details>
+              <summary>Which video formats are supported?</summary>
+              <p>The app accepts MP4, MOV, AVI and WebM files. Actual playback depends on the video codec supported by your browser and device.</p>
+            </details>
+            <details>
+              <summary>Why are some video files unsupported?</summary>
+              <p>A file extension does not guarantee that its video codec can be decoded by your browser. Try a browser-compatible encoding, such as a common MP4 file using H.264 video.</p>
+            </details>
+            <details>
+              <summary>Is there a file size limit?</summary>
+              <p>Files larger than 1 GB are not accepted. For smoother processing, start with a file around 500 MB or smaller, especially on mobile devices.</p>
+            </details>
+            <details>
+              <summary>Can I download every frame?</summary>
+              <p>You can download individual images or use Download All to save the extracted batch as a ZIP file.</p>
+            </details>
+            <details>
+              <summary>Any tips for large videos?</summary>
+              <p>Start with a short time range and a low frame rate. Once that works comfortably, increase the range or FPS as needed.</p>
+            </details>
+          </div>
         </section>
 
         <section class="guide-section about-section" id="about" aria-labelledby="about-title">
@@ -238,7 +271,7 @@
             <a class="button button-accent" href="app.html">Open the extractor <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
             <a class="text-link source-link" href="https://github.com/toptstudio/Video-Frame-Extractor" target="_blank" rel="noopener noreferrer">View source code <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
           </div>
-          <p class="contact-line">Questions? <a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>.</p>
+          <p class="contact-line">Questions?<br><a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>.</p>
         </section>
       </article>
     </div>
