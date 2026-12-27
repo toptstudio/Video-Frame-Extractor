@@ -1,0 +1,186 @@
+name: Temporary VF Existing Header Navigation Audit
+
+on:
+  push:
+    branches:
+      - vf
+    paths:
+      - ".github/workflows/vf-header-navigation-audit.yml"
+      - "index.html"
+      - "privacy.html"
+      - "assets/css/site.css"
+      - "assets/js/site.js"
+
+permissions:
+  contents: read
+
+jobs:
+  browser-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out VF source
+        uses: actions/checkout@v4
+      - name: Check out central browser audit
+        uses: actions/checkout@v4
+        with:
+          repository: toptstudio/ToptStudio-Agent-Playbook
+          ref: main
+          path: .toptstudio-agent-playbook
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r .toptstudio-agent-playbook/tools/video-frame-extractor/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Validate markup and scripts
+        run: |
+          set -euo pipefail
+          node --check assets/js/site.js
+          node --check sw.js
+          for file in lang/*.js; do node --check "$file"; done
+          python -m json.tool assets/manifest/manifest.json >/dev/null
+          python - <<'PY'
+          from pathlib import Path
+          import html.parser, re, xml.etree.ElementTree as ET
+          ET.parse("sitemap.xml")
+          ET.parse("assets/icons/icon.svg")
+          pages = (
+              ("index.html", [
+                  ("#what-it-does", "What it does"), ("#how-to", "How it works"),
+                  ("#formats", "Formats and FPS"), ("#troubleshooting", "Troubleshooting"),
+                  ("#privacy", "Privacy and files"), ("#faq", "Common questions"), ("#about", "About"),
+              ]),
+              ("privacy.html", [
+                  ("#information", "Video processing"), ("#advertising", "Advertising"),
+                  ("#storage", "Browser storage"), ("#contact-data", "Information you send"),
+                  ("#external-sites", "External websites"), ("#children", "Children's privacy"),
+                  ("#changes", "Policy updates"), ("#contact", "Contact"),
+              ]),
+          )
+          class Parser(html.parser.HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.ids=[]; self.links=[]; self.toggles=0
+              def handle_starttag(self, tag, attrs):
+                  attrs=dict(attrs)
+                  if attrs.get("id"): self.ids.append(attrs["id"])
+                  if tag=="a" and attrs.get("href"): self.links.append(attrs["href"])
+                  if "data-nav-toggle" in attrs: self.toggles += 1
+          for filename,expected in pages:
+              source=Path(filename).read_text(encoding="utf-8")
+              parser=Parser(); parser.feed(source)
+              assert parser.toggles==1, f"{filename}: expected exactly one header toggle"
+              assert len(parser.ids)==len(set(parser.ids)), f"{filename}: duplicate IDs"
+              start=source.index('<nav class="nav" id="site-navigation"')
+              end=source.index("</nav>",start)
+              nav=source[start:end]
+              actual=re.findall(r'<a href="([^"]+)">([^<]+)</a>',nav)
+              assert actual==expected, f"{filename}: page nav list mismatch"
+              assert nav.count('class="button button-dark nav-cta"')==1
+              assert nav.count("Open the extractor")==1 and 'href="app.html"' in nav
+              assert 'class="section-menu"' not in source
+              for ref in parser.links:
+                  if ref.startswith("#"): assert ref[1:] in parser.ids, f"{filename}: broken {ref}"
+              for asset in re.findall(r'(?:src|href)="(\./[^"]+)"',source):
+                  asset=asset[2:].split("#",1)[0].split("?",1)[0]
+                  assert Path(asset).exists(), f"{filename}: missing asset {asset}"
+          print("HTML fragments, page-local navs, CTA, unique IDs and local assets passed.")
+          PY
+      - name: Start static website
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/vf-header-audit.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/vf-header-audit.log
+          exit 1
+      - name: Test existing menu button at all viewport sizes
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          pages = (
+              ("/", [
+                  ("#what-it-does", "What it does"), ("#how-to", "How it works"),
+                  ("#formats", "Formats and FPS"), ("#troubleshooting", "Troubleshooting"),
+                  ("#privacy", "Privacy and files"), ("#faq", "Common questions"), ("#about", "About"),
+              ]),
+              ("/privacy.html", [
+                  ("#information", "Video processing"), ("#advertising", "Advertising"),
+                  ("#storage", "Browser storage"), ("#contact-data", "Information you send"),
+                  ("#external-sites", "External websites"), ("#children", "Children's privacy"),
+                  ("#changes", "Policy updates"), ("#contact", "Contact"),
+              ]),
+          )
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              for route,expected in pages:
+                  for theme in ("light","dark"):
+                      for width in (320,360,390,768,1024,1440):
+                          context=browser.new_context(viewport={"width":width,"height":900},color_scheme=theme,reduced_motion="reduce")
+                          context.add_init_script("localStorage.setItem('vtf-theme', "+repr(theme)+")")
+                          context.route("https://pagead.googlesyndication.com/**",lambda r:r.abort())
+                          page=context.new_page()
+                          errors=[]; page.on("pageerror",lambda e:errors.append(str(e)))
+                          response=page.goto("http://127.0.0.1:8765"+route,wait_until="domcontentloaded")
+                          assert response and response.status==200
+                          page.wait_for_timeout(100)
+                          assert page.evaluate("document.documentElement.dataset.theme")==theme
+                          assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), f"{route} {width}: overflow"
+                          toggle=page.locator("[data-nav-toggle]")
+                          nav=page.locator("#site-navigation")
+                          assert toggle.count()==1 and toggle.is_visible(), f"{route} {width}: existing menu button absent"
+                          assert not nav.is_visible(), f"{route}: menu should start closed"
+                          assert nav.locator('a[href^="#"]').evaluate_all("els=>els.map(a=>[a.getAttribute('href'),a.textContent.trim()])")==[list(x) for x in expected]
+                          cta=nav.locator(".nav-cta")
+                          assert cta.count()==1 and cta.get_attribute("href")=="app.html"
+                          assert cta.inner_text().strip()=="Open the extractor ↗"
+                          assert not page.locator("[data-section-menu], [data-section-menu-toggle]").count()
+                          toggle.click()
+                          assert toggle.get_attribute("aria-expanded")=="true" and nav.is_visible()
+                          assert nav.locator(".nav-section-label").inner_text().strip()==("ON THIS PAGE" if route=="/" else "IN THIS POLICY")
+                          assert all(a.evaluate("(el)=>el.getBoundingClientRect().height>=44") for a in nav.locator('a[href^="#"]').all())
+                          page.keyboard.press("Escape")
+                          assert toggle.get_attribute("aria-expanded")=="false"
+                          assert page.evaluate("document.activeElement===document.querySelector('[data-nav-toggle]')")
+                          toggle.press("Space")
+                          assert toggle.get_attribute("aria-expanded")=="true"
+                          first=expected[0][0]
+                          nav.locator("a[href='"+first+"']").click()
+                          page.wait_for_function("hash=>location.hash===hash",arg=first)
+                          assert toggle.get_attribute("aria-expanded")=="false"
+                          assert nav.locator("a[href='"+first+"']").get_attribute("aria-current")=="location"
+                          toggle.click(); assert toggle.get_attribute("aria-expanded")=="true"
+                          page.locator("h1").first.click()
+                          assert toggle.get_attribute("aria-expanded")=="false"
+                          second=expected[1][0]
+                          toggle.click(); nav.locator("a[href='"+second+"']").click()
+                          page.wait_for_function("hash=>location.hash===hash",arg=second)
+                          page.go_back(); page.wait_for_function("hash=>location.hash===hash",arg=first)
+                          assert nav.locator("a[href='"+first+"']").get_attribute("aria-current")=="location"
+                          assert not errors, f"{route} {theme} {width}: {errors}"
+                          page.close(); context.close()
+              browser.close()
+          print("Existing header toggle, desktop/mobile menu, keyboard, outside click, page links, CTA, history and themes passed.")
+          PY
+      - name: Run screenshot responsive audit
+        run: |
+          python .toptstudio-agent-playbook/tools/video-frame-extractor/ui_audit.py \
+            --base-url http://127.0.0.1:8765 \
+            --paths / /privacy.html \
+            --widths 320 360 390 768 1024 1440 \
+            --themes light dark \
+            --stage after \
+            --output-dir artifacts/ui-audit
+      - name: Upload temporary browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vf-header-nav-audit
+          path: artifacts/ui-audit/
+          if-no-files-found: warn
+          retention-days: 7

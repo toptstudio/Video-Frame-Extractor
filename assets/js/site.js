@@ -49,7 +49,7 @@
     function setNavigationOpen(open, restoreFocus = false) {
       primaryNav.classList.toggle("is-open", open);
       navToggle.setAttribute("aria-expanded", String(open));
-      navToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      navToggle.setAttribute("aria-label", open ? "Close section navigation" : "Open section navigation");
       navToggle.title = open ? "Close navigation" : "Open navigation";
       navToggle.innerHTML = open ? closeIcon : menuIcon;
       if (!open && restoreFocus) navToggle.focus();
@@ -81,57 +81,13 @@
       }
     });
 
-    const desktopLayout = window.matchMedia("(min-width: 901px)");
-    const closeForDesktop = event => {
-      if (event.matches) setNavigationOpen(false);
-    };
-    if (typeof desktopLayout.addEventListener === "function") {
-      desktopLayout.addEventListener("change", closeForDesktop);
-    } else if (typeof desktopLayout.addListener === "function") {
-      desktopLayout.addListener(closeForDesktop);
-    }
-  }
 
-  const sectionMenu = document.querySelector("[data-section-menu]");
-  const sectionMenuToggle = sectionMenu?.querySelector("[data-section-menu-toggle]");
-  const sectionMenuPanel = sectionMenu?.querySelector("[data-section-menu-panel]");
-
-  function setSectionMenuOpen(open, restoreFocus = false) {
-    if (!sectionMenu || !sectionMenuToggle || !sectionMenuPanel) return;
-    sectionMenuPanel.hidden = !open;
-    sectionMenuToggle.setAttribute("aria-expanded", String(open));
-    sectionMenuToggle.setAttribute("aria-label", open ? "Close section navigation" : "Open section navigation");
-    sectionMenuToggle.title = open ? "Close section navigation" : "Open section navigation";
-    if (!open && restoreFocus) sectionMenuToggle.focus();
-  }
-
-  if (sectionMenu && sectionMenuToggle && sectionMenuPanel) {
-    sectionMenuToggle.addEventListener("click", () => {
-      setSectionMenuOpen(sectionMenuToggle.getAttribute("aria-expanded") !== "true");
-    });
-
-    sectionMenuPanel.addEventListener("click", event => {
-      if (event.target.closest(".section-menu-links a")) setSectionMenuOpen(false);
-    });
-
-    document.addEventListener("click", event => {
-      if (sectionMenuToggle.getAttribute("aria-expanded") !== "true") return;
-      const path = typeof event.composedPath === "function" ? event.composedPath() : [];
-      const insideMenu = path.includes(sectionMenu) || sectionMenu.contains(event.target);
-      if (!insideMenu) setSectionMenuOpen(false);
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && sectionMenuToggle.getAttribute("aria-expanded") === "true") {
-        setSectionMenuOpen(false, true);
-      }
-    });
   }
 
   const header = document.querySelector(".site-header");
-  if (!header || !sectionMenu || !sectionMenuPanel) return;
+  if (!header || !primaryNav) return;
 
-  const links = Array.from(sectionMenuPanel.querySelectorAll('.section-menu-links a[href^="#"]'));
+  const links = Array.from(primaryNav.querySelectorAll('a[href^="#"]'));
   const sections = links.map(link => document.getElementById(link.getAttribute("href").slice(1)));
   if (!links.length || sections.some(section => !section)) return;
 

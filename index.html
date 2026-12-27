@@ -67,18 +67,25 @@
             <path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.7 8.7 0 1 0 20.2 15.4Z"></path>
           </svg>
         </button>
-        <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-navigation" aria-expanded="false" aria-label="Open navigation" title="Open navigation">
+        <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-navigation" aria-expanded="false" aria-label="Open section navigation" title="Open section navigation">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16"></path>
           </svg>
         </button>
       </div>
 
-      <nav class="nav" id="site-navigation" aria-label="Primary navigation">
+      <nav class="nav" id="site-navigation" aria-label="Page section navigation">
+        <div class="nav-heading">
+          <p class="nav-section-label">ON THIS PAGE</p>
+          <p class="nav-section-description">Jump directly to a section</p>
+        </div>
+        <a href="#what-it-does">What it does</a>
         <a href="#how-to">How it works</a>
-        <a href="#formats">Formats</a>
+        <a href="#formats">Formats and FPS</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#privacy">Privacy and files</a>
+        <a href="#faq">Common questions</a>
         <a href="#about">About</a>
-        <a href="privacy.html">Privacy</a>
 
         <a class="button button-dark nav-cta" href="app.html">Open the extractor <span aria-hidden="true">↗</span></a>
       </nav>
@@ -145,35 +152,7 @@
 
 
       <article class="guide">
-        <div class="section-menu" data-section-menu>
-          <button class="section-menu-toggle" type="button" data-section-menu-toggle
-            aria-controls="home-section-navigation" aria-expanded="false"
-            aria-label="Open section navigation" title="Open section navigation">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-              <circle cx="12" cy="5" r="1.8"></circle>
-              <circle cx="12" cy="12" r="1.8"></circle>
-              <circle cx="12" cy="19" r="1.8"></circle>
-            </svg>
-          </button>
-          <nav class="section-menu-panel" id="home-section-navigation" data-section-menu-panel
-            aria-label="Page section navigation" aria-labelledby="home-section-navigation-title" hidden>
-            <div class="section-menu-heading">
-              <p class="section-menu-title" id="home-section-navigation-title">ON THIS PAGE</p>
-              <p class="section-menu-description">Jump directly to a section</p>
-            </div>
-            <ul class="section-menu-links">
-          <li><a href="#what-it-does">What it does</a></li>
-          <li><a href="#how-to">How it works</a></li>
-          <li><a href="#formats">Formats and FPS</a></li>
-          <li><a href="#troubleshooting">Troubleshooting</a></li>
-          <li><a href="#privacy">Privacy and files</a></li>
-          <li><a href="#faq">Common questions</a></li>
-          <li><a href="#about">About</a></li>
-            </ul>
-          </nav>
-        </div>
-
-        <section class="guide-section intro-section" id="what-it-does" aria-labelledby="what-title">
+<section class="guide-section intro-section" id="what-it-does" aria-labelledby="what-title">
           <p class="section-kicker">OVERVIEW <span>01</span></p>
           <h2 id="what-title">A straightforward way to save a moment.</h2>
           <p class="section-lead">Video Frame Extractor samples still images from a video file. Instead of taking screenshots while a clip plays, choose a start point, an end point, and how often a frame should be captured. Then review the results before saving.</p>
