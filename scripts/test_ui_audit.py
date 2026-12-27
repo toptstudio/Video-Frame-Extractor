@@ -25,6 +25,13 @@ class UiAuditTests(unittest.TestCase):
                "background":"rgb(255,255,255)","font_size":"28px","font_weight":"700"}]
         self.assertEqual(ui_audit.contrast_findings(rows,"/",1440,"light"),[])
 
+    def test_black_text_over_translucent_white_overlay(self):
+        self.assertAlmostEqual(
+            ui_audit.contrast_ratio("rgb(0,0,0)", "rgb(0,0,0)", "rgba(255,255,255,0.5)"),
+            5.32,
+            places=1,
+        )
+
     def test_signal_requires_matching_run_and_success_flags(self):
         signal={"schema_version":1,"run_id":"r1","pass":2,"status":"success",
             "playbook_updated":True,"playbook_fetched_back":True,
