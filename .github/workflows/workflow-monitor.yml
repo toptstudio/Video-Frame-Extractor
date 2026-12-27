@@ -43,7 +43,9 @@ jobs:
 
       - name: Test workflow monitor
         working-directory: scripts
-        run: python -m unittest -v test_workflow_monitor.py
+        run: |
+          python -m py_compile workflow_monitor.py test_workflow_monitor.py
+          python -m unittest -v test_workflow_monitor.py
 
       - name: Review failures and remove only safe superseded cancellations
         env:

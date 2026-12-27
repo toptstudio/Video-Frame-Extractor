@@ -188,8 +188,8 @@ def collect_failure_summaries(repo: str, token: str, runs: list[dict[str, Any]],
                 excerpt: list[str] = []
                 log_error = None
                 try:
-                    _, bytes = api_request(repo, token, "/actions/jobs/{}/logs".format(job["id"])
-                    log_text = bytes.decode("utf-8", errors="replace")
+                    _, log_bytes = api_request(repo, token, "/actions/jobs/{}/logs".format(job["id"]))
+                    log_text = log_bytes.decode("utf-8", errors="replace")
                     excerpt = error_excerpt(log_text)
                     category = classify_failure(log_text)
                 except Exception as exc:
