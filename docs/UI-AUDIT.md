@@ -11,7 +11,7 @@ Run a responsive dual-theme audit:
 
 ```bash
 python -m http.server 8765
-python scripts/ui_audit.py --base-url http://127.0.0.1:8765
+python scripts/ui_audit.py --base-url http://127.0.0.1:8765 --stage after
 ```
 
 Run the bounded AI-agent repair loop:
